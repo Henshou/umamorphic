@@ -1,0 +1,1 @@
+"""CKKS online-store service."""

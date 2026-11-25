@@ -1,0 +1,15 @@
+__pycache__/
+.pytest_cache/
+*.py[cod]
+
+server/*.sqlite3
+server/*.sqlite3-shm
+server/*.sqlite3-wal
+
+client/keystore/
+client/**/secret.key
+client/**/*.key
+client/**/*.context
+*-keys.zip
+
+.github/

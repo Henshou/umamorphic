@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Umamorphic encrypted store</title>
+    <link rel="stylesheet" href="/static/style.css">
+  </head>
+  <body>
+    <header class="page-header">
+      <div>
+        <p class="eyebrow">LOCAL CLIENT · CKKS ENCRYPTION</p>
+        <h1>Umamorphic store</h1>
+        <p>Money values are encrypted before they leave this device.</p>
+      </div>
+      <span class="trust-badge">Secret key stays local</span>
+    </header>
+
+    <div id="negative-warning" class="warning" role="alert" hidden>
+      Warning: this encrypted account balance is below zero.
+    </div>
+    <div id="notice" class="notice" role="status" hidden></div>
+
+    <main>
+      <section class="panel">
+        <div class="section-heading">
+          <div><p class="eyebrow">ACCOUNT</p><h2>Activate or check balance</h2></div>
+          <button id="check-balance" class="button secondary" type="button">Check balance</button>
+        </div>
+        <form id="activate-form" class="form-grid">
+          <label>User ID<input id="user-id" name="user_id" required maxlength="128" autocomplete="username"></label>
+          <label>CKKS profile
+            <select id="profile" name="profile" required></select>
+          </label>
+          <label>Starting balance
+            <input id="initial-balance" name="initial_balance" type="number" min="0" step="any" value="0" required>
+          </label>
+          <label>Key setup
+            <select id="key-mode" name="key_mode">
+              <option value="generate">Generate new keys</option>
+              <option value="import">Use imported keys</option>
+            </select>
+          </label>
+          <div class="form-actions"><button class="button primary" type="submit">Activate account</button></div>
+        </form>
+        <div id="account-result" class="result-grid"></div>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading"><div><p class="eyebrow">TOP UP</p><h2>Add funds</h2></div></div>
+        <form id="topup-form" class="inline-form">
+          <label>Amount (integer or decimal)
+            <input id="topup-amount" type="number" min="0" step="any" placeholder="e.g. 2500.50" required>
+          </label>
+          <button class="button primary" type="submit">Encrypt and top up</button>
+        </form>
+        <div id="topup-result" class="result-grid"></div>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading"><div><p class="eyebrow">CATALOG</p><h2>Checkout</h2></div></div>
+        <div id="catalog-rules" class="catalog-rules"></div>
+        <form id="checkout-form" class="form-grid">
+          <label>Product<select id="product-id" required></select></label>
+          <label>Quantity (whole units)<input id="quantity" type="number" min="1" step="1" value="1" required></label>
+          <label>Discount code<select id="discount-code" required></select></label>
+          <div class="form-actions"><button class="button primary" type="submit">Encrypt and checkout</button></div>
+        </form>
+        <div id="checkout-result" class="result-grid"></div>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading">
+          <div><p class="eyebrow">HISTORY</p><h2>Transactions</h2></div>
+          <button id="load-history" class="button secondary" type="button">Refresh history</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Tx ID</th><th>Product</th><th>Quantity</th><th>Discount</th><th>Bill</th><th>Encrypted metadata preview</th></tr></thead>
+            <tbody id="history-rows"><tr><td colspan="6" class="empty">Activate an account to view history.</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading"><div><p class="eyebrow">LOCAL KEYSTORE</p><h2>Import or export keys</h2></div></div>
+        <p class="muted">Key archives contain private key material. Store them securely and never commit or share them.</p>
+        <div class="key-actions">
+          <label>Key archive (.zip)<input id="key-file" type="file" accept=".zip,application/zip"></label>
+          <button id="import-keys" class="button secondary" type="button">Import keys for this user</button>
+          <button id="export-keys" class="button secondary" type="button">Download key archive</button>
+        </div>
+      </section>
+    </main>
+    <footer>Browser actions call this trusted local service. The remote store receives ciphertexts and public context only.</footer>
+    <script src="/static/app.js" defer></script>
+  </body>
+</html>
