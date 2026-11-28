@@ -1,139 +1,44 @@
-"""Local native-format key persistence and safe key archive import/export.
-
-Each user directory contains params.json, secret.key, public.key, relin.key,
-and private.context. The native key files are serialized TenSEAL contexts;
-params.json records the profile and exact TenSEAL version used.
-"""
+"""Native CryptoClient keystore and key archive management."""
 
 import io
 import json
 import os
 import re
+import shutil
+import tempfile
 import zipfile
 from pathlib import Path
 
-import tenseal as ts
+from crypto import CryptoClient
+from crypto.serialization import read_bytes, write_bytes
 
-from . import crypto
+from .readings import profile_for_context, profile_to_config
 
 
 FILE_NAMES = (
+    "private_context.bin",
+    "public_context.bin",
     "params.json",
-    "secret.key",
-    "public.key",
-    "relin.key",
-    "private.context",
+    "account.json",
+    "profile.json",
 )
+MAX_ARCHIVE_SIZE = 50 * 1024 * 1024
 USER_ID_PATTERN = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$")
 
 
 def validate_user_id(user_id: str) -> str:
-    if not USER_ID_PATTERN.fullmatch(user_id) or user_id in {".", ".."}:
-        raise ValueError("user_id must contain only letters, digits, dot, underscore, hyphen")
+    if not isinstance(user_id, str) or not USER_ID_PATTERN.fullmatch(user_id):
+        raise ValueError("Invalid user_id")
     return user_id
 
 
 def user_directory(root: str | Path, user_id: str) -> Path:
-    return Path(root).expanduser().resolve() / validate_user_id(user_id)
-
-
-def _files_for_context(ctx: ts.Context, profile: str) -> dict[str, bytes]:
-    if not ctx.has_secret_key():
-        raise ValueError("A private context with its secret key is required")
-    params = crypto.load_profile(profile)
-    files = {
-        "params.json": json.dumps(
-            {
-                **params,
-                "tenseal_version": ts.__version__,
-            },
-            indent=2,
-            sort_keys=True,
-        ).encode("utf-8"),
-        "secret.key": ctx.serialize(
-            save_public_key=False,
-            save_secret_key=True,
-            save_relin_keys=False,
-            save_galois_keys=False,
-        ),
-        "public.key": ctx.serialize(
-            save_public_key=True,
-            save_secret_key=False,
-            save_relin_keys=False,
-            save_galois_keys=False,
-        ),
-        "relin.key": ctx.serialize(
-            save_public_key=False,
-            save_secret_key=False,
-            save_relin_keys=True,
-            save_galois_keys=False,
-        ),
-        "private.context": ctx.serialize(
-            save_public_key=True,
-            save_secret_key=True,
-            save_relin_keys=True,
-            save_galois_keys=False,
-        ),
-    }
-    return files
-
-
-def _validate_files(files: dict[str, bytes], expected_profile: str | None = None) -> ts.Context:
-    missing = set(FILE_NAMES) - files.keys()
-    if missing:
-        raise ValueError(f"Key archive is missing required files: {', '.join(sorted(missing))}")
-    try:
-        params = json.loads(files["params.json"].decode("utf-8"))
-        profile = params["name"]
-        private_ctx = ts.context_from(files["private.context"])
-        secret_ctx = ts.context_from(files["secret.key"])
-        public_ctx = ts.context_from(files["public.key"])
-        relin_ctx = ts.context_from(files["relin.key"])
-    except Exception as exc:
-        raise ValueError("Key archive contains invalid TenSEAL data") from exc
-    if params.get("tenseal_version") != ts.__version__:
-        raise ValueError("Key archive was created with a different TenSEAL version")
-    if expected_profile is not None and profile != expected_profile:
-        raise ValueError("Imported keys do not match the selected profile")
-    if (
-        not private_ctx.has_secret_key()
-        or not private_ctx.has_public_key()
-        or not private_ctx.has_relin_keys()
-        or not secret_ctx.has_secret_key()
-        or public_ctx.has_secret_key()
-        or not public_ctx.has_public_key()
-        or not relin_ctx.has_relin_keys()
-    ):
-        raise ValueError("Key archive does not contain the expected key material")
-    if crypto.profile_for_context(private_ctx) != profile:
-        raise ValueError("Key archive parameters do not match its profile")
-    return private_ctx
-
-
-def save_keys(
-    root: str | Path, user_id: str, ctx: ts.Context, profile: str | None = None
-) -> Path:
-    profile_name = profile or crypto.profile_for_context(ctx)
-    files = _files_for_context(ctx, profile_name)
-    _validate_files(files, profile_name)
-    directory = user_directory(root, user_id)
-    directory.mkdir(parents=True, exist_ok=True)
-    for filename, contents in files.items():
-        temporary = directory / f".{filename}.tmp"
-        temporary.write_bytes(contents)
-        os.replace(temporary, directory / filename)
+    validate_user_id(user_id)
+    base = Path(root).expanduser().resolve()
+    directory = (base / user_id).resolve()
+    if directory.parent != base:
+        raise ValueError("User directory escapes the keystore")
     return directory
-
-
-def load_keys(root: str | Path, user_id: str) -> tuple[ts.Context, str]:
-    directory = user_directory(root, user_id)
-    try:
-        files = {name: (directory / name).read_bytes() for name in FILE_NAMES}
-    except OSError as exc:
-        raise FileNotFoundError(f"No complete local keystore for {user_id}") from exc
-    ctx = _validate_files(files)
-    params = json.loads(files["params.json"].decode("utf-8"))
-    return ctx, params["name"]
 
 
 def list_users(root: str | Path) -> list[str]:
@@ -147,14 +52,82 @@ def list_users(root: str | Path) -> list[str]:
     )
 
 
+def _write_profile(directory: Path, profile: str) -> None:
+    write_bytes(
+        directory / "profile.json",
+        json.dumps({"profile": profile}, indent=2).encode("utf-8"),
+    )
+
+
+def _read_profile(directory: Path) -> str:
+    try:
+        data = json.loads(read_bytes(directory / "profile.json").decode("utf-8"))
+    except Exception as exc:
+        raise ValueError("Missing or invalid profile.json") from exc
+    profile = data.get("profile")
+    if not isinstance(profile, str):
+        raise ValueError("Invalid profile.json")
+    return profile
+
+
+def _verify_profile(directory: Path, crypto_client: CryptoClient) -> str:
+    profile = _read_profile(directory)
+    expected = profile_to_config(profile)
+    config = crypto_client.config
+    if (
+        config.poly_modulus_degree != expected.poly_modulus_degree
+        or config.coeff_mod_bit_sizes != expected.coeff_mod_bit_sizes
+        or config.global_scale_bits != expected.global_scale_bits
+    ):
+        raise ValueError("Profile and account parameters do not match")
+    if profile_for_context(config) != profile:
+        raise ValueError("Profile mismatch")
+    return profile
+
+
+def create_account_keys(
+    root: str | Path, user_id: str, profile: str
+) -> CryptoClient:
+    validate_user_id(user_id)
+    directory = user_directory(root, user_id)
+    if directory.exists():
+        raise FileExistsError("Local account keys already exist")
+    directory.mkdir(parents=True, exist_ok=False)
+    try:
+        client = CryptoClient.create_account(
+            directory,
+            profile_to_config(profile),
+            user_id=user_id,
+        )
+        _write_profile(directory, profile)
+        _verify_profile(directory, client)
+        return client
+    except Exception:
+        shutil.rmtree(directory)
+        raise
+
+
+def load_account_keys(
+    root: str | Path, user_id: str
+) -> tuple[CryptoClient, str]:
+    validate_user_id(user_id)
+    directory = user_directory(root, user_id)
+    if not directory.is_dir():
+        raise FileNotFoundError(f"No local keystore for {user_id}")
+    client = CryptoClient.load_account(directory, expected_user_id=user_id)
+    profile = _verify_profile(directory, client)
+    return client, profile
+
+
 def export_archive(root: str | Path, user_id: str) -> bytes:
     directory = user_directory(root, user_id)
-    files = {name: (directory / name).read_bytes() for name in FILE_NAMES}
-    _validate_files(files)
+    load_account_keys(root, user_id)
     output = io.BytesIO()
     with zipfile.ZipFile(output, "w", compression=zipfile.ZIP_DEFLATED) as archive:
         for name in FILE_NAMES:
-            archive.writestr(name, files[name])
+            archive.writestr(name, read_bytes(directory / name))
+    if output.tell() > MAX_ARCHIVE_SIZE:
+        raise ValueError("Key archive is too large")
     return output.getvalue()
 
 
@@ -162,17 +135,53 @@ def import_archive(
     root: str | Path,
     user_id: str,
     archive_bytes: bytes,
-    expected_profile: str | None = None,
-) -> tuple[ts.Context, str]:
-    try:
-        with zipfile.ZipFile(io.BytesIO(archive_bytes)) as archive:
-            names = archive.namelist()
-            if len(names) != len(FILE_NAMES) or set(names) != set(FILE_NAMES):
-                raise ValueError("Key archive must contain exactly the expected key files")
-            files = {name: archive.read(name) for name in FILE_NAMES}
-    except (zipfile.BadZipFile, OSError) as exc:
-        raise ValueError("Invalid key archive") from exc
-    ctx = _validate_files(files, expected_profile)
-    profile = json.loads(files["params.json"].decode("utf-8"))["name"]
-    save_keys(root, user_id, ctx, profile)
-    return ctx, profile
+) -> tuple[CryptoClient, str]:
+    validate_user_id(user_id)
+    if not isinstance(archive_bytes, bytes):
+        raise TypeError("Key archive must be bytes")
+    if len(archive_bytes) > MAX_ARCHIVE_SIZE:
+        raise ValueError("Key archive is too large")
+
+    base = Path(root).expanduser().resolve()
+    base.mkdir(parents=True, exist_ok=True)
+    destination = user_directory(base, user_id)
+    if destination.exists():
+        raise FileExistsError("Local account keys already exist")
+
+    with tempfile.TemporaryDirectory(prefix=".umamorphic-import-", dir=str(base)) as temp:
+        temp_dir = Path(temp)
+        try:
+            with zipfile.ZipFile(io.BytesIO(archive_bytes), "r") as archive:
+                names = archive.namelist()
+                if set(names) != set(FILE_NAMES) or len(names) != len(FILE_NAMES):
+                    raise ValueError("Key archive must contain exactly the required files")
+                total = 0
+                for name in names:
+                    if name not in FILE_NAMES or name.startswith(("/", "\\")):
+                        raise ValueError("Invalid archive file name")
+                    info = archive.getinfo(name)
+                    if info.file_size < 0 or info.file_size > MAX_ARCHIVE_SIZE:
+                        raise ValueError("Invalid archive member size")
+                    total += info.file_size
+                    if total > MAX_ARCHIVE_SIZE:
+                        raise ValueError("Key archive is too large")
+                    data = archive.read(name)
+                    write_bytes(temp_dir / name, data, private=(name in {
+                        "private_context.bin",
+                        "account.json",
+                    }))
+        except (zipfile.BadZipFile, OSError) as exc:
+            raise ValueError("Invalid key archive") from exc
+
+        try:
+            account = json.loads(read_bytes(temp_dir / "account.json"))
+            archive_user_id = account.get("user_id")
+        except Exception as exc:
+            raise ValueError("Invalid account.json") from exc
+        if archive_user_id != user_id:
+            raise ValueError("Imported user_id does not match requested user_id")
+
+        client = CryptoClient.load_account(temp_dir, expected_user_id=user_id)
+        profile = _verify_profile(temp_dir, client)
+        os.replace(temp_dir, destination)
+    return load_account_keys(base, user_id)

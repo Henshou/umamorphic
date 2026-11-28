@@ -78,7 +78,8 @@ function selectedFileBase64(file) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onload = () => resolve(String(reader.result).split(",")[1]);
-    reader.onerror = () => reject(new Error("Could not read the selected key archive."));
+    reader.onerror = () =>
+      reject(new Error("Could not read the selected key archive."));
     reader.readAsDataURL(file);
   });
 }
@@ -105,7 +106,9 @@ async function loadCatalog() {
     option.value = String(product.product_id);
     option.textContent = `${product.name} — ${Number(product.price).toLocaleString()}`;
     productSelect.append(option);
-    productRules.push(`${product.product_id}: ${product.name} (${Number(product.price).toLocaleString()})`);
+    productRules.push(
+      `${product.product_id}: ${product.name} (${Number(product.price).toLocaleString()})`,
+    );
   }
   const discountRules = [];
   for (const discount of catalogData.discounts) {
@@ -113,7 +116,9 @@ async function loadCatalog() {
     option.value = discount.discount_code;
     option.textContent = `${discount.discount_code} — ${Number(discount.percent) * 100}% + ${Number(discount.fixed).toLocaleString()} fixed`;
     discountSelect.append(option);
-    discountRules.push(`${discount.discount_code}: ${Number(discount.percent) * 100}% + ${Number(discount.fixed).toLocaleString()} fixed`);
+    discountRules.push(
+      `${discount.discount_code}: ${Number(discount.percent) * 100}% + ${Number(discount.fixed).toLocaleString()} fixed`,
+    );
   }
   const rules = document.querySelector("#catalog-rules");
   rules.replaceChildren();
@@ -140,7 +145,9 @@ async function activate(event) {
 
 async function checkBalance() {
   hideNotice();
-  const response = await requestJson(`/balance/${encodeURIComponent(userId())}`);
+  const response = await requestJson(
+    `/balance/${encodeURIComponent(userId())}`,
+  );
   renderScalarResult("#account-result", response);
 }
 
@@ -186,12 +193,16 @@ async function checkout(event) {
   result.append(metadata);
   warning.hidden = !(response.balance.raw < 0);
   await loadHistory();
-  showNotice(`Transaction ${response.tx_id} completed for ${response.product}.`);
+  showNotice(
+    `Transaction ${response.tx_id} completed for ${response.product}.`,
+  );
 }
 
 async function loadHistory() {
   const rows = document.querySelector("#history-rows");
-  const response = await requestJson(`/history/${encodeURIComponent(userId())}`);
+  const response = await requestJson(
+    `/history/${encodeURIComponent(userId())}`,
+  );
   rows.replaceChildren();
   if (response.transactions.length === 0) {
     const row = document.createElement("tr");
@@ -235,7 +246,9 @@ async function importKeys() {
   });
   document.querySelector("#profile").value = response.profile;
   document.querySelector("#key-mode").value = "import";
-  showNotice(`Keys imported locally for ${response.user_id} (${response.profile}).`);
+  showNotice(
+    `Keys imported locally for ${response.user_id} (${response.profile}).`,
+  );
 }
 
 async function exportKeys() {
@@ -249,7 +262,9 @@ async function exportKeys() {
   link.download = `${userId()}-keys.zip`;
   link.click();
   URL.revokeObjectURL(link.href);
-  showNotice("Private key archive downloaded. Keep it secure and never commit it.");
+  showNotice(
+    "Private key archive downloaded. Keep it secure and never commit it.",
+  );
 }
 
 function withErrors(handler) {
@@ -262,11 +277,25 @@ function withErrors(handler) {
   };
 }
 
-document.querySelector("#activate-form").addEventListener("submit", withErrors(activate));
-document.querySelector("#check-balance").addEventListener("click", withErrors(checkBalance));
-document.querySelector("#topup-form").addEventListener("submit", withErrors(topup));
-document.querySelector("#checkout-form").addEventListener("submit", withErrors(checkout));
-document.querySelector("#load-history").addEventListener("click", withErrors(loadHistory));
-document.querySelector("#import-keys").addEventListener("click", withErrors(importKeys));
-document.querySelector("#export-keys").addEventListener("click", withErrors(exportKeys));
+document
+  .querySelector("#activate-form")
+  .addEventListener("submit", withErrors(activate));
+document
+  .querySelector("#check-balance")
+  .addEventListener("click", withErrors(checkBalance));
+document
+  .querySelector("#topup-form")
+  .addEventListener("submit", withErrors(topup));
+document
+  .querySelector("#checkout-form")
+  .addEventListener("submit", withErrors(checkout));
+document
+  .querySelector("#load-history")
+  .addEventListener("click", withErrors(loadHistory));
+document
+  .querySelector("#import-keys")
+  .addEventListener("click", withErrors(importKeys));
+document
+  .querySelector("#export-keys")
+  .addEventListener("click", withErrors(exportKeys));
 loadCatalog().catch((error) => showNotice(error.message, true));

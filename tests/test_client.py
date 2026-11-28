@@ -15,7 +15,8 @@ import uvicorn
 from fastapi.testclient import TestClient
 
 from client.service import create_app as create_client_app
-from client import crypto
+from client import readings
+from crypto import CryptoClient
 from server.app import create_app as create_server_app
 
 
@@ -83,7 +84,7 @@ def _activate(client, user_id="alice", profile="profile_A", balance=100000):
 def test_live_end_to_end_reference_flow_and_history(live_server, tmp_path):
     with _client(live_server, tmp_path / "keys") as local:
         _activate(local)
-        original_context = local.app.state.accounts["alice"].context
+        original_context = local.app.state.accounts["alice"].crypto.context
         duplicate = local.post(
             "/activate",
             json={
@@ -95,7 +96,7 @@ def test_live_end_to_end_reference_flow_and_history(live_server, tmp_path):
         )
         assert duplicate.status_code == 409
         assert (
-            local.app.state.accounts["alice"].context.seal_context().data.key_context_data().parms_id()
+            local.app.state.accounts["alice"].crypto.context.seal_context().data.key_context_data().parms_id()
             == original_context.seal_context().data.key_context_data().parms_id()
         )
         response = local.post(
@@ -139,33 +140,35 @@ def test_restart_reloads_same_keys_and_import_export(live_server, tmp_path):
         with zipfile.ZipFile(io.BytesIO(archive.content)) as key_archive:
             assert set(key_archive.namelist()) == {
                 "params.json",
-                "secret.key",
-                "public.key",
-                "relin.key",
-                "private.context",
+                "private_context.bin",
+                "public_context.bin",
+                "account.json",
+                "profile.json",
             }
             params = json.loads(key_archive.read("params.json"))
-            assert params["tenseal_version"] == ts.__version__
-        original_context = first.app.state.accounts["alice"].context
+            assert "poly_modulus_degree" in params
+        original_context = first.app.state.accounts["alice"].crypto.context
         original_balance = first.get("/balance/alice").json()["balance"]["raw"]
 
     with _client(live_server, key_path) as restarted:
         response = restarted.get("/balance/alice")
         assert response.status_code == 200
         assert response.json()["balance"]["raw"] == pytest.approx(original_balance, abs=1)
-        assert restarted.app.state.accounts["alice"].context.has_secret_key()
+        assert restarted.app.state.accounts["alice"].crypto.context.has_secret_key()
 
-        imported = restarted.post(
-            "/keys/import",
-            json={
-                "user_id": "recovered",
-                "profile": "profile_A",
-                "archive_b64": base64.b64encode(archive.content).decode("ascii"),
-            },
-        )
-        assert imported.status_code == 200, imported.text
-        recovered = restarted.app.state.accounts["recovered"].context
-        assert recovered.has_secret_key()
+        recovered_root = tmp_path / "recovered-keys"
+        with _client(live_server, recovered_root) as recovered_client:
+            imported = recovered_client.post(
+                "/keys/import",
+                json={
+                    "user_id": "alice",
+                    "profile": "profile_A",
+                    "archive_b64": base64.b64encode(archive.content).decode("ascii"),
+                },
+            )
+            assert imported.status_code == 200, imported.text
+            recovered = recovered_client.app.state.accounts["alice"].crypto.context
+            assert recovered.has_secret_key()
         assert original_context.has_secret_key()
 
 
@@ -173,8 +176,8 @@ def test_distinct_accounts_have_distinct_keys(live_server, tmp_path):
     with _client(live_server, tmp_path / "keys") as local:
         _activate(local, user_id="alice", balance=1000)
         _activate(local, user_id="bob", balance=7000)
-        context_a = local.app.state.accounts["alice"].context
-        context_b = local.app.state.accounts["bob"].context
+        context_a = local.app.state.accounts["alice"].crypto.context
+        context_b = local.app.state.accounts["bob"].crypto.context
         result = local.app.state.api.balance("alice")
         ciphertext = base64.b64decode(result["balance_ct_b64"], validate=True)
 
@@ -187,14 +190,22 @@ def test_distinct_accounts_have_distinct_keys(live_server, tmp_path):
         assert abs(decrypted_by_b - 1000) > 1
 
 
-def test_crypto_readings_preserve_raw_values_and_flag_unreliable_metadata():
-    context = crypto.generate_keys("profile_A")
-    scalar = crypto.decrypt_scalar(context, crypto.encrypt_scalar(context, 12.345))
+def test_crypto_readings_preserve_raw_values_and_flag_unreliable_metadata(tmp_path):
+    config = readings.profile_to_config("profile_A")
+    client = CryptoClient.create_account(
+        tmp_path / "reading-account",
+        config,
+        "reading-user",
+    )
+    scalar = readings.read_scalar(
+        client,
+        client.encrypt(12.345),
+    )
     assert scalar.raw == pytest.approx(12.345, abs=0.01)
     assert scalar.rounded == round(scalar.raw, 2)
-
-    metadata = crypto.decrypt_metadata(
-        context, crypto.encrypt_metadata(context, [1.02, 2, 3])
+    metadata = readings.read_metadata(
+        client,
+        client.encrypt_metadata(1.02, 2, 3),
     )
     assert metadata.raw[0] == pytest.approx(1.02, abs=0.01)
     assert metadata.rounded == [1, 2, 3]

@@ -7,9 +7,8 @@ server/*.sqlite3-shm
 server/*.sqlite3-wal
 
 client/keystore/
-client/**/secret.key
-client/**/*.key
-client/**/*.context
+client/keystore/**/*.bin
+client/keystore/**/profile.json
 *-keys.zip
 
 .github/
