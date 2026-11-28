@@ -13,3 +13,5 @@ client/**/*.context
 *-keys.zip
 
 .github/
+
+venv
