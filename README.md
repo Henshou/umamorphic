@@ -2,6 +2,36 @@
 
 ## Run the services
 
+### Docker (recommended)
+
+Build and start the remote store and local client:
+
+```powershell
+docker compose up --build
+```
+
+Open http://localhost:8001.
+
+The server API is available at http://localhost:8000. Docker Compose keeps
+the store database and client keystore in separate named volumes:
+
+- `umamorphic_server-data` — server SQLite database
+- `umamorphic_client-keystore` — private client key material
+
+Stop the containers with:
+
+```powershell
+docker compose down
+```
+
+Add `-v` only when you intentionally want to delete both persisted volumes:
+
+```powershell
+docker compose down -v
+```
+
+### Local Python
+
 Install dependencies with `python -m pip install -r requirements.txt`, then
 start both processes from this directory:
 

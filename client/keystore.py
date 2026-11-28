@@ -14,7 +14,6 @@ from crypto.serialization import read_bytes, write_bytes
 
 from .readings import profile_for_context, profile_to_config
 
-
 FILE_NAMES = (
     "private_context.bin",
     "public_context.bin",
@@ -66,7 +65,7 @@ def _read_profile(directory: Path) -> str:
         raise ValueError("Missing or invalid profile.json") from exc
     profile = data.get("profile")
     if not isinstance(profile, str):
-        raise ValueError("Invalid profile.json")
+        raise TypeError("Invalid profile.json")
     return profile
 
 
@@ -182,6 +181,6 @@ def import_archive(
             raise ValueError("Imported user_id does not match requested user_id")
 
         client = CryptoClient.load_account(temp_dir, expected_user_id=user_id)
-        profile = _verify_profile(temp_dir, client)
+        _profile = _verify_profile(temp_dir, client)
         os.replace(temp_dir, destination)
     return load_account_keys(base, user_id)

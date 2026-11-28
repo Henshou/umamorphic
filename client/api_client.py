@@ -4,7 +4,6 @@ import os
 from typing import Any
 
 import httpx
-
 from crypto import CryptoClient
 
 

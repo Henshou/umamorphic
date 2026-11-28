@@ -9,18 +9,15 @@ from pathlib import Path
 from typing import Annotated, Literal
 
 import httpx
+from crypto import CryptoClient
 from fastapi import FastAPI, HTTPException
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, StrictStr
 
-from crypto import CryptoClient
-from crypto.serialization import from_base64
-
 from . import keystore, readings
 from .api_client import RemoteAPIError, StoreAPI
-
 
 LOGGER = logging.getLogger("umamorphic.client")
 CLIENT_DIR = Path(__file__).resolve().parent

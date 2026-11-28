@@ -8,7 +8,6 @@ from typing import Any
 
 from crypto import CKKSConfig, CryptoClient
 
-
 ROOT = Path(__file__).resolve().parents[1]
 PROFILE_DIR = ROOT / "config"
 
