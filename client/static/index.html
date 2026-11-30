@@ -4,16 +4,13 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Umamorphic encrypted store</title>
-    <link rel="stylesheet" href="/static/style.css" />
+    <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <header class="page-header">
       <div>
-        <p class="eyebrow">LOCAL CLIENT · CKKS ENCRYPTION</p>
         <h1>Umamorphic store</h1>
-        <p>Money values are encrypted before they leave this device.</p>
       </div>
-      <span class="trust-badge">Secret key stays local</span>
     </header>
 
     <div id="negative-warning" class="warning" role="alert" hidden>
@@ -64,12 +61,10 @@
               <option value="import">Use imported keys</option>
             </select>
           </label>
-          <div class="form-actions">
-            <button class="button primary" type="submit">
-              Activate account
-            </button>
-          </div>
         </form>
+        <div class="form-actions">
+          <button class="button primary" type="submit">Activate account</button>
+        </div>
         <div id="account-result" class="result-grid"></div>
       </section>
 
@@ -190,10 +185,6 @@
         </div>
       </section>
     </main>
-    <footer>
-      Browser actions call this trusted local service. The remote store receives
-      ciphertexts and public context only.
-    </footer>
     <script src="/static/app.js" defer></script>
   </body>
 </html>
