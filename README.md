@@ -16,7 +16,7 @@ The server API is available at http://localhost:8000. Docker Compose keeps
 the store database and client keystore in separate named volumes:
 
 - `umamorphic_server-data` — server SQLite database
-- `umamorphic_client-keystore` — private client key material
+- `umamorphic_client-keystore` — private client key material at `/app/accounts`
 
 Stop the containers with:
 
@@ -42,13 +42,17 @@ uvicorn client.service:app --host 127.0.0.1 --port 8001
 
 Open http://127.0.0.1:8001. Set `SERVER_URL` to change the remote server URL,
 `DATABASE_PATH` to change the server SQLite file, and `KEYSTORE_DIR` to change
-the local private-key folder. The client binds to loopback by default; do not
-expose this trusted service to an untrusted network.
+the local private-key folder. By default, local keys are stored in
+`accounts/<user_id>/`. The client binds to loopback by default; do not expose
+this trusted service to an untrusted network.
 
 The browser communicates only with the local client service. The local service
 encrypts amounts, quantities, and metadata before sending them to the remote
 server, and decrypts returned values locally. The remote server receives the
 public context, public catalog identifiers, and ciphertext only.
+
+The account card lists accounts with keys in the local keystore. Selecting one
+fills the activation form.
 
 ## Profiles, keystore, and security
 

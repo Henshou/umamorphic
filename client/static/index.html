@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Umamorphic encrypted store</title>
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="static/style.css" />
   </head>
   <body>
     <header class="page-header">
@@ -29,6 +29,12 @@
             Check balance
           </button>
         </div>
+        <div
+          id="account-list"
+          class="account-list"
+          role="group"
+          aria-label="Available accounts"
+        ></div>
         <form id="activate-form" class="form-grid">
           <label
             >User ID<input
@@ -40,19 +46,9 @@
           /></label>
           <label
             >CKKS profile
-            <select id="profile" name="profile" required></select>
-          </label>
-          <label
-            >Starting balance
-            <input
-              id="initial-balance"
-              name="initial_balance"
-              type="number"
-              min="0"
-              step="any"
-              value="0"
-              required
-            />
+            <select id="profile" name="profile">
+              <option value="profile_A" selected>Profile A</option>
+            </select>
           </label>
           <label
             >Key setup
@@ -61,10 +57,10 @@
               <option value="import">Use imported keys</option>
             </select>
           </label>
+          <div class="form-actions">
+            <button class="button primary" type="submit">Activate account</button>
+          </div>
         </form>
-        <div class="form-actions">
-          <button class="button primary" type="submit">Activate account</button>
-        </div>
         <div id="account-result" class="result-grid"></div>
       </section>
 

@@ -6,9 +6,8 @@ server/*.sqlite3
 server/*.sqlite3-shm
 server/*.sqlite3-wal
 
-client/keystore/
-client/keystore/**/*.bin
-client/keystore/**/profile.json
+accounts/*
+!accounts/.gitkeep
 *-keys.zip
 
 .github/

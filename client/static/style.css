@@ -86,6 +86,37 @@ h2 {
   gap: 12px;
 }
 
+.account-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.account-option {
+  display: grid;
+  gap: 4px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fafafa;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.account-option:hover,
+.account-option:focus-visible {
+  border-color: var(--primary);
+  outline: 2px solid #087f7533;
+}
+
+.account-option span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
 label {
   display: grid;
   gap: 6px;

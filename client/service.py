@@ -21,7 +21,8 @@ from .api_client import RemoteAPIError, StoreAPI
 
 LOGGER = logging.getLogger("umamorphic.client")
 CLIENT_DIR = Path(__file__).resolve().parent
-DEFAULT_KEYSTORE = CLIENT_DIR / "keystore"
+DEFAULT_KEYSTORE = CLIENT_DIR.parent / "accounts"
+DEFAULT_PROFILE = "profile_A"
 
 
 @dataclass
@@ -40,7 +41,7 @@ NonnegativeMoney = Annotated[StrictInt | StrictFloat, Field(ge=0)]
 
 class ActivateRequest(StrictModel):
     user_id: Annotated[StrictStr, Field(min_length=1)]
-    profile: StrictStr | None = None
+    profile: StrictStr | None = DEFAULT_PROFILE
     key_mode: Literal["generate", "import"] = "generate"
     initial_balance: NonnegativeMoney = 0
 
@@ -145,6 +146,20 @@ def create_app(
     def profiles():
         return {"profiles": readings.available_profiles()}
 
+    @app.get("/accounts")
+    def accounts():
+        return {
+            "accounts": [
+                {
+                    "user_id": user_id,
+                    "label": user_id,
+                    "profile": account.profile,
+                    "local_keys": True,
+                }
+                for user_id, account in sorted(app.state.accounts.items())
+            ]
+        }
+
     @app.post("/activate", status_code=201)
     def activate(request: ActivateRequest):
         try:
@@ -158,14 +173,12 @@ def create_app(
                         status_code=409,
                         detail="Local keys already exist",
                     )
-                if request.profile is None:
-                    raise ValueError("profile is required")
+                profile = request.profile or DEFAULT_PROFILE
                 crypto_client = keystore.create_account_keys(
                     key_root,
                     request.user_id,
-                    request.profile,
+                    profile,
                 )
-                profile = request.profile
             else:
                 crypto_client, profile = keystore.load_account_keys(
                     key_root,

@@ -84,19 +84,60 @@ function selectedFileBase64(file) {
   });
 }
 
+function renderAccounts(accounts) {
+  const accountList = document.querySelector("#account-list");
+  accountList.replaceChildren();
+  if (accounts.length === 0) {
+    const empty = document.createElement("span");
+    empty.className = "muted";
+    empty.textContent = "No accounts available.";
+    accountList.append(empty);
+    return;
+  }
+
+  for (const account of accounts) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "account-option";
+    const name = document.createElement("strong");
+    name.textContent = account.label;
+    const details = document.createElement("span");
+    details.textContent = `${account.user_id} · ${account.profile || "Default profile"} · ${account.local_keys ? "Local keys available" : "Ready to activate"}`;
+    button.append(name, details);
+    button.addEventListener("click", () => {
+      userIdInput.value = account.user_id;
+      if (account.profile) {
+        document.querySelector("#profile").value = account.profile;
+      }
+      document.querySelector("#key-mode").value = account.local_keys
+        ? "import"
+        : "generate";
+    });
+    accountList.append(button);
+  }
+}
+
 async function loadCatalog() {
-  const [loadedCatalog, profileResponse] = await Promise.all([
+  const [loadedCatalog, profileResponse, accountResponse] = await Promise.all([
     requestJson("/catalog"),
     requestJson("/profiles"),
+    requestJson("/accounts"),
   ]);
   catalogData = loadedCatalog;
   const profileSelect = document.querySelector("#profile");
   for (const profile of profileResponse.profiles) {
+    if ([...profileSelect.options].some((option) => option.value === profile)) continue;
     const option = document.createElement("option");
     option.value = profile;
     option.textContent = profile.replace("_", " ");
     profileSelect.append(option);
   }
+  if (!profileSelect.value) {
+    profileSelect.value = profileResponse.profiles.includes("profile_A")
+      ? "profile_A"
+      : profileResponse.profiles[0] || "";
+  }
+  renderAccounts(accountResponse.accounts);
 
   const productSelect = document.querySelector("#product-id");
   const discountSelect = document.querySelector("#discount-code");
@@ -133,14 +174,22 @@ async function activate(event) {
   event.preventDefault();
   hideNotice();
   const mode = document.querySelector("#key-mode").value;
+  const profileSelect = document.querySelector("#profile");
+  const selectedProfile = profileSelect.value || "profile_A";
   const response = await requestJson("/activate", "POST", {
     user_id: userId(),
-    profile: document.querySelector("#profile").value,
+    profile: selectedProfile,
     key_mode: mode,
-    initial_balance: Number(document.querySelector("#initial-balance").value),
+    initial_balance: 0,
   });
   renderScalarResult("#account-result", response);
+  await refreshAccounts();
   showNotice(`Account ${response.user_id} activated with ${response.profile}.`);
+}
+
+async function refreshAccounts() {
+  const { accounts } = await requestJson("/accounts");
+  renderAccounts(accounts);
 }
 
 async function checkBalance() {
@@ -246,6 +295,7 @@ async function importKeys() {
   });
   document.querySelector("#profile").value = response.profile;
   document.querySelector("#key-mode").value = "import";
+  await refreshAccounts();
   showNotice(
     `Keys imported locally for ${response.user_id} (${response.profile}).`,
   );

@@ -81,6 +81,24 @@ def _activate(client, user_id="alice", profile="profile_A", balance=100000):
     return response.json()
 
 
+def test_activate_defaults_to_profile_a(live_server, tmp_path):
+    with _client(live_server, tmp_path / "keys") as local:
+        assert local.get("/accounts").json()["accounts"] == []
+
+        response = local.post(
+            "/activate",
+            json={"user_id": "default-profile", "key_mode": "generate"},
+        )
+        assert response.status_code == 201, response.text
+        assert local.app.state.accounts["default-profile"].profile == "profile_A"
+        local_account = next(
+            account
+            for account in local.get("/accounts").json()["accounts"]
+            if account["user_id"] == "default-profile"
+        )
+        assert local_account["local_keys"] is True
+
+
 def test_live_end_to_end_reference_flow_and_history(live_server, tmp_path):
     with _client(live_server, tmp_path / "keys") as local:
         _activate(local)
