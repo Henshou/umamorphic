@@ -1,3 +1,6 @@
+import math
+from types import SimpleNamespace
+
 import pytest
 
 from client import readings
@@ -34,3 +37,12 @@ def test_scalar_and_metadata_readings(tmp_path):
         client.encrypt_metadata(101, 2.5, 3),
     )
     assert metadata.reliable == [True, False, True]
+
+
+def test_scalar_rounding_normalizes_negative_zero():
+    client = SimpleNamespace(decrypt_scalar=lambda _: -0.001)
+
+    scalar = readings.read_scalar(client, "ciphertext")
+
+    assert scalar.rounded == 0.0
+    assert math.copysign(1, scalar.rounded) == 1.0
