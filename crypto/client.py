@@ -1,11 +1,10 @@
 import json
-import uuid
 
 from pathlib import Path
 
 import tenseal as ts
 
-from .config import CKKSConfig, FORMAT_VERSION
+from .config import CKKSConfig
 from .serialization import (
     read_bytes,
     write_bytes,
@@ -19,13 +18,11 @@ class CryptoClient:
     PRIVATE_CONTEXT_FILE = "private_context.bin"
     PUBLIC_CONTEXT_FILE = "public_context.bin"
     PARAMS_FILE = "params.json"
-    ACCOUNT_FILE = "account.json"
 
-    def __init__(self, context, config, user_id, key_id):
+    def __init__(self, context, config, user_id):
         self.context = context
         self.config = config
         self.user_id = user_id
-        self.key_id = key_id
 
         self._configure_context()
 
@@ -85,7 +82,6 @@ class CryptoClient:
         config.validate()
 
         user_id = user_id or account_dir.name
-        key_id = str(uuid.uuid4())
 
         context = ts.context(
             ts.SCHEME_TYPE.CKKS,
@@ -135,53 +131,19 @@ class CryptoClient:
             public_bytes
         )
 
-        metadata = {
-            "format_version": FORMAT_VERSION,
-            "library": "TenSEAL",
-            "library_version": config.library_version,
-            "user_id": user_id,
-            "key_id": key_id
-        }
-
-        write_bytes(
-            account_dir / cls.ACCOUNT_FILE,
-            json.dumps(metadata, indent=4).encode("utf-8"),
-            private=True
-        )
-
         return cls(
             context=context,
             config=config,
             user_id=user_id,
-            key_id=key_id
         )
 
     @classmethod
-    def load_account(cls, account_dir, expected_user_id=None):
+    def load_account(cls, account_dir, user_id=None):
         account_dir = Path(account_dir)
 
         config = CKKSConfig.load(
             account_dir / cls.PARAMS_FILE
         )
-
-        metadata = json.loads(
-            read_bytes(account_dir / cls.ACCOUNT_FILE)
-        )
-
-        if metadata.get("format_version") != FORMAT_VERSION:
-            raise ValueError("Unsupported account format version.")
-
-        if metadata.get("library") != "TenSEAL":
-            raise ValueError("Unsupported cryptographic library.")
-
-        if metadata.get("library_version") != config.library_version:
-            raise ValueError("Inconsistent TenSEAL version metadata.")
-
-        user_id = metadata["user_id"]
-        key_id = metadata["key_id"]
-
-        if expected_user_id is not None and user_id != expected_user_id:
-            raise ValueError("Account user_id mismatch.")
 
         private_bytes = read_bytes(
             account_dir / cls.PRIVATE_CONTEXT_FILE
@@ -208,7 +170,6 @@ class CryptoClient:
             context=context,
             config=config,
             user_id=user_id,
-            key_id=key_id
         )
 
     @staticmethod

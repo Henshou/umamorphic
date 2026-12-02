@@ -3,20 +3,12 @@ from pathlib import Path
 from importlib.metadata import version
 import json
 
-
-FORMAT_VERSION = 1
-
-
 @dataclass
 class CKKSConfig:
     scheme: str = "CKKS"
     poly_modulus_degree: int = 8192
     coeff_mod_bit_sizes: tuple = (60, 40, 40, 60)
     global_scale_bits: int = 40
-
-    format_version: int = FORMAT_VERSION
-    library: str = "TenSEAL"
-    library_version: str = "0.3.16"
 
     @property
     def global_scale(self):
@@ -57,17 +49,6 @@ class CKKSConfig:
             raise ValueError(
                 "Global scale bits must not exceed the middle "
                 "coefficient modulus bit sizes."
-            )
-
-        if self.format_version != FORMAT_VERSION:
-            raise ValueError("Unsupported configuration format version.")
-
-        installed_version = version("tenseal")
-
-        if installed_version != self.library_version:
-            raise RuntimeError(
-                f"Configuration requires TenSEAL {self.library_version}, "
-                f"but installed version is {installed_version}."
             )
 
     def to_dict(self):
