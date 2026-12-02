@@ -10,7 +10,7 @@ import tempfile
 import zipfile
 from pathlib import Path
 
-from crypto import CKKSConfig, CryptoClient
+from crypto import CryptoClient
 from crypto.serialization import read_bytes, write_bytes
 
 from .readings import profile_for_context, profile_to_config
@@ -83,24 +83,9 @@ def _verify_profile(directory: Path, crypto_client: CryptoClient) -> str:
     return profile
 
 
-def _load_crypto_client(directory: Path, user_id: str) -> CryptoClient:
-    config = CKKSConfig.load(directory / "params.json")
-    private_context = CryptoClient.import_private_context(
-        read_bytes(directory / "private_context.bin")
-    )
-    public_context_bytes = read_bytes(directory / "public_context.bin")
-    public_context = CryptoClient.import_public_context(public_context_bytes)
-    CryptoClient._validate_context_pair(
-        private_context=private_context,
-        public_context=public_context,
-    )
-    key_id = hashlib.sha256(public_context_bytes).hexdigest()
-    return CryptoClient(
-        context=private_context,
-        config=config,
-        user_id=user_id,
-        key_id=key_id,
-    )
+def _set_key_id(crypto_client: CryptoClient, directory: Path) -> None:
+    public_context = read_bytes(directory / "public_context.bin")
+    crypto_client.key_id = hashlib.sha256(public_context).hexdigest()
 
 
 def create_account_keys(
@@ -117,10 +102,7 @@ def create_account_keys(
             profile_to_config(profile),
             user_id=user_id,
         )
-        (directory / "account.json").unlink()
-        client.key_id = hashlib.sha256(
-            read_bytes(directory / "public_context.bin")
-        ).hexdigest()
+        _set_key_id(client, directory)
         _write_profile(directory, profile)
         _verify_profile(directory, client)
         return client
@@ -137,6 +119,7 @@ def load_account_keys(
     if not directory.is_dir():
         raise FileNotFoundError(f"No local keystore for {user_id}")
     client = CryptoClient.load_account(directory, user_id=user_id)
+    _set_key_id(client, directory)
     profile = _verify_profile(directory, client)
     return client, profile
 
@@ -197,7 +180,7 @@ def import_archive(
             raise ValueError("Invalid key archive") from exc
 
         try:
-            client = _load_crypto_client(temp_dir, user_id)
+            client = CryptoClient.load_account(temp_dir, user_id=user_id)
         except (KeyError, TypeError) as exc:
             raise ValueError("Invalid key archive") from exc
         profile = profile_for_context(client.config)

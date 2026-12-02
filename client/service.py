@@ -42,7 +42,7 @@ NonnegativeMoney = Annotated[StrictInt | StrictFloat, Field(ge=0)]
 class ActivateRequest(StrictModel):
     user_id: Annotated[StrictStr, Field(min_length=1)]
     profile: StrictStr | None = DEFAULT_PROFILE
-    key_mode: Literal["generate", "import"] = "generate"
+    key_mode: Literal["generate"] = "generate"
     initial_balance: NonnegativeMoney = 0
 
 
@@ -164,32 +164,22 @@ def create_app(
     def activate(request: ActivateRequest):
         try:
             keystore.validate_user_id(request.user_id)
-            if request.key_mode == "generate":
-                if (
-                    request.user_id in app.state.accounts
-                    or keystore.user_directory(key_root, request.user_id).exists()
-                ):
-                    raise HTTPException(
-                        status_code=409,
-                        detail="Local keys already exist",
-                    )
-                profile = request.profile or DEFAULT_PROFILE
-                crypto_client = keystore.create_account_keys(
-                    key_root,
-                    request.user_id,
-                    profile,
+            if (
+                request.user_id in app.state.accounts
+                or keystore.user_directory(key_root, request.user_id).exists()
+            ):
+                raise HTTPException(
+                    status_code=409,
+                    detail="Local keys already exist",
                 )
-            else:
-                crypto_client, profile = keystore.load_account_keys(
-                    key_root,
-                    request.user_id,
-                )
-                if request.profile is not None and request.profile != profile:
-                    raise ValueError("Account profile mismatch")
+            profile = request.profile or DEFAULT_PROFILE
+            crypto_client = keystore.create_account_keys(
+                key_root,
+                request.user_id,
+                profile,
+            )
         except FileExistsError as exc:
             raise HTTPException(status_code=409, detail="Local keys already exist") from exc
-        except FileNotFoundError as exc:
-            raise HTTPException(status_code=400, detail="Import the account keys first") from exc
         except ValueError as exc:
             raise HTTPException(status_code=400, detail=str(exc)) from exc
 

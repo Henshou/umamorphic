@@ -23,11 +23,47 @@
         <div class="section-heading">
           <div>
             <p class="eyebrow">ACCOUNT</p>
-            <h2>Activate or check balance</h2>
+            <h2>Current account</h2>
           </div>
-          <button id="check-balance" class="button secondary" type="button">
-            Check balance
-          </button>
+        </div>
+        <div class="current-account-controls">
+          <label
+            >User ID
+            <select id="current-account" aria-label="Change current account">
+              <option value="">Select an account</option>
+            </select>
+          </label>
+          <div class="account-actions">
+            <button id="open-activate" class="button primary" type="button">
+              Activate
+            </button>
+            <button id="import-keys" class="button secondary" type="button">
+              Import key
+            </button>
+            <button id="export-keys" class="button secondary" type="button" disabled>
+              Export key
+            </button>
+            <button id="check-balance" class="button secondary" type="button" disabled>
+              Check balance
+            </button>
+          </div>
+          <input
+            id="key-file"
+            class="visually-hidden"
+            type="file"
+            accept=".zip,application/zip"
+            aria-label="Select key archive"
+          />
+        </div>
+        <div id="account-result" class="result-grid"></div>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">ACCOUNTS</p>
+            <h2>Account list</h2>
+          </div>
         </div>
         <div
           id="account-list"
@@ -35,10 +71,22 @@
           role="group"
           aria-label="Available accounts"
         ></div>
+      </section>
+
+      <dialog id="activate-dialog" class="modal">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">NEW ACCOUNT</p>
+            <h2>Activate account</h2>
+          </div>
+          <button id="close-activate" class="button secondary" type="button">
+            Close
+          </button>
+        </div>
         <form id="activate-form" class="form-grid">
           <label
             >User ID<input
-              id="user-id"
+              id="activation-user-id"
               name="user_id"
               required
               maxlength="128"
@@ -50,19 +98,11 @@
               <option value="profile_A" selected>Profile A</option>
             </select>
           </label>
-          <label
-            >Key setup
-            <select id="key-mode" name="key_mode">
-              <option value="generate">Generate new keys</option>
-              <option value="import">Use imported keys</option>
-            </select>
-          </label>
           <div class="form-actions">
             <button class="button primary" type="submit">Activate account</button>
           </div>
         </form>
-        <div id="account-result" class="result-grid"></div>
-      </section>
+      </dialog>
 
       <section class="panel">
         <div class="section-heading">
@@ -146,7 +186,7 @@
             <tbody id="history-rows">
               <tr>
                 <td colspan="6" class="empty">
-                  Activate an account to view history.
+                  Select a current account to view history.
                 </td>
               </tr>
             </tbody>
@@ -154,33 +194,7 @@
         </div>
       </section>
 
-      <section class="panel">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">LOCAL KEYSTORE</p>
-            <h2>Import or export keys</h2>
-          </div>
-        </div>
-        <p class="muted">
-          Key archives contain private key material. Store them securely and
-          never commit or share them.
-        </p>
-        <div class="key-actions">
-          <label
-            >Key archive (.zip)<input
-              id="key-file"
-              type="file"
-              accept=".zip,application/zip"
-          /></label>
-          <button id="import-keys" class="button secondary" type="button">
-            Import keys for this user
-          </button>
-          <button id="export-keys" class="button secondary" type="button">
-            Download key archive
-          </button>
-        </div>
-      </section>
     </main>
-    <script src="/static/app.js" defer></script>
+    <script src="/static/app.js?v=2" defer></script>
   </body>
 </html>
