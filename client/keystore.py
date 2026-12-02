@@ -18,7 +18,6 @@ FILE_NAMES = (
     "private_context.bin",
     "public_context.bin",
     "params.json",
-    "account.json",
     "profile.json",
 )
 MAX_ARCHIVE_SIZE = 50 * 1024 * 1024
@@ -113,7 +112,7 @@ def load_account_keys(
     directory = user_directory(root, user_id)
     if not directory.is_dir():
         raise FileNotFoundError(f"No local keystore for {user_id}")
-    client = CryptoClient.load_account(directory, expected_user_id=user_id)
+    client = CryptoClient.load_account(directory, user_id=user_id)
     profile = _verify_profile(directory, client)
     return client, profile
 
