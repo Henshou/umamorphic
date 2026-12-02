@@ -1,5 +1,4 @@
 import io
-import json
 import zipfile
 
 import pytest
@@ -12,8 +11,6 @@ ARCHIVE_NAMES = {
     "private_context.bin",
     "public_context.bin",
     "params.json",
-    "account.json",
-    "profile.json",
 }
 
 
@@ -26,6 +23,7 @@ def test_create_reload_and_old_ciphertext(tmp_path):
     assert reloaded.user_id == "U02"
     assert reloaded.key_id == client.key_id
     assert profile == "profile_A"
+    assert not (root / "U02" / "account.json").exists()
     assert reloaded.decrypt_scalar(old_ciphertext) == pytest.approx(12345.25, abs=0.01)
 
 
@@ -46,6 +44,8 @@ def test_archive_roundtrip_and_public_context(tmp_path):
     loaded, profile = keystore.import_archive(other, "alice", archive)
     assert loaded.user_id == "alice"
     assert profile == "profile_A"
+    assert (other / "alice" / "profile.json").is_file()
+    assert not (other / "alice" / "account.json").exists()
 
 
 @pytest.mark.parametrize("kind", ["extra", "missing", "traversal"])
@@ -61,7 +61,6 @@ def test_archive_name_validation(tmp_path, kind):
         files.pop("private_context.bin")
     else:
         files["../escape.bin"] = b"x"
-        files.pop("account.json")
     out = io.BytesIO()
     with zipfile.ZipFile(out, "w") as zf:
         for name, data in files.items():
@@ -70,16 +69,14 @@ def test_archive_name_validation(tmp_path, kind):
         keystore.import_archive(tmp_path / "imported", "alice", out.getvalue())
 
 
-def test_wrong_user_tampered_private_and_profile_mismatch(tmp_path):
+def test_import_derives_profile_and_rejects_tampered_keys_or_params(tmp_path):
     root = tmp_path / "keys"
     keystore.create_account_keys(root, "alice", "profile_A")
     archive = keystore.export_archive(root, "alice")
 
-    with pytest.raises(ValueError):
-        keystore.import_archive(tmp_path / "wrong", "bob", archive)
-
     with zipfile.ZipFile(io.BytesIO(archive), "r") as zf:
         files = {name: zf.read(name) for name in zf.namelist()}
+
     files["private_context.bin"] = b"tampered"
     out = io.BytesIO()
     with zipfile.ZipFile(out, "w") as zf:
@@ -88,8 +85,7 @@ def test_wrong_user_tampered_private_and_profile_mismatch(tmp_path):
     with pytest.raises(ValueError):
         keystore.import_archive(tmp_path / "tampered", "alice", out.getvalue())
 
-    files = {name: zf.read(name) for name in zf.namelist()} if False else files
-    files["profile.json"] = json.dumps({"profile": "profile_B"}).encode()
+    files["params.json"] = b"{}"
     out = io.BytesIO()
     with zipfile.ZipFile(out, "w") as zf:
         for name, data in files.items():

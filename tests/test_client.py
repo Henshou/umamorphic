@@ -160,8 +160,6 @@ def test_restart_reloads_same_keys_and_import_export(live_server, tmp_path):
                 "params.json",
                 "private_context.bin",
                 "public_context.bin",
-                "account.json",
-                "profile.json",
             }
             params = json.loads(key_archive.read("params.json"))
             assert "poly_modulus_degree" in params
@@ -180,7 +178,6 @@ def test_restart_reloads_same_keys_and_import_export(live_server, tmp_path):
                 "/keys/import",
                 json={
                     "user_id": "alice",
-                    "profile": "profile_A",
                     "archive_b64": base64.b64encode(archive.content).decode("ascii"),
                 },
             )

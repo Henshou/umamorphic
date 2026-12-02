@@ -1,5 +1,6 @@
 """Native CryptoClient keystore and key archive management."""
 
+import hashlib
 import io
 import json
 import os
@@ -9,7 +10,7 @@ import tempfile
 import zipfile
 from pathlib import Path
 
-from crypto import CryptoClient
+from crypto import CKKSConfig, CryptoClient
 from crypto.serialization import read_bytes, write_bytes
 
 from .readings import profile_for_context, profile_to_config
@@ -18,8 +19,6 @@ FILE_NAMES = (
     "private_context.bin",
     "public_context.bin",
     "params.json",
-    "account.json",
-    "profile.json",
 )
 MAX_ARCHIVE_SIZE = 50 * 1024 * 1024
 USER_ID_PATTERN = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$")
@@ -84,6 +83,26 @@ def _verify_profile(directory: Path, crypto_client: CryptoClient) -> str:
     return profile
 
 
+def _load_crypto_client(directory: Path, user_id: str) -> CryptoClient:
+    config = CKKSConfig.load(directory / "params.json")
+    private_context = CryptoClient.import_private_context(
+        read_bytes(directory / "private_context.bin")
+    )
+    public_context_bytes = read_bytes(directory / "public_context.bin")
+    public_context = CryptoClient.import_public_context(public_context_bytes)
+    CryptoClient._validate_context_pair(
+        private_context=private_context,
+        public_context=public_context,
+    )
+    key_id = hashlib.sha256(public_context_bytes).hexdigest()
+    return CryptoClient(
+        context=private_context,
+        config=config,
+        user_id=user_id,
+        key_id=key_id,
+    )
+
+
 def create_account_keys(
     root: str | Path, user_id: str, profile: str
 ) -> CryptoClient:
@@ -98,6 +117,10 @@ def create_account_keys(
             profile_to_config(profile),
             user_id=user_id,
         )
+        (directory / "account.json").unlink()
+        client.key_id = hashlib.sha256(
+            read_bytes(directory / "public_context.bin")
+        ).hexdigest()
         _write_profile(directory, profile)
         _verify_profile(directory, client)
         return client
@@ -113,7 +136,7 @@ def load_account_keys(
     directory = user_directory(root, user_id)
     if not directory.is_dir():
         raise FileNotFoundError(f"No local keystore for {user_id}")
-    client = CryptoClient.load_account(directory, expected_user_id=user_id)
+    client = _load_crypto_client(directory, user_id)
     profile = _verify_profile(directory, client)
     return client, profile
 
@@ -165,22 +188,20 @@ def import_archive(
                     if total > MAX_ARCHIVE_SIZE:
                         raise ValueError("Key archive is too large")
                     data = archive.read(name)
-                    write_bytes(temp_dir / name, data, private=(name in {
-                        "private_context.bin",
-                        "account.json",
-                    }))
+                    write_bytes(
+                        temp_dir / name,
+                        data,
+                        private=(name == "private_context.bin"),
+                    )
         except (zipfile.BadZipFile, OSError) as exc:
             raise ValueError("Invalid key archive") from exc
 
         try:
-            account = json.loads(read_bytes(temp_dir / "account.json"))
-            archive_user_id = account.get("user_id")
-        except Exception as exc:
-            raise ValueError("Invalid account.json") from exc
-        if archive_user_id != user_id:
-            raise ValueError("Imported user_id does not match requested user_id")
-
-        client = CryptoClient.load_account(temp_dir, expected_user_id=user_id)
-        _profile = _verify_profile(temp_dir, client)
+            client = _load_crypto_client(temp_dir, user_id)
+        except (KeyError, TypeError) as exc:
+            raise ValueError("Invalid key archive") from exc
+        profile = profile_for_context(client.config)
+        _write_profile(temp_dir, profile)
+        _verify_profile(temp_dir, client)
         os.replace(temp_dir, destination)
     return load_account_keys(base, user_id)
