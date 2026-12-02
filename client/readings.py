@@ -91,7 +91,10 @@ def read_scalar(client: CryptoClient, ct_b64: str) -> ScalarReading:
     raw = client.decrypt_scalar(ct_b64)
     if not math.isfinite(raw):
         raise ValueError("Expected a finite scalar ciphertext")
-    return ScalarReading(raw=raw, rounded=round(raw, 2))
+    rounded = round(raw, 2)
+    if rounded == 0:
+        rounded = 0.0
+    return ScalarReading(raw=raw, rounded=rounded)
 
 
 def read_metadata(client: CryptoClient, ct_b64: str) -> MetadataReading:
