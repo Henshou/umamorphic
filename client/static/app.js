@@ -4,6 +4,7 @@ const currentAccountSelect = document.querySelector("#current-account");
 const activationUserIdInput = document.querySelector("#activation-user-id");
 const activationDialog = document.querySelector("#activate-dialog");
 const keyFileInput = document.querySelector("#key-file");
+const currentAccountStatus = document.querySelector("#current-account-status");
 const notice = document.querySelector("#notice");
 const warning = document.querySelector("#negative-warning");
 let catalogData = null;
@@ -30,7 +31,9 @@ async function request(path, options = {}) {
     } catch (_error) {
       // Keep the generic HTTP status when the response is not JSON.
     }
-    throw new Error(message);
+    const error = new Error(message);
+    error.status = response.status;
+    throw error;
   }
   return response;
 }
@@ -74,9 +77,28 @@ function renderScalarResult(target, data, fields = ["balance"]) {
 }
 
 function userId() {
-  const value = currentAccountSelect.value;
-  if (!value) throw new Error("Select a current account first.");
-  return value;
+  const account = localAccounts.find(
+    (item) => item.user_id === currentAccountSelect.value,
+  );
+  if (!account) throw new Error("Select a current account first.");
+  if (account.key_status === "needs_import") {
+    throw new Error("Import the original key archive to repair this account first.");
+  }
+  return account.user_id;
+}
+
+function updateCurrentAccountStatus() {
+  const account = localAccounts.find(
+    (item) => item.user_id === currentAccountSelect.value,
+  );
+  const needsImport = account?.key_status === "needs_import";
+  currentAccountStatus.hidden = !needsImport;
+  currentAccountStatus.textContent = needsImport
+    ? "Key mismatch: import the original account key archive to repair this account."
+    : "";
+  document.querySelector("#import-keys").disabled = !account;
+  document.querySelector("#export-keys").disabled = !account || needsImport;
+  document.querySelector("#check-balance").disabled = !account || needsImport;
 }
 
 function clearAccountResults() {
@@ -112,8 +134,7 @@ function selectCurrentAccount(selectedUserId) {
   selectedAccountUserId = selectedUserId;
   currentAccountSelect.value = selectedUserId;
   updateSelectedAccountCard();
-  document.querySelector("#export-keys").disabled = !selectedUserId;
-  document.querySelector("#check-balance").disabled = !selectedUserId;
+  updateCurrentAccountStatus();
   if (changed) {
     clearAccountResults();
   }
@@ -141,8 +162,7 @@ function renderAccounts(accounts, preferredUserId = currentAccountSelect.value) 
     currentAccountSelect.append(option);
   }
   currentAccountSelect.value = selectedUserId;
-  document.querySelector("#export-keys").disabled = !selectedUserId;
-  document.querySelector("#check-balance").disabled = !selectedUserId;
+  updateCurrentAccountStatus();
   if (changed) {
     clearAccountResults();
   }
@@ -165,7 +185,9 @@ function renderAccounts(accounts, preferredUserId = currentAccountSelect.value) 
     const name = document.createElement("strong");
     name.textContent = account.label;
     const details = document.createElement("span");
-    details.textContent = `${account.profile || "Default profile"} · ${account.local_keys ? "Local keys available" : "Ready to activate"}`;
+    details.textContent = account.key_status === "needs_import"
+      ? `${account.profile} · Key mismatch · Import required`
+      : `${account.profile || "Default profile"} · ${account.local_keys ? "Local keys available" : "Ready to activate"}`;
     button.append(name, details);
     button.addEventListener("click", () => {
       selectCurrentAccount(account.user_id);
@@ -238,11 +260,26 @@ async function activate(event) {
   }
   const profileSelect = document.querySelector("#profile");
   const selectedProfile = profileSelect.value || "profile_A";
-  const response = await requestJson("/activate", "POST", {
-    user_id: newUserId,
-    profile: selectedProfile,
-    initial_balance: 0,
-  });
+  let response;
+  try {
+    response = await requestJson("/activate", "POST", {
+      user_id: newUserId,
+      profile: selectedProfile,
+      initial_balance: 0,
+    });
+  } catch (error) {
+    if (error.status !== 409 || error.message !== "Account already exists") {
+      throw error;
+    }
+    activationDialog.close();
+    await refreshAccounts(newUserId);
+    activationUserIdInput.value = "";
+    showNotice(
+      "The server already has this account. Its local key is different; import the original key archive to repair it.",
+      true,
+    );
+    return;
+  }
   activationDialog.close();
   await refreshAccounts(response.user_id);
   renderScalarResult("#account-result", response);
@@ -349,17 +386,38 @@ async function loadHistory() {
   }
 }
 
-function importKeys() {
+function selectedFileBase64(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result).split(",")[1]);
+    reader.onerror = () =>
+      reject(new Error("Could not read the selected key archive."));
+    reader.readAsDataURL(file);
+  });
+}
+
+async function importKeys() {
+  const currentUserId = currentAccountSelect.value;
+  const account = localAccounts.find(
+    (item) => item.user_id === currentUserId,
+  );
+  if (!account) {
+    throw new Error("Select a current account first.");
+  }
   if (keyFileInput.files.length === 0) {
     keyFileInput.click();
     return;
   }
-  keyFileInput.value = "";
-  // TODO: Finish import after the server adds public-key-to-user_id lookup.
-  showNotice(
-    "Key import is not finished: the server lookup API is not available yet. The archive was not uploaded.",
-    true,
-  );
+  try {
+    const response = await requestJson("/keys/import", "POST", {
+      user_id: currentUserId,
+      archive_b64: await selectedFileBase64(keyFileInput.files[0]),
+    });
+    await refreshAccounts(response.user_id);
+    showNotice(`Keys restored for ${response.user_id} (${response.profile}).`);
+  } finally {
+    keyFileInput.value = "";
+  }
 }
 
 async function exportKeys() {

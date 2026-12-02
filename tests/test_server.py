@@ -5,10 +5,8 @@ import base64
 import pytest
 import tenseal as ts
 from fastapi.testclient import TestClient
-
 from server.app import create_app
 from server.evaluator import ciphertext_level_scale
-
 
 PROFILE = {
     "poly_modulus_degree": 8192,
@@ -142,6 +140,96 @@ def test_context_containing_secret_key_is_rejected(client, crypto):
             "balance_ct_b64": encrypted(ctx, [100]),
         },
     )
+    assert response.status_code == 400
+
+
+def test_verify_returns_true_for_registered_public_key(client, crypto):
+    ctx, public = crypto
+    activate(client, ctx, public)
+
+    response = client.post(
+        "/verify",
+        json={
+            "user_id": "alice",
+            "public_key": b64(
+                public.serialize(
+                    save_public_key=True,
+                    save_secret_key=False,
+                    save_relin_keys=True,
+                    save_galois_keys=False,
+                )
+            )
+        },
+    )
+
+    assert response.status_code == 200
+    assert response.json() is True
+
+
+def test_verify_returns_false_for_unregistered_public_key(client, crypto):
+    ctx, public = crypto
+    activate(client, ctx, public)
+    other_ctx = ts.context(
+        ts.SCHEME_TYPE.CKKS,
+        PROFILE["poly_modulus_degree"],
+        coeff_mod_bit_sizes=PROFILE["coeff_mod_bit_sizes"],
+    )
+    other_ctx.global_scale = 2**40
+    other_ctx.generate_relin_keys()
+    other_public = ts.context_from(
+        other_ctx.serialize(
+            save_public_key=True,
+            save_secret_key=False,
+            save_relin_keys=True,
+            save_galois_keys=False,
+        )
+    )
+
+    response = client.post(
+        "/verify",
+        json={
+            "user_id": "alice",
+            "public_key": b64(
+                other_public.serialize(
+                    save_public_key=True,
+                    save_secret_key=False,
+                    save_relin_keys=True,
+                    save_galois_keys=False,
+                )
+            )
+        },
+    )
+
+    assert response.status_code == 200
+    assert response.json() is False
+
+
+def test_verify_rejects_invalid_public_context(client):
+    response = client.post(
+        "/verify",
+        json={"user_id": "alice", "public_key": "not-base64"},
+    )
+
+    assert response.status_code == 400
+
+
+def test_verify_rejects_context_with_secret_key(client, crypto):
+    ctx, _ = crypto
+    response = client.post(
+        "/verify",
+        json={
+            "user_id": "alice",
+            "public_key": b64(
+                ctx.serialize(
+                    save_public_key=True,
+                    save_secret_key=True,
+                    save_relin_keys=True,
+                    save_galois_keys=False,
+                )
+            )
+        },
+    )
+
     assert response.status_code == 400
 
 

@@ -29,6 +29,7 @@ DEFAULT_PROFILE = "profile_A"
 class LocalAccount:
     crypto: CryptoClient
     profile: str
+    key_status: str = keystore.KEY_STATUS_VALID
 
 
 class StrictModel(BaseModel):
@@ -101,7 +102,11 @@ def create_app(
                 type(exc).__name__,
             )
             raise RuntimeError("Cannot load local keystore") from exc
-        app.state.accounts[user_id] = LocalAccount(crypto_client, profile)
+        app.state.accounts[user_id] = LocalAccount(
+            crypto_client,
+            profile,
+            keystore.account_key_status(key_root, user_id),
+        )
 
     @app.exception_handler(RequestValidationError)
     async def invalid_request_handler(_request, _exc: RequestValidationError):
@@ -155,6 +160,7 @@ def create_app(
                     "label": user_id,
                     "profile": account.profile,
                     "local_keys": True,
+                    "key_status": account.key_status,
                 }
                 for user_id, account in sorted(app.state.accounts.items())
             ]
@@ -187,13 +193,19 @@ def create_app(
         app.state.accounts[request.user_id] = account
         balance_b64 = crypto_client.encrypt(request.initial_balance)
         public_b64 = crypto_client.export_public_context_b64()
-        result = remote(
-            lambda: api.activate(
-                request.user_id,
-                public_b64,
-                balance_b64,
+        try:
+            result = remote(
+                lambda: api.activate(
+                    request.user_id,
+                    public_b64,
+                    balance_b64,
+                )
             )
-        )
+        except HTTPException as exc:
+            if exc.status_code == 409:
+                keystore.mark_keys_needing_import(key_root, request.user_id)
+                account.key_status = keystore.KEY_STATUS_NEEDS_IMPORT
+            raise
         return {
             "user_id": request.user_id,
             "profile": profile,
@@ -303,19 +315,37 @@ def create_app(
     def import_keys(request: KeyImportRequest):
         try:
             keystore.validate_user_id(request.user_id)
-            if (
-                request.user_id in app.state.accounts
-                or keystore.user_directory(key_root, request.user_id).exists()
-            ):
-                raise HTTPException(status_code=409, detail="Local keys already exist")
+
+            def verify_public_key(public_key_b64: str) -> bool:
+                try:
+                    return remote(
+                        lambda: api.verify_public_key(
+                            request.user_id, public_key_b64
+                        )
+                    )
+                except HTTPException as exc:
+                    if exc.status_code == 404:
+                        raise HTTPException(
+                            status_code=503,
+                            detail=(
+                                "Server /verify endpoint is unavailable; "
+                                "keys were not imported"
+                            ),
+                        ) from exc
+                    raise
+
             crypto_client, profile = keystore.import_archive(
                 key_root,
                 request.user_id,
                 _b64_decode(request.archive_b64),
+                expected_profile=request.profile,
+                verify_public_key=verify_public_key,
             )
-            if request.profile is not None and request.profile != profile:
-                raise ValueError("Imported profile mismatch")
-            app.state.accounts[request.user_id] = LocalAccount(crypto_client, profile)
+            app.state.accounts[request.user_id] = LocalAccount(
+                crypto_client,
+                profile,
+                keystore.KEY_STATUS_VALID,
+            )
         except FileExistsError as exc:
             raise HTTPException(status_code=409, detail="Local keys already exist") from exc
         except ValueError as exc:

@@ -37,7 +37,7 @@
             <button id="open-activate" class="button primary" type="button">
               Activate
             </button>
-            <button id="import-keys" class="button secondary" type="button">
+            <button id="import-keys" class="button secondary" type="button" disabled>
               Import key
             </button>
             <button id="export-keys" class="button secondary" type="button" disabled>
@@ -55,6 +55,12 @@
             aria-label="Select key archive"
           />
         </div>
+        <p
+          id="current-account-status"
+          class="key-status-badge"
+          role="status"
+          hidden
+        ></p>
         <div id="account-result" class="result-grid"></div>
       </section>
 

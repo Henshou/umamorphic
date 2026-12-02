@@ -187,6 +187,64 @@ def test_restart_reloads_same_keys_and_import_export(live_server, tmp_path):
         assert original_context.has_secret_key()
 
 
+def test_import_rejects_another_accounts_key_and_preserves_balance(
+    live_server, tmp_path
+):
+    with _client(live_server, tmp_path / "source-keys") as source:
+        _activate(source, user_id="alice", balance=1000)
+        _activate(source, user_id="bob", balance=7000)
+        alice_archive = source.post("/keys/export/alice").content
+        bob_archive = source.post("/keys/export/bob").content
+
+    with _client(live_server, tmp_path / "recovery-keys") as recovery:
+        duplicate = recovery.post(
+            "/activate",
+            json={"user_id": "alice", "key_mode": "generate"},
+        )
+        assert duplicate.status_code == 409
+        assert (
+            recovery.get("/accounts").json()["accounts"][0]["key_status"]
+            == "needs_import"
+        )
+
+        rejected = recovery.post(
+            "/keys/import",
+            json={
+                "user_id": "alice",
+                "archive_b64": base64.b64encode(bob_archive).decode("ascii"),
+            },
+        )
+        assert rejected.status_code == 400
+        assert (
+            recovery.get("/accounts").json()["accounts"][0]["key_status"]
+            == "needs_import"
+        )
+
+        restored = recovery.post(
+            "/keys/import",
+            json={
+                "user_id": "alice",
+                "archive_b64": base64.b64encode(alice_archive).decode("ascii"),
+            },
+        )
+        assert restored.status_code == 200, restored.text
+        assert recovery.get("/balance/alice").json()["balance"]["rounded"] == pytest.approx(
+            1000, abs=1
+        )
+
+        rejected_after_restore = recovery.post(
+            "/keys/import",
+            json={
+                "user_id": "alice",
+                "archive_b64": base64.b64encode(bob_archive).decode("ascii"),
+            },
+        )
+        assert rejected_after_restore.status_code == 400
+        assert recovery.get("/balance/alice").json()["balance"]["rounded"] == pytest.approx(
+            1000, abs=1
+        )
+
+
 def test_distinct_accounts_have_distinct_keys(live_server, tmp_path):
     with _client(live_server, tmp_path / "keys") as local:
         _activate(local, user_id="alice", balance=1000)

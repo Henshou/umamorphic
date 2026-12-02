@@ -2,10 +2,8 @@ import io
 import zipfile
 
 import pytest
-
 from client import keystore
 from crypto import CryptoClient
-
 
 ARCHIVE_NAMES = {
     "private_context.bin",

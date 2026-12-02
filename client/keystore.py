@@ -7,11 +7,13 @@ import os
 import re
 import shutil
 import tempfile
+import uuid
 import zipfile
+from collections.abc import Callable
 from pathlib import Path
 
 from crypto import CryptoClient
-from crypto.serialization import read_bytes, write_bytes
+from crypto.serialization import read_bytes, to_base64, write_bytes
 
 from .readings import profile_for_context, profile_to_config
 
@@ -22,6 +24,8 @@ FILE_NAMES = (
 )
 MAX_ARCHIVE_SIZE = 50 * 1024 * 1024
 USER_ID_PATTERN = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$")
+KEY_STATUS_VALID = "valid"
+KEY_STATUS_NEEDS_IMPORT = "needs_import"
 
 
 def validate_user_id(user_id: str) -> str:
@@ -50,22 +54,52 @@ def list_users(root: str | Path) -> list[str]:
     )
 
 
-def _write_profile(directory: Path, profile: str) -> None:
+def _write_profile(
+    directory: Path,
+    profile: str,
+    key_status: str = KEY_STATUS_VALID,
+) -> None:
     write_bytes(
         directory / "profile.json",
-        json.dumps({"profile": profile}, indent=2).encode("utf-8"),
+        json.dumps(
+            {"profile": profile, "key_status": key_status},
+            indent=2,
+        ).encode("utf-8"),
     )
 
 
-def _read_profile(directory: Path) -> str:
+def _read_profile_data(directory: Path) -> dict:
     try:
         data = json.loads(read_bytes(directory / "profile.json").decode("utf-8"))
     except Exception as exc:
         raise ValueError("Missing or invalid profile.json") from exc
+    if not isinstance(data, dict):
+        raise TypeError("Invalid profile.json")
+    return data
+
+
+def _read_profile(directory: Path) -> str:
+    data = _read_profile_data(directory)
     profile = data.get("profile")
     if not isinstance(profile, str):
         raise TypeError("Invalid profile.json")
     return profile
+
+
+def account_key_status(root: str | Path, user_id: str) -> str:
+    directory = user_directory(root, user_id)
+    if not directory.is_dir():
+        raise FileNotFoundError(f"No local keystore for {user_id}")
+    status = _read_profile_data(directory).get("key_status", KEY_STATUS_VALID)
+    if status not in (KEY_STATUS_VALID, KEY_STATUS_NEEDS_IMPORT):
+        raise ValueError("Invalid key status in profile.json")
+    return status
+
+
+def mark_keys_needing_import(root: str | Path, user_id: str) -> None:
+    directory = user_directory(root, user_id)
+    profile = _read_profile(directory)
+    _write_profile(directory, profile, KEY_STATUS_NEEDS_IMPORT)
 
 
 def _verify_profile(directory: Path, crypto_client: CryptoClient) -> str:
@@ -140,6 +174,8 @@ def import_archive(
     root: str | Path,
     user_id: str,
     archive_bytes: bytes,
+    expected_profile: str | None = None,
+    verify_public_key: Callable[[str], bool] | None = None,
 ) -> tuple[CryptoClient, str]:
     validate_user_id(user_id)
     if not isinstance(archive_bytes, bytes):
@@ -150,8 +186,16 @@ def import_archive(
     base = Path(root).expanduser().resolve()
     base.mkdir(parents=True, exist_ok=True)
     destination = user_directory(base, user_id)
+    replace_existing = False
     if destination.exists():
-        raise FileExistsError("Local account keys already exist")
+        if not destination.is_dir():
+            raise FileExistsError("Local account keys already exist")
+        account_key_status(base, user_id)
+        if verify_public_key is None:
+            raise ValueError(
+                "Existing local keys can only be replaced after server verification"
+            )
+        replace_existing = True
 
     with tempfile.TemporaryDirectory(prefix=".umamorphic-import-", dir=str(base)) as temp:
         temp_dir = Path(temp)
@@ -184,7 +228,24 @@ def import_archive(
         except (KeyError, TypeError) as exc:
             raise ValueError("Invalid key archive") from exc
         profile = profile_for_context(client.config)
+        if expected_profile is not None and expected_profile != profile:
+            raise ValueError("Imported profile mismatch")
         _write_profile(temp_dir, profile)
         _verify_profile(temp_dir, client)
-        os.replace(temp_dir, destination)
+        if verify_public_key is not None and not verify_public_key(
+            to_base64(read_bytes(temp_dir / "public_context.bin"))
+        ):
+            raise ValueError("Imported public key does not match the server account")
+        backup = None
+        if replace_existing:
+            backup = base / f".umamorphic-backup-{uuid.uuid4().hex}"
+            os.replace(destination, backup)
+        try:
+            os.replace(temp_dir, destination)
+        except Exception:
+            if backup is not None:
+                os.replace(backup, destination)
+            raise
+        if backup is not None:
+            shutil.rmtree(backup)
     return load_account_keys(base, user_id)

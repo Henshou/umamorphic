@@ -1,13 +1,15 @@
 """CKKS context validation and encrypted billing operations."""
 
 import math
-from functools import lru_cache
+import tempfile
+from functools import cache
+from pathlib import Path
 from typing import Any
 
 import tenseal as ts
 
 
-@lru_cache(maxsize=None)
+@cache
 def _profile_parameter_id(
     degree: int, coeff_sizes: tuple[int, ...]
 ) -> tuple[int, ...]:
@@ -57,6 +59,14 @@ def load_public_context(
         raise
     except Exception as exc:
         raise ValueError("Invalid CKKS context") from exc
+
+
+def public_key_bytes(ctx: ts.Context) -> bytes:
+    """Serialize only the public key for identity comparisons."""
+    with tempfile.TemporaryDirectory() as temp_dir:
+        key_path = Path(temp_dir) / "public_key.bin"
+        ctx.public_key().data.save(str(key_path))
+        return key_path.read_bytes()
 
 
 def load_ct(ctx: ts.Context, b64: str) -> ts.CKKSVector:
