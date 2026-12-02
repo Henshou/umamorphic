@@ -12,11 +12,13 @@ docker compose up --build
 
 Open http://localhost:8001.
 
-The server API is available at http://localhost:8000. Docker Compose keeps
-the store database and client keystore in separate named volumes:
+The server API is available at http://localhost:8000. Docker Compose stores
+the server SQLite database in a named volume, while the client keystore uses
+temporary storage:
 
 - `umamorphic_server-data` — server SQLite database
-- `umamorphic_client-keystore` — private client key material at `/app/accounts`
+- `/app/accounts` — client private keys in a tmpfs mount; Docker clears this
+  folder when the client container stops or restarts
 
 Stop the containers with:
 
@@ -24,11 +26,19 @@ Stop the containers with:
 docker compose down
 ```
 
-Add `-v` only when you intentionally want to delete both persisted volumes:
+The server database, including server-side account records and transaction
+history, remains persistent. Clearing the client keystore does not delete that
+server data. Add `-v` only when you intentionally want to delete the server
+database volume:
 
 ```powershell
 docker compose down -v
 ```
+
+If you previously used the persistent client-keystore volume, it remains
+unused after this change. After confirming you no longer need its keys, remove
+that old volume separately with `docker volume rm umamorphic_client-keystore`;
+this does not delete the server database.
 
 ### Local Python
 
