@@ -95,7 +95,148 @@ Transaction IDs and quantities are rounded only when each raw value is within
 Encrypted metadata slot order is `[product_id, quantity, discount_id]`; the
 product and discount labels are looked up from the public `/catalog` response.
 
+## REST API contract (server, port 8000)
+
+All bodies are JSON (`Content-Type: application/json`). Every ciphertext and
+the public context are TenSEAL 0.3.16 native serializations encoded as
+**standard Base64** (RFC 4648, with padding, no line breaks). Plaintext values
+of balances, top-up amounts, quantities and bills never appear in requests,
+responses, the database or the server log.
+
+Data that is sent in the clear on purpose: `user_id`, `product_id`,
+`discount_code`, `tx_id`, and the public catalog. The server also sees request
+times, request counts and message sizes.
+
+### Status codes
+
+| Code | Meaning |
+|---|---|
+| `200 OK` | Read or top-up succeeded |
+| `201 Created` | Account activated or transaction recorded |
+| `400 Bad Request` | Malformed JSON, wrong type, missing or extra field, empty string, invalid Base64, object that fails to load, CKKS parameters that match no allowed profile, context containing a secret key, wrong metadata slot count, unknown `product_id` or `discount_code` |
+| `404 Not Found` | `user_id` has not been activated (**chosen convention** for inactive accounts) |
+| `409 Conflict` | `POST /activate` for a `user_id` that already exists; the existing account is left untouched |
+| `500 Internal Server Error` | Unexpected storage failure; the database transaction is rolled back |
+
+Request validation runs before the account lookup, so a malformed request for
+an unknown user returns `400`, not `404`. A rejected request never changes the
+stored balance or history. Errors have the shape `{"detail": "<message>"}`;
+schema errors always return `{"detail": "Invalid request"}`.
+
+### `GET /catalog`
+
+Public product list and discount rules (from `server/catalog.json`).
+
+```json
+{
+  "products": [{"product_id": 1, "name": "Notebook", "price": 12500}, "..."],
+  "discounts": [
+    {"discount_code": "NONE",    "discount_id": 0, "percent": 0.0, "fixed": 0},
+    {"discount_code": "SAVE10",  "discount_id": 1, "percent": 0.1, "fixed": 0},
+    {"discount_code": "LESS500", "discount_id": 2, "percent": 0.0, "fixed": 500},
+    {"discount_code": "COMBO",   "discount_id": 3, "percent": 0.1, "fixed": 500}
+  ]
+}
+```
+
+### Activate: `POST /activate` → `201`
+
+| Field | Type | Description |
+|---|---|---|
+| `user_id` | string, non-empty | Account identifier |
+| `context_b64` | string (Base64) | Public TenSEAL context: CKKS parameters + public key `pk` + relinearization key `rk`. Must **not** contain the secret key |
+| `balance_ct_b64` | string (Base64) | Ciphertext of the initial balance `0`, encrypted by the client |
+
+The server loads the context, rejects it if it holds a secret key or lacks
+`pk`/`rk`, and checks that degree, modulus chain and scale match one of
+`config/profile_*.json`. It stores the context, the matched profile and the
+balance ciphertext under `user_id`.
+
+```json
+// request
+{"user_id": "alice", "context_b64": "ClZeoRAEAQ...", "balance_ct_b64": "CgEB..."}
+// response 201
+{"status": "active", "user_id": "alice", "balance_ct_b64": "CgEB..."}
+```
+
+### CheckBalance: `GET /balance/{user_id}` → `200`
+
+```json
+{"user_id": "alice", "balance_ct_b64": "CgEB..."}
+```
+
+### Topup: `POST /topup` → `200`
+
+| Field | Type | Description |
+|---|---|---|
+| `user_id` | string, non-empty | Account identifier |
+| `amount_ct_b64` | string (Base64) | Ciphertext of the top-up amount (integer or decimal) |
+
+The server computes `balance' = balance ⊕ amount` (levels aligned with
+TenSEAL `auto_mod_switch`) and stores it.
+
+```json
+// request
+{"user_id": "alice", "amount_ct_b64": "CgEB..."}
+// response 200
+{"user_id": "alice", "balance_ct_b64": "CgEB..."}
+```
+
+### Transact: `POST /transact` → `201`
+
+| Field | Type | Description |
+|---|---|---|
+| `user_id` | string, non-empty | Account identifier |
+| `product_id` | integer | Must exist in the catalog |
+| `discount_code` | string or `null` (optional) | Must exist in the catalog; omitted or `null` means `NONE` |
+| `quantity_ct_b64` | string (Base64) | Ciphertext of the quantity, 1 slot |
+| `metadata_ct_b64` | string (Base64) | Ciphertext vector of 3 slots: `[product_id, quantity, discount_id]` |
+
+The server evaluates Algorithm 1 of the spec: it encrypts the price `p`,
+`1 − d` and `k` with the account's `pk`, then computes
+`t = ((Enc(p) ⊗ Enc(q)) ⊗ Enc(1−d)) ⊖ Enc(k)` and `balance' = balance ⊖ t`.
+Each `⊗` is a ciphertext-by-ciphertext multiplication followed by
+relinearization and rescaling (TenSEAL `auto_relin`/`auto_rescale`). The
+balance update and the new history row are committed in one SQLite
+transaction. The balance may become negative; the client detects this after
+decryption.
+
+```json
+// request
+{"user_id": "alice", "product_id": 1, "discount_code": "COMBO",
+ "quantity_ct_b64": "CgEB...", "metadata_ct_b64": "CgEB..."}
+// response 201
+{"tx_id": 1, "bill_ct_b64": "CgEB...", "balance_ct_b64": "CgEB..."}
+```
+
+### GetTransact: `GET /transactions/{user_id}` → `200`
+
+History in `tx_id` order. An active account with no purchases returns an
+empty list.
+
+```json
+{"user_id": "alice",
+ "transactions": [{"tx_id": 1, "metadata_ct_b64": "CgEB...", "bill_ct_b64": "CgEB..."}]}
+```
+
 ## Validation
 
-Run all tests with `python -m pytest tests`. Client integration tests start a
-live local HTTP server and exercise the trusted service against it.
+Run all tests with `python -m pytest tests` (on Windows with the Python
+launcher: `py -3 -m pytest tests`). Client integration tests start a live
+local HTTP server and exercise the trusted service against it.
+
+| File | Covers |
+|---|---|
+| `tests/test_server.py` | U01, U02 (server restart), U03, U04/U05 chain, rollback on failed history insert |
+| `tests/test_limits.py` | U07 depth limit per profile (writes `tests/results/u07_depth_<profile>.json`), U08 invalid payloads and undetected forged ciphertexts, U09 foreign relinearization key, U10 inactive account |
+| `tests/test_client.py` | End-to-end flow, key export/import and restart, error metrics |
+
+Server performance (spec Table 2.7, server evaluation and artifact sizes,
+5 warm-up + 30 measured runs per profile):
+
+```powershell
+py -3 benchmarks/server_benchmark.py
+```
+
+Raw samples, median/P95 summaries and artifact sizes are written to
+`benchmarks/results/`.

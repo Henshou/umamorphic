@@ -1,0 +1,25 @@
+profile,artifact,binary_bytes,binary_kib,base64_bytes,base64_kib
+profile_A,"params (TenSEAL context, no keys)",101,0.1,136,0.13
+profile_A,public context pk only,528306,515.92,704408,687.9
+profile_A,public context pk+rk (stored by server),2644691,2582.71,3526256,3443.61
+profile_A,rk (difference pk+rk - pk only),2116385,2066.78,2821848,2755.71
+profile_A,"ciphertext balance (fresh, level L)",416068,406.32,554760,541.76
+profile_A,ciphertext topup amount,415550,405.81,554068,541.08
+profile_A,ciphertext quantity,416132,406.38,554844,541.84
+profile_A,ciphertext metadata (3 slots),415000,405.27,553336,540.37
+profile_A,ciphertext bill (after 2 mults),218189,213.08,290920,284.1
+profile_A,ciphertext balance (after transact),218195,213.08,290928,284.11
+profile_A,public_key (SEAL),528409,516.02,704548,688.04
+profile_A,relin_key (SEAL),2114921,2065.35,2819896,2753.8
+profile_B,"params (TenSEAL context, no keys)",109,0.11,148,0.14
+profile_B,public context pk only,1316542,1285.69,1755392,1714.25
+profile_B,public context pk+rk (stored by server),7902943,7717.72,10537260,10290.29
+profile_B,rk (difference pk+rk - pk only),6586401,6432.03,8781868,8576.04
+profile_B,"ciphertext balance (fresh, level L)",1053991,1029.29,1405324,1372.39
+profile_B,ciphertext topup amount,1052981,1028.3,1403976,1371.07
+profile_B,ciphertext quantity,1053862,1029.16,1405152,1372.22
+profile_B,ciphertext metadata (3 slots),1052348,1027.68,1403132,1370.25
+profile_B,ciphertext bill (after 2 mults),657289,641.88,876388,855.85
+profile_B,ciphertext balance (after transact),657391,641.98,876524,855.98
+profile_B,public_key (SEAL),1315317,1284.49,1753756,1712.65
+profile_B,relin_key (SEAL),6585978,6431.62,8781304,8575.49
