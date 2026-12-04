@@ -159,6 +159,28 @@ balance ciphertext under `user_id`.
 {"status": "active", "user_id": "alice", "balance_ct_b64": "CgEB..."}
 ```
 
+### Verify key ownership: `POST /verify` → `200`
+
+Used by the client after a key import to check that the imported keys belong
+to an existing account. Not one of the five spec services.
+
+| Field | Type | Description |
+|---|---|---|
+| `user_id` | string, non-empty | Account identifier |
+| `public_key` | string (Base64) | Public TenSEAL context (same format as `context_b64`); must not contain the secret key |
+
+The server compares the serialized public key with the one stored for
+`user_id`. The response body is a bare JSON boolean: `true` if they match,
+`false` if they differ **or the account does not exist** (this endpoint does
+not return `404`). An invalid or secret-key-bearing context returns `400`.
+
+```json
+// request
+{"user_id": "alice", "public_key": "ClZeoRAEAQ..."}
+// response 200
+true
+```
+
 ### CheckBalance: `GET /balance/{user_id}` → `200`
 
 ```json
