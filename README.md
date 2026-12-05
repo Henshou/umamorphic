@@ -73,7 +73,8 @@ library security checks remain enabled; Profile B uses its 16384-degree chain.
 An account's context and keys are isolated from every other account.
 
 Each user has a local folder containing `private_context.bin`,
-`public_context.bin`, `params.json`, `account.json`, and `profile.json`.
+`public_context.bin`, `params.json`, and `profile.json`. The account identity
+comes from the local folder name; a separate `account.json` is not used.
 TenSEAL stores both the public key and relinearization key inside the serialized
 public context. Therefore:
 
@@ -82,9 +83,11 @@ public context. Therefore:
 - `public.key` plus `relin.key` are equivalent to `public_context.bin`
   (PK+RK); this file is sent to the remote store.
 
-Key export downloads these five files as a ZIP; key import restores that archive
-locally. The local keystore, `.bin` files, `profile.json`, and `*-keys.zip`
-archives are ignored by `.gitignore`. Never commit or share private key material.
+Key export downloads only `params.json`, `private_context.bin`, and
+`public_context.bin` as a ZIP. Import derives and writes `profile.json` from
+`params.json`. The local keystore, `.bin` files, `profile.json`, and
+`*-keys.zip` archives are ignored by `.gitignore`. Never commit or share private
+key material.
 
 The UI shows the raw approximate CKKS decryption beside cent-rounded money.
 Transaction IDs and quantities are rounded only when each raw value is within

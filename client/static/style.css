@@ -112,9 +112,68 @@ h2 {
   outline: 2px solid #087f7533;
 }
 
+.account-option.selected {
+  border-color: var(--primary);
+  background: #edf7f5;
+}
+
 .account-option span {
   color: var(--muted);
   font-size: 12px;
+}
+
+.current-account-controls {
+  display: grid;
+  grid-template-columns: minmax(200px, 280px) minmax(0, 1fr);
+  align-items: end;
+  gap: 12px;
+}
+
+.account-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.account-actions .button.primary {
+  width: auto;
+}
+
+.modal {
+  width: min(520px, calc(100% - 32px));
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+}
+
+.modal::backdrop {
+  background: #15243080;
+}
+
+.key-status-badge {
+  display: inline-block;
+  margin: 12px 0 0;
+  padding: 8px 10px;
+  border: 1px solid #efb4b1;
+  border-radius: 6px;
+  background: var(--red-bg);
+  color: var(--red);
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 label {
@@ -328,7 +387,8 @@ td code {
 
   .form-grid,
   .inline-form,
-  .key-actions {
+  .key-actions,
+  .current-account-controls {
     grid-template-columns: 1fr;
   }
 
@@ -336,5 +396,13 @@ td code {
   .section-heading .button {
     width: 100%;
     min-width: 0;
+  }
+
+  .account-actions {
+    justify-content: stretch;
+  }
+
+  .account-actions .button {
+    flex: 1 1 140px;
   }
 }

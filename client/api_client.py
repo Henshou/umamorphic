@@ -55,6 +55,20 @@ class StoreAPI:
             )
         )
 
+    def verify_public_key(self, user_id: str, public_key_b64: str) -> bool:
+        public_check = CryptoClient.import_public_context_b64(public_key_b64)
+        if public_check.has_secret_key():
+            raise ValueError("Public key must not contain a secret key")
+        result = self._json(
+            self.client.post(
+                "/verify",
+                json={"user_id": user_id, "public_key": public_key_b64},
+            )
+        )
+        if type(result) is not bool:
+            raise RemoteAPIError(502, "Server returned an invalid /verify response")
+        return result
+
     def balance(self, user_id: str) -> dict[str, Any]:
         return self._json(self.client.get(f"/balance/{user_id}"))
 

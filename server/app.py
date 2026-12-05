@@ -17,7 +17,6 @@ from . import evaluator
 from .db import Database
 from .validators import decode_b64, encode_b64, load_profiles
 
-
 LOGGER = logging.getLogger("umamorphic.server")
 SERVER_DIR = Path(__file__).resolve().parent
 CATALOG = json.loads((SERVER_DIR / "catalog.json").read_text(encoding="utf-8"))
@@ -34,6 +33,11 @@ class ActivateRequest(StrictModel):
     user_id: Annotated[StrictStr, Field(min_length=1)]
     context_b64: Annotated[StrictStr, Field(min_length=1)]
     balance_ct_b64: Annotated[StrictStr, Field(min_length=1)]
+
+
+class VerifyRequest(StrictModel):
+    user_id: Annotated[StrictStr, Field(min_length=1)]
+    public_key: Annotated[StrictStr, Field(min_length=1)]
 
 
 class TopupRequest(StrictModel):
@@ -99,6 +103,19 @@ def create_app(database_path: str | Path | None = None) -> FastAPI:
             "user_id": request.user_id,
             "balance_ct_b64": encode_b64(balance.serialize()),
         }
+
+    @app.post("/verify")
+    def verify(request: VerifyRequest) -> bool:
+        try:
+            candidate = evaluator.load_public_context(request.public_key)
+            candidate_key = evaluator.public_key_bytes(candidate)
+        except ValueError as exc:
+            raise _client_error(exc) from exc
+        context_b64 = database.public_context(request.user_id)
+        if context_b64 is None:
+            return False
+        stored = evaluator.load_public_context(context_b64)
+        return evaluator.public_key_bytes(stored) == candidate_key
 
     @app.get("/balance/{user_id}")
     def get_balance(user_id: str):

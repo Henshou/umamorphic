@@ -1,9 +1,15 @@
 "use strict";
 
-const userIdInput = document.querySelector("#user-id");
+const currentAccountSelect = document.querySelector("#current-account");
+const activationUserIdInput = document.querySelector("#activation-user-id");
+const activationDialog = document.querySelector("#activate-dialog");
+const keyFileInput = document.querySelector("#key-file");
+const currentAccountStatus = document.querySelector("#current-account-status");
 const notice = document.querySelector("#notice");
 const warning = document.querySelector("#negative-warning");
 let catalogData = null;
+let localAccounts = [];
+let selectedAccountUserId = "";
 
 function showNotice(message, isError = false) {
   notice.textContent = message;
@@ -25,7 +31,9 @@ async function request(path, options = {}) {
     } catch (_error) {
       // Keep the generic HTTP status when the response is not JSON.
     }
-    throw new Error(message);
+    const error = new Error(message);
+    error.status = response.status;
+    throw error;
   }
   return response;
 }
@@ -69,28 +77,102 @@ function renderScalarResult(target, data, fields = ["balance"]) {
 }
 
 function userId() {
-  const value = userIdInput.value.trim();
-  if (!value) throw new Error("Enter a user ID first.");
-  return value;
+  const account = localAccounts.find(
+    (item) => item.user_id === currentAccountSelect.value,
+  );
+  if (!account) throw new Error("Select a current account first.");
+  if (account.key_status === "needs_import") {
+    throw new Error("Import the original key archive to repair this account first.");
+  }
+  return account.user_id;
 }
 
-function selectedFileBase64(file) {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => resolve(String(reader.result).split(",")[1]);
-    reader.onerror = () =>
-      reject(new Error("Could not read the selected key archive."));
-    reader.readAsDataURL(file);
-  });
+function updateCurrentAccountStatus() {
+  const account = localAccounts.find(
+    (item) => item.user_id === currentAccountSelect.value,
+  );
+  const needsImport = account?.key_status === "needs_import";
+  currentAccountStatus.hidden = !needsImport;
+  currentAccountStatus.textContent = needsImport
+    ? "Key mismatch: import the original account key archive to repair this account."
+    : "";
+  document.querySelector("#import-keys").disabled = !account;
+  document.querySelector("#export-keys").disabled = !account || needsImport;
+  document.querySelector("#check-balance").disabled = !account || needsImport;
 }
 
-function renderAccounts(accounts) {
+function clearAccountResults() {
+  for (const selector of [
+    "#account-result",
+    "#topup-result",
+    "#checkout-result",
+  ]) {
+    document.querySelector(selector).replaceChildren();
+  }
+  const rows = document.querySelector("#history-rows");
+  const row = document.createElement("tr");
+  const cell = document.createElement("td");
+  cell.colSpan = 6;
+  cell.className = "empty";
+  cell.textContent = "Select a current account to view history.";
+  row.append(cell);
+  rows.replaceChildren(row);
+  warning.hidden = true;
+  hideNotice();
+}
+
+function updateSelectedAccountCard() {
+  for (const button of document.querySelectorAll(".account-option")) {
+    const selected = button.dataset.userId === currentAccountSelect.value;
+    button.classList.toggle("selected", selected);
+    button.setAttribute("aria-pressed", String(selected));
+  }
+}
+
+function selectCurrentAccount(selectedUserId) {
+  const changed = selectedAccountUserId !== selectedUserId;
+  selectedAccountUserId = selectedUserId;
+  currentAccountSelect.value = selectedUserId;
+  updateSelectedAccountCard();
+  updateCurrentAccountStatus();
+  if (changed) {
+    clearAccountResults();
+  }
+}
+
+function renderAccounts(accounts, preferredUserId = currentAccountSelect.value) {
+  localAccounts = accounts;
+  const selectedUserId = accounts.some(
+    (account) => account.user_id === preferredUserId,
+  )
+    ? preferredUserId
+    : accounts[0]?.user_id || "";
+  const changed = selectedAccountUserId !== selectedUserId;
+  selectedAccountUserId = selectedUserId;
+  currentAccountSelect.replaceChildren();
+  const placeholder = document.createElement("option");
+  placeholder.value = "";
+  placeholder.textContent = "Select an account";
+  currentAccountSelect.append(placeholder);
+
+  for (const account of accounts) {
+    const option = document.createElement("option");
+    option.value = account.user_id;
+    option.textContent = account.user_id;
+    currentAccountSelect.append(option);
+  }
+  currentAccountSelect.value = selectedUserId;
+  updateCurrentAccountStatus();
+  if (changed) {
+    clearAccountResults();
+  }
+
   const accountList = document.querySelector("#account-list");
   accountList.replaceChildren();
   if (accounts.length === 0) {
     const empty = document.createElement("span");
     empty.className = "muted";
-    empty.textContent = "No accounts available.";
+    empty.textContent = "No local accounts yet.";
     accountList.append(empty);
     return;
   }
@@ -99,22 +181,20 @@ function renderAccounts(accounts) {
     const button = document.createElement("button");
     button.type = "button";
     button.className = "account-option";
+    button.dataset.userId = account.user_id;
     const name = document.createElement("strong");
     name.textContent = account.label;
     const details = document.createElement("span");
-    details.textContent = `${account.user_id} · ${account.profile || "Default profile"} · ${account.local_keys ? "Local keys available" : "Ready to activate"}`;
+    details.textContent = account.key_status === "needs_import"
+      ? `${account.profile} · Key mismatch · Import required`
+      : `${account.profile || "Default profile"} · ${account.local_keys ? "Local keys available" : "Ready to activate"}`;
     button.append(name, details);
     button.addEventListener("click", () => {
-      userIdInput.value = account.user_id;
-      if (account.profile) {
-        document.querySelector("#profile").value = account.profile;
-      }
-      document.querySelector("#key-mode").value = account.local_keys
-        ? "import"
-        : "generate";
+      selectCurrentAccount(account.user_id);
     });
     accountList.append(button);
   }
+  updateSelectedAccountCard();
 }
 
 async function loadCatalog() {
@@ -173,23 +253,43 @@ async function loadCatalog() {
 async function activate(event) {
   event.preventDefault();
   hideNotice();
-  const mode = document.querySelector("#key-mode").value;
+  const newUserId = activationUserIdInput.value.trim();
+  if (!newUserId) throw new Error("Enter a user ID.");
+  if (localAccounts.some((account) => account.user_id === newUserId)) {
+    throw new Error("This user already has local keys. Select it from the account list.");
+  }
   const profileSelect = document.querySelector("#profile");
   const selectedProfile = profileSelect.value || "profile_A";
-  const response = await requestJson("/activate", "POST", {
-    user_id: userId(),
-    profile: selectedProfile,
-    key_mode: mode,
-    initial_balance: 0,
-  });
+  let response;
+  try {
+    response = await requestJson("/activate", "POST", {
+      user_id: newUserId,
+      profile: selectedProfile,
+      initial_balance: 0,
+    });
+  } catch (error) {
+    if (error.status !== 409 || error.message !== "Account already exists") {
+      throw error;
+    }
+    activationDialog.close();
+    await refreshAccounts(newUserId);
+    activationUserIdInput.value = "";
+    showNotice(
+      "The server already has this account. Its local key is different; import the original key archive to repair it.",
+      true,
+    );
+    return;
+  }
+  activationDialog.close();
+  await refreshAccounts(response.user_id);
   renderScalarResult("#account-result", response);
-  await refreshAccounts();
+  activationUserIdInput.value = "";
   showNotice(`Account ${response.user_id} activated with ${response.profile}.`);
 }
 
-async function refreshAccounts() {
+async function refreshAccounts(preferredUserId = currentAccountSelect.value) {
   const { accounts } = await requestJson("/accounts");
-  renderAccounts(accounts);
+  renderAccounts(accounts, preferredUserId);
 }
 
 async function checkBalance() {
@@ -286,19 +386,38 @@ async function loadHistory() {
   }
 }
 
-async function importKeys() {
-  const file = document.querySelector("#key-file").files[0];
-  if (!file) throw new Error("Choose a key archive first.");
-  const response = await requestJson("/keys/import", "POST", {
-    user_id: userId(),
-    archive_b64: await selectedFileBase64(file),
+function selectedFileBase64(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result).split(",")[1]);
+    reader.onerror = () =>
+      reject(new Error("Could not read the selected key archive."));
+    reader.readAsDataURL(file);
   });
-  document.querySelector("#profile").value = response.profile;
-  document.querySelector("#key-mode").value = "import";
-  await refreshAccounts();
-  showNotice(
-    `Keys imported locally for ${response.user_id} (${response.profile}).`,
+}
+
+async function importKeys() {
+  const currentUserId = currentAccountSelect.value;
+  const account = localAccounts.find(
+    (item) => item.user_id === currentUserId,
   );
+  if (!account) {
+    throw new Error("Select a current account first.");
+  }
+  if (keyFileInput.files.length === 0) {
+    keyFileInput.click();
+    return;
+  }
+  try {
+    const response = await requestJson("/keys/import", "POST", {
+      user_id: currentUserId,
+      archive_b64: await selectedFileBase64(keyFileInput.files[0]),
+    });
+    await refreshAccounts(response.user_id);
+    showNotice(`Keys restored for ${response.user_id} (${response.profile}).`);
+  } finally {
+    keyFileInput.value = "";
+  }
 }
 
 async function exportKeys() {
@@ -331,6 +450,18 @@ document
   .querySelector("#activate-form")
   .addEventListener("submit", withErrors(activate));
 document
+  .querySelector("#open-activate")
+  .addEventListener("click", () => {
+    hideNotice();
+    activationDialog.showModal();
+  });
+document
+  .querySelector("#close-activate")
+  .addEventListener("click", () => activationDialog.close());
+currentAccountSelect.addEventListener("change", () =>
+  selectCurrentAccount(currentAccountSelect.value),
+);
+document
   .querySelector("#check-balance")
   .addEventListener("click", withErrors(checkBalance));
 document
@@ -345,6 +476,7 @@ document
 document
   .querySelector("#import-keys")
   .addEventListener("click", withErrors(importKeys));
+keyFileInput.addEventListener("change", withErrors(importKeys));
 document
   .querySelector("#export-keys")
   .addEventListener("click", withErrors(exportKeys));

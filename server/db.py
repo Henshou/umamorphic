@@ -57,6 +57,16 @@ class Database:
         finally:
             connection.close()
 
+    def public_context(self, user_id: str) -> str | None:
+        connection = self.connect()
+        try:
+            row = connection.execute(
+                "SELECT context_b64 FROM accounts WHERE user_id = ?", (user_id,)
+            ).fetchone()
+            return str(row["context_b64"]) if row is not None else None
+        finally:
+            connection.close()
+
     def account_operation(
         self,
         user_id: str,
