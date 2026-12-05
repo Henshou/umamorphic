@@ -1,6 +1,7 @@
 import pytest
 
 from crypto import CryptoClient, CryptoEvaluator
+from server.evaluator import public_key_bytes
 
 
 def test_two_accounts_have_different_keys(tmp_path):
@@ -14,7 +15,7 @@ def test_two_accounts_have_different_keys(tmp_path):
         user_id="user_002"
     )
 
-    assert account_1.key_id != account_2.key_id
+    assert public_key_bytes(account_1.context) != public_key_bytes(account_2.context)
 
     encrypted_1 = account_1.encrypt(1000.0)
 
