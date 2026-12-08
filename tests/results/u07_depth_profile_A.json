@@ -1,0 +1,43 @@
+{
+  "profile": "profile_A",
+  "stages": [
+    {
+      "stage": 0,
+      "chain_index": 3,
+      "scale": 1099511627776.0,
+      "reference": 1.5,
+      "decrypted": 1.4999999999408904
+    },
+    {
+      "stage": 1,
+      "chain_index": 2,
+      "scale": 1099511627776.0,
+      "reference": 2.25,
+      "decrypted": 2.250000302831829,
+      "abs_error": 3.0283182894663696e-07,
+      "rel_error": 1.3459192397628308e-07
+    },
+    {
+      "stage": 2,
+      "chain_index": 1,
+      "scale": 1099511627776.0,
+      "reference": 3.375,
+      "decrypted": 3.3750027198959116,
+      "abs_error": 2.71989591160704e-06,
+      "rel_error": 8.058950849206044e-07
+    },
+    {
+      "stage": 3,
+      "chain_index": 0,
+      "scale": 1099511627776.0,
+      "reference": 5.0625,
+      "decrypted": 5.06250777845848,
+      "abs_error": 7.778458479990036e-06,
+      "rel_error": 1.536485625677044e-06
+    }
+  ],
+  "refusal": {
+    "stage": 4,
+    "error": "ValueError: scale out of bounds"
+  }
+}

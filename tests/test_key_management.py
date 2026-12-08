@@ -1,4 +1,5 @@
 from crypto import CryptoClient, CryptoEvaluator
+from server.evaluator import public_key_bytes
 
 
 def test_private_and_public_context(tmp_path):
@@ -39,16 +40,16 @@ def test_account_reload_without_new_keys(tmp_path):
         user_id="user_001"
     )
 
-    original_key_id = original.key_id
+    encrypted_before_reload = original.encrypt(12345.0)
 
     restored = CryptoClient.load_account(
         account_dir,
-        expected_user_id="user_001"
+        user_id="user_001"
     )
 
-    assert restored.key_id == original_key_id
+    # Same key pair, not a newly generated one.
+    assert public_key_bytes(restored.context) == public_key_bytes(original.context)
 
-    encrypted = restored.encrypt(12345.0)
-    decrypted = restored.decrypt_scalar(encrypted)
-
+    # Ciphertext made before the reload still decrypts with the reloaded key.
+    decrypted = restored.decrypt_scalar(encrypted_before_reload)
     assert abs(decrypted - 12345.0) < 1e-3

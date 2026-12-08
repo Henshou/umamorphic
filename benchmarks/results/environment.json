@@ -1,0 +1,11 @@
+{
+  "timestamp_utc": "2026-11-29T05:21:51+00:00",
+  "os": "Windows-10-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+  "cpu_count": 12,
+  "python": "3.11.9",
+  "implementation": "CPython",
+  "tenseal": "0.3.16",
+  "timer": "time.perf_counter_ns",
+  "percentile_method": "nearest-rank, position ceil(0.95 n), 1-based"
+}
