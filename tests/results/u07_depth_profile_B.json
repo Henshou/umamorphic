@@ -6,43 +6,43 @@
       "chain_index": 4,
       "scale": 1099511627776.0,
       "reference": 1.5,
-      "decrypted": 1.5000000044968913
+      "decrypted": 1.5000000023438047
     },
     {
       "stage": 1,
       "chain_index": 3,
       "scale": 1099511627776.0,
       "reference": 2.25,
-      "decrypted": 2.250003222748567,
-      "abs_error": 3.2227485671221245e-06,
-      "rel_error": 1.432332696498722e-06
+      "decrypted": 2.25000322484161,
+      "abs_error": 3.224841610194318e-06,
+      "rel_error": 1.4332629378641413e-06
     },
     {
       "stage": 2,
       "chain_index": 2,
       "scale": 1099511627776.0,
       "reference": 3.375,
-      "decrypted": 3.3750155938650965,
-      "abs_error": 1.559386509653038e-05,
-      "rel_error": 4.620404473046038e-06
+      "decrypted": 3.3750156068637507,
+      "abs_error": 1.560686375068343e-05,
+      "rel_error": 4.624255926128424e-06
     },
     {
       "stage": 3,
       "chain_index": 1,
       "scale": 1099511627776.0,
       "reference": 5.0625,
-      "decrypted": 5.06254149700476,
-      "abs_error": 4.1497004760415734e-05,
-      "rel_error": 8.196939211933972e-06
+      "decrypted": 5.06254152000829,
+      "abs_error": 4.1520008290163446e-05,
+      "rel_error": 8.20148311904463e-06
     },
     {
       "stage": 4,
       "chain_index": 0,
       "scale": 1099511627776.0,
       "reference": 7.59375,
-      "decrypted": 7.5938475429583585,
-      "abs_error": 9.754295835850968e-05,
-      "rel_error": 1.2845163240626789e-05
+      "decrypted": 7.593847597239146,
+      "abs_error": 9.759723914637419e-05,
+      "rel_error": 1.285231132791759e-05
     }
   ],
   "refusal": {
