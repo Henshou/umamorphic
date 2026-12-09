@@ -1,5 +1,34 @@
 # Umamorphic CKKS Store
 
+A simple online store whose balances and purchases stay encrypted on the
+server. It uses the Cheon–Kim–Kim–Song (CKKS) homomorphic encryption scheme:
+the user's device generates the keys, encrypts top-up amounts, quantities and
+transaction metadata, and decrypts the results. The server activates accounts,
+adds top-ups to the encrypted balance, computes each bill
+`t = p × q × (1 − d) − k` and subtracts it from the balance directly on
+ciphertexts, and stores the encrypted balance and history. The secret key never
+leaves the user's device.
+
+Five services are available through a web GUI and an HTTP REST API: Activate,
+CheckBalance, Topup, Transact and GetTransact. Course assignment: IF4020
+Kriptografi, Tugas 4, 2026/2027.
+
+## Tech stack
+
+| Component | Technology |
+|---|---|
+| Language | Python 3.11 |
+| Homomorphic encryption | [TenSEAL](https://github.com/OpenMined/TenSEAL) 0.3.16 (CKKS, built on Microsoft SEAL, NTT built in). Documentation and tutorials: https://github.com/OpenMined/TenSEAL/tree/main/tutorials |
+| Server (remote store) | FastAPI 0.115.12 on Uvicorn 0.34.2, port 8000 |
+| Server storage | SQLite (`server/schema.sql`), file `server/store.sqlite3` or the `server-data` Docker volume |
+| Client (trusted local service) | FastAPI + Uvicorn on port 8001, httpx 0.28.1 to call the server |
+| Web GUI | Plain HTML, CSS and JavaScript (`client/static/`), served by the client |
+| Validation | Pydantic 2.11.3 |
+| Tests | pytest 8.3.5 |
+| Packaging | Docker and Docker Compose (`Dockerfile`, `compose.yaml`) |
+
+Exact versions are pinned in `requirements.txt`.
+
 ## Run the services
 
 ### Docker (recommended)
@@ -64,9 +93,69 @@ public context, public catalog identifiers, and ciphertext only.
 The account card lists accounts with keys in the local keystore. Selecting one
 fills the activation form.
 
+## Using the GUI
+
+Open the client at http://localhost:8001 (Docker) or http://127.0.0.1:8001
+(local Python). Every result panel shows three things side by side: the
+rounded value, the raw decrypted float before rounding, and a Base64 preview
+of the ciphertext that travelled over the network.
+
+1. **Activate**: press **Activate**, enter a **User ID**, choose a **CKKS
+   profile** (Profile A by default, or Profile B), then press **Activate
+   account**. The client generates `sk`, `pk` and `rk` locally, encrypts the
+   initial balance 0 and sends only the public context and the ciphertext to
+   the server. The new account appears in **Account list** and becomes the
+   current account.
+2. **Choose the current account**: pick it in the **User ID** selector of the
+   **Current account** card, or click it in **Account list**. All other
+   actions apply to this account.
+3. **CheckBalance**: press **Check balance**. The client fetches the encrypted
+   balance and decrypts it. A red warning appears when the decrypted balance is
+   negative.
+4. **Topup**: in **Add funds**, enter an integer or decimal amount and press
+   **Encrypt and top up**. The panel shows the encrypted amount and the new
+   balance.
+5. **Transact**: in **Checkout**, choose a **Product**, a whole **Quantity**
+   and a **Discount code** (NONE, SAVE10, LESS500, COMBO), then press
+   **Encrypt and checkout**. Quantity and the metadata vector
+   `[product_id, quantity, discount_id]` are encrypted; the panel shows the
+   decrypted quantity, bill, new balance and metadata. The purchase still
+   succeeds when the balance is too low, and the balance then shows as
+   negative.
+6. **GetTransact**: in **Transactions**, press **Refresh history**. Each row
+   shows the transaction ID, the product, quantity and discount recovered from
+   the encrypted metadata, the decrypted bill with its raw value, and a
+   ciphertext preview.
+7. **Export key**: press **Export key** to download `<user_id>-keys.zip`
+   (`params.json`, `private_context.bin`, `public_context.bin`). Store it
+   safely: it contains the secret key.
+8. **Import key** (restore after the local keys are lost, for example after the
+   client container restarts): activate the same **User ID** again with the
+   same **CKKS profile**. The server already knows the account, so the client
+   shows a key-mismatch message and marks the new local keys as needing
+   import. Select the account, press **Import key** and choose the exported
+   ZIP. The client asks the server (`POST /verify`) whether the archive's
+   public key belongs to that user; keys from another account are rejected.
+   The old balance and history decrypt correctly again.
+
 ## Profiles, keystore, and security
 
-CKKS settings are loaded from `config/profile_*.json`. Profile A uses a
+CKKS settings are loaded from `config/profile_*.json`, separate from the
+application code:
+
+| Parameter | Profile A | Profile B |
+|---|---|---|
+| Polynomial modulus degree `N` | 8192 | 16384 |
+| Slots per ciphertext (`N/2`) | 4096 | 8192 |
+| Coefficient modulus chain (bits) | `[50, 40, 40, 40, 48]` | `[60, 40, 40, 40, 40, 60]` |
+| Total modulus size | 218 bits | 280 bits |
+| Scaling factor Δ | 2^40 | 2^40 |
+| Ciphertext × ciphertext multiplications without bootstrapping | 3 | 4 |
+| Security level | 128-bit (TenSEAL/SEAL default check, left enabled) | 128-bit |
+
+The transaction flow needs 2 consecutive multiplications, so both profiles
+run every service. The measured depth limit is in
+`tests/results/u07_depth_<profile>.json`. Profile A uses a
 218-bit coefficient-modulus chain because the originally requested 240-bit
 chain exceeds TenSEAL's enforced 128-bit-security limit for degree 8192. The
 library security checks remain enabled; Profile B uses its 16384-degree chain.
