@@ -1,0 +1,524 @@
+{
+  "description": "Rangkaian transaksi berurutan untuk uji akurasi. Setiap rangkaian dimulai dari akun baru dengan saldo 0. Nilai acuan dihitung dengan Decimal.",
+  "tolerance_abs": 1.0,
+  "tolerance_note": "Batas galat absolut yang diterima untuk nilai uang (Rupiah), ditetapkan sebelum pengujian.",
+  "sequences": [
+    {
+      "id": "R1",
+      "note": "Contoh acuan spek lalu transaksi tanpa diskon dan topup desimal",
+      "ops": [
+        {
+          "op": "topup",
+          "amount": 100000
+        },
+        {
+          "op": "transact",
+          "product_id": 1,
+          "quantity": 2,
+          "discount_code": "COMBO"
+        },
+        {
+          "op": "transact",
+          "product_id": 2,
+          "quantity": 1,
+          "discount_code": "NONE"
+        },
+        {
+          "op": "topup",
+          "amount": 0.5
+        }
+      ],
+      "operation_count": 4,
+      "counts": {
+        "topup": 2,
+        "transact": 2
+      }
+    },
+    {
+      "id": "R2",
+      "note": "Topup bulat dan desimal, ketiga jenis diskon",
+      "ops": [
+        {
+          "op": "topup",
+          "amount": 50000
+        },
+        {
+          "op": "topup",
+          "amount": 12345.67
+        },
+        {
+          "op": "transact",
+          "product_id": 3,
+          "quantity": 1,
+          "discount_code": "SAVE10"
+        },
+        {
+          "op": "transact",
+          "product_id": 6,
+          "quantity": 2,
+          "discount_code": "LESS500"
+        },
+        {
+          "op": "topup",
+          "amount": 0.01
+        },
+        {
+          "op": "transact",
+          "product_id": 5,
+          "quantity": 1,
+          "discount_code": "NONE"
+        }
+      ],
+      "operation_count": 6,
+      "counts": {
+        "topup": 3,
+        "transact": 3
+      }
+    },
+    {
+      "id": "R3",
+      "note": "Saldo tidak mencukupi (U06): saldo menjadi negatif",
+      "ops": [
+        {
+          "op": "topup",
+          "amount": 10000
+        },
+        {
+          "op": "transact",
+          "product_id": 4,
+          "quantity": 1,
+          "discount_code": "NONE"
+        },
+        {
+          "op": "transact",
+          "product_id": 1,
+          "quantity": 1,
+          "discount_code": "COMBO"
+        },
+        {
+          "op": "topup",
+          "amount": 70000
+        },
+        {
+          "op": "transact",
+          "product_id": 2,
+          "quantity": 3,
+          "discount_code": "SAVE10"
+        },
+        {
+          "op": "topup",
+          "amount": 2500.25
+        },
+        {
+          "op": "transact",
+          "product_id": 6,
+          "quantity": 1,
+          "discount_code": "LESS500"
+        },
+        {
+          "op": "transact",
+          "product_id": 5,
+          "quantity": 2,
+          "discount_code": "NONE"
+        }
+      ],
+      "operation_count": 8,
+      "counts": {
+        "topup": 3,
+        "transact": 5
+      }
+    },
+    {
+      "id": "R4",
+      "note": "20 operasi acak (seed 4020)",
+      "ops": [
+        {
+          "op": "topup",
+          "amount": 250000
+        },
+        {
+          "op": "topup",
+          "amount": 33720.59
+        },
+        {
+          "op": "topup",
+          "amount": 98000
+        },
+        {
+          "op": "topup",
+          "amount": 71000
+        },
+        {
+          "op": "transact",
+          "product_id": 2,
+          "quantity": 1,
+          "discount_code": "LESS500"
+        },
+        {
+          "op": "transact",
+          "product_id": 2,
+          "quantity": 1,
+          "discount_code": "NONE"
+        },
+        {
+          "op": "topup",
+          "amount": 2000
+        },
+        {
+          "op": "transact",
+          "product_id": 1,
+          "quantity": 3,
+          "discount_code": "SAVE10"
+        },
+        {
+          "op": "transact",
+          "product_id": 5,
+          "quantity": 3,
+          "discount_code": "SAVE10"
+        },
+        {
+          "op": "transact",
+          "product_id": 6,
+          "quantity": 2,
+          "discount_code": "SAVE10"
+        },
+        {
+          "op": "transact",
+          "product_id": 5,
+          "quantity": 3,
+          "discount_code": "NONE"
+        },
+        {
+          "op": "transact",
+          "product_id": 4,
+          "quantity": 5,
+          "discount_code": "NONE"
+        },
+        {
+          "op": "topup",
+          "amount": 82000
+        },
+        {
+          "op": "transact",
+          "product_id": 2,
+          "quantity": 1,
+          "discount_code": "NONE"
+        },
+        {
+          "op": "topup",
+          "amount": 4037.97
+        },
+        {
+          "op": "transact",
+          "product_id": 6,
+          "quantity": 3,
+          "discount_code": "SAVE10"
+        },
+        {
+          "op": "transact",
+          "product_id": 2,
+          "quantity": 4,
+          "discount_code": "LESS500"
+        },
+        {
+          "op": "topup",
+          "amount": 25000
+        },
+        {
+          "op": "transact",
+          "product_id": 2,
+          "quantity": 5,
+          "discount_code": "NONE"
+        },
+        {
+          "op": "topup",
+          "amount": 9333.18
+        }
+      ],
+      "operation_count": 20,
+      "counts": {
+        "topup": 9,
+        "transact": 11
+      }
+    },
+    {
+      "id": "R5",
+      "note": "50 operasi acak (seed 4020), untuk melihat akumulasi galat",
+      "ops": [
+        {
+          "op": "topup",
+          "amount": 250000
+        },
+        {
+          "op": "transact",
+          "product_id": 5,
+          "quantity": 1,
+          "discount_code": "LESS500"
+        },
+        {
+          "op": "transact",
+          "product_id": 5,
+          "quantity": 3,
+          "discount_code": "SAVE10"
+        },
+        {
+          "op": "topup",
+          "amount": 74500
+        },
+        {
+          "op": "transact",
+          "product_id": 2,
+          "quantity": 5,
+          "discount_code": "COMBO"
+        },
+        {
+          "op": "transact",
+          "product_id": 3,
+          "quantity": 3,
+          "discount_code": "SAVE10"
+        },
+        {
+          "op": "transact",
+          "product_id": 2,
+          "quantity": 5,
+          "discount_code": "COMBO"
+        },
+        {
+          "op": "transact",
+          "product_id": 2,
+          "quantity": 1,
+          "discount_code": "NONE"
+        },
+        {
+          "op": "transact",
+          "product_id": 4,
+          "quantity": 1,
+          "discount_code": "SAVE10"
+        },
+        {
+          "op": "topup",
+          "amount": 35096.69
+        },
+        {
+          "op": "transact",
+          "product_id": 1,
+          "quantity": 1,
+          "discount_code": "SAVE10"
+        },
+        {
+          "op": "transact",
+          "product_id": 2,
+          "quantity": 4,
+          "discount_code": "SAVE10"
+        },
+        {
+          "op": "transact",
+          "product_id": 4,
+          "quantity": 3,
+          "discount_code": "NONE"
+        },
+        {
+          "op": "transact",
+          "product_id": 4,
+          "quantity": 1,
+          "discount_code": "NONE"
+        },
+        {
+          "op": "transact",
+          "product_id": 1,
+          "quantity": 2,
+          "discount_code": "SAVE10"
+        },
+        {
+          "op": "transact",
+          "product_id": 2,
+          "quantity": 4,
+          "discount_code": "NONE"
+        },
+        {
+          "op": "transact",
+          "product_id": 4,
+          "quantity": 4,
+          "discount_code": "COMBO"
+        },
+        {
+          "op": "topup",
+          "amount": 24556.35
+        },
+        {
+          "op": "topup",
+          "amount": 23875.77
+        },
+        {
+          "op": "topup",
+          "amount": 90000
+        },
+        {
+          "op": "transact",
+          "product_id": 6,
+          "quantity": 3,
+          "discount_code": "LESS500"
+        },
+        {
+          "op": "transact",
+          "product_id": 5,
+          "quantity": 3,
+          "discount_code": "LESS500"
+        },
+        {
+          "op": "transact",
+          "product_id": 5,
+          "quantity": 3,
+          "discount_code": "LESS500"
+        },
+        {
+          "op": "topup",
+          "amount": 98000
+        },
+        {
+          "op": "topup",
+          "amount": 43500
+        },
+        {
+          "op": "topup",
+          "amount": 38176.13
+        },
+        {
+          "op": "topup",
+          "amount": 18550.66
+        },
+        {
+          "op": "topup",
+          "amount": 25000
+        },
+        {
+          "op": "topup",
+          "amount": 7873.66
+        },
+        {
+          "op": "transact",
+          "product_id": 5,
+          "quantity": 3,
+          "discount_code": "LESS500"
+        },
+        {
+          "op": "transact",
+          "product_id": 4,
+          "quantity": 4,
+          "discount_code": "NONE"
+        },
+        {
+          "op": "transact",
+          "product_id": 3,
+          "quantity": 2,
+          "discount_code": "SAVE10"
+        },
+        {
+          "op": "transact",
+          "product_id": 1,
+          "quantity": 3,
+          "discount_code": "LESS500"
+        },
+        {
+          "op": "transact",
+          "product_id": 2,
+          "quantity": 1,
+          "discount_code": "LESS500"
+        },
+        {
+          "op": "transact",
+          "product_id": 2,
+          "quantity": 1,
+          "discount_code": "COMBO"
+        },
+        {
+          "op": "transact",
+          "product_id": 3,
+          "quantity": 3,
+          "discount_code": "SAVE10"
+        },
+        {
+          "op": "transact",
+          "product_id": 1,
+          "quantity": 2,
+          "discount_code": "COMBO"
+        },
+        {
+          "op": "transact",
+          "product_id": 3,
+          "quantity": 3,
+          "discount_code": "NONE"
+        },
+        {
+          "op": "transact",
+          "product_id": 4,
+          "quantity": 4,
+          "discount_code": "NONE"
+        },
+        {
+          "op": "transact",
+          "product_id": 6,
+          "quantity": 4,
+          "discount_code": "LESS500"
+        },
+        {
+          "op": "topup",
+          "amount": 43180.56
+        },
+        {
+          "op": "transact",
+          "product_id": 4,
+          "quantity": 1,
+          "discount_code": "LESS500"
+        },
+        {
+          "op": "transact",
+          "product_id": 5,
+          "quantity": 3,
+          "discount_code": "NONE"
+        },
+        {
+          "op": "transact",
+          "product_id": 5,
+          "quantity": 4,
+          "discount_code": "NONE"
+        },
+        {
+          "op": "topup",
+          "amount": 94000
+        },
+        {
+          "op": "topup",
+          "amount": 89000
+        },
+        {
+          "op": "transact",
+          "product_id": 5,
+          "quantity": 5,
+          "discount_code": "SAVE10"
+        },
+        {
+          "op": "topup",
+          "amount": 76000
+        },
+        {
+          "op": "transact",
+          "product_id": 5,
+          "quantity": 1,
+          "discount_code": "SAVE10"
+        },
+        {
+          "op": "transact",
+          "product_id": 4,
+          "quantity": 2,
+          "discount_code": "COMBO"
+        }
+      ],
+      "operation_count": 50,
+      "counts": {
+        "topup": 16,
+        "transact": 34
+      }
+    }
+  ]
+}

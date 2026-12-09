@@ -1,0 +1,17 @@
+profile,operation,n,median_ms,p95_ms,min_ms,max_ms,mean_ms
+profile_A,keygen.library (params+sk+pk+rk),30,192.94225,203.0855,185.8521,207.1033,194.68534666666667
+profile_A,keygen.create_account (incl. serialize+write files),30,423.3582,438.2048,410.3357,446.7282,423.39577333333335
+profile_A,client.encrypt(topup amount),30,7.9254,8.4717,6.9354,9.5646,7.936570000000001
+profile_A,client.encrypt(quantity)+encrypt_metadata,30,16.41065,17.1778,14.3635,17.4119,16.210433333333334
+profile_A,client.decrypt_scalar(balance),30,3.5614,4.0577,3.172,4.4096,3.5944766666666665
+profile_A,client.decrypt_metadata,30,3.54695,3.9667,2.8663,4.0627,3.547083333333333
+profile_A,e2e.topup (encrypt+HTTP+server+DB+decrypt),30,265.1508,283.8883,257.6577,325.0832,268.78866
+profile_A,e2e.transact (encrypt+HTTP+server+DB+decrypt),30,308.2242,320.9373,300.2074,358.6742,310.82525
+profile_B,keygen.library (params+sk+pk+rk),30,663.1449,829.4513,521.8016,1090.7333,671.1846333333334
+profile_B,keygen.create_account (incl. serialize+write files),30,1625.7349,1777.5348,1603.6122,1969.0131,1661.49216
+profile_B,client.encrypt(topup amount),30,36.66465,37.8962,34.6662,39.2386,36.70869666666667
+profile_B,client.encrypt(quantity)+encrypt_metadata,30,76.6412,84.334,71.9172,92.695,77.02109333333333
+profile_B,client.decrypt_scalar(balance),30,18.7979,22.4279,17.2197,23.3527,19.291886666666667
+profile_B,client.decrypt_metadata,30,18.757150000000003,20.3464,17.2949,20.5112,18.826506666666667
+profile_B,e2e.topup (encrypt+HTTP+server+DB+decrypt),30,1095.82985,1600.675,1031.704,2567.7821,1172.6779833333335
+profile_B,e2e.transact (encrypt+HTTP+server+DB+decrypt),30,1272.47155,1707.226,1228.6142,2256.211,1349.2557566666667

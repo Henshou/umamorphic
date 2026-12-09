@@ -1,0 +1,11 @@
+profile,sequence,operations,topups,transacts,max_balance_abs_error,final_balance_abs_error,max_balance_rel_error,max_bill_abs_error,all_within_tolerance,metadata_ids_recoverable,history_complete
+profile_A,R1,4,2,2,0.02454075,0.02454075,3.505822e-07,0.01810573,True,True,True
+profile_A,R2,6,3,3,0.08731395,0.08731395,4.509841e-06,0.03261522,True,True,True
+profile_A,R3,8,3,5,0.1552419,0.1552419,8.205086e-06,0.0627344,True,True,True
+profile_A,R4,20,9,11,0.6299564,0.6299564,4.487645e-06,0.3137183,True,True,True
+profile_A,R5,50,16,34,2.52846,2.52846,4.22101e-05,0.250997,False,True,True
+profile_B,R1,4,2,2,0.1410335,0.1410335,2.014764e-06,0.1040539,True,True,True
+profile_B,R2,6,3,3,0.5014325,0.5014325,2.588225e-05,0.1870207,True,True,True
+profile_B,R3,8,3,5,0.8906318,0.8906318,4.70729e-05,0.3600103,True,True,True
+profile_B,R4,20,9,11,3.616728,3.616728,2.576162e-05,1.800522,False,True,True
+profile_B,R5,50,16,34,14.51963,14.51963,0.0002422415,1.441368,False,True,True

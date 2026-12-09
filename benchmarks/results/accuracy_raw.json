@@ -1,0 +1,5282 @@
+{
+  "environment": {
+    "timestamp_utc": "2026-12-09T04:47:18+00:00",
+    "os": "Windows-10-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "cpu_count": 12,
+    "python": "3.11.9",
+    "implementation": "CPython",
+    "tenseal": "0.3.16",
+    "timer": "time.perf_counter_ns",
+    "percentile_method": "nearest-rank, position ceil(0.95 n), 1-based"
+  },
+  "tolerance_abs": 1.0,
+  "profiles": {
+    "profile_A": {
+      "R1": {
+        "steps": [
+          {
+            "profile": "profile_A",
+            "sequence": "R1",
+            "step": 0,
+            "operation": "activate",
+            "value": "balance",
+            "reference": "0",
+            "decrypted_raw": "2.371296722159504e-09",
+            "abs_error": "2.371297E-9",
+            "rel_error": "undefined",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R1",
+            "step": 1,
+            "operation": "topup 100000",
+            "value": "balance",
+            "reference": "100000",
+            "decrypted_raw": "100000.00000000364",
+            "abs_error": "3.640000E-9",
+            "rel_error": "3.640000E-14",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R1",
+            "step": 2,
+            "operation": "transact p1 q2 COMBO",
+            "value": "bill",
+            "reference": "22000.0",
+            "decrypted_raw": "22000.018105734853",
+            "abs_error": "1.810573E-2",
+            "rel_error": "8.229879E-7",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R1",
+            "step": 2,
+            "operation": "transact p1 q2 COMBO",
+            "value": "balance",
+            "reference": "78000.0",
+            "decrypted_raw": "77999.98189426877",
+            "abs_error": "1.810573E-2",
+            "rel_error": "2.321248E-7",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R1",
+            "step": 3,
+            "operation": "transact p2 q1 NONE",
+            "value": "bill",
+            "reference": "8000.0",
+            "decrypted_raw": "8000.0064350209095",
+            "abs_error": "6.435021E-3",
+            "rel_error": "8.043776E-7",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R1",
+            "step": 3,
+            "operation": "transact p2 q1 NONE",
+            "value": "balance",
+            "reference": "70000.0",
+            "decrypted_raw": "69999.97545924789",
+            "abs_error": "2.454075E-2",
+            "rel_error": "3.505822E-7",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R1",
+            "step": 4,
+            "operation": "topup 0.5",
+            "value": "balance",
+            "reference": "70000.5",
+            "decrypted_raw": "70000.47545925096",
+            "abs_error": "2.454075E-2",
+            "rel_error": "3.505796E-7",
+            "within_tolerance": true
+          }
+        ],
+        "metadata": [
+          {
+            "tx_id": 1,
+            "expected": [
+              1,
+              2,
+              3
+            ],
+            "raw": [
+              1.0000000019622766,
+              1.999999999255694,
+              3.0000000007128995
+            ],
+            "max_abs_error": 1.9622765634608186e-09,
+            "recoverable": true
+          },
+          {
+            "tx_id": 2,
+            "expected": [
+              2,
+              1,
+              0
+            ],
+            "raw": [
+              2.0000000025798426,
+              0.9999999994381948,
+              -1.6704931882216556e-10
+            ],
+            "max_abs_error": 2.5798425618006604e-09,
+            "recoverable": true
+          }
+        ]
+      },
+      "R2": {
+        "steps": [
+          {
+            "profile": "profile_A",
+            "sequence": "R2",
+            "step": 0,
+            "operation": "activate",
+            "value": "balance",
+            "reference": "0",
+            "decrypted_raw": "-7.788520059089379e-10",
+            "abs_error": "7.788520E-10",
+            "rel_error": "undefined",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R2",
+            "step": 1,
+            "operation": "topup 50000",
+            "value": "balance",
+            "reference": "50000",
+            "decrypted_raw": "49999.99999999931",
+            "abs_error": "6.900000E-10",
+            "rel_error": "1.380000E-14",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R2",
+            "step": 2,
+            "operation": "topup 12345.67",
+            "value": "balance",
+            "reference": "62345.67",
+            "decrypted_raw": "62345.66999999994",
+            "abs_error": "6.000000E-11",
+            "rel_error": "9.623764E-16",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R2",
+            "step": 3,
+            "operation": "transact p3 q1 SAVE10",
+            "value": "bill",
+            "reference": "40500.0",
+            "decrypted_raw": "40500.032615224125",
+            "abs_error": "3.261522E-2",
+            "rel_error": "8.053142E-7",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R2",
+            "step": 3,
+            "operation": "transact p3 q1 SAVE10",
+            "value": "balance",
+            "reference": "21845.67",
+            "decrypted_raw": "21845.63738477581",
+            "abs_error": "3.261522E-2",
+            "rel_error": "1.492983E-6",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R2",
+            "step": 4,
+            "operation": "transact p6 q2 LESS500",
+            "value": "bill",
+            "reference": "35500.0",
+            "decrypted_raw": "35500.02896359262",
+            "abs_error": "2.896359E-2",
+            "rel_error": "8.158758E-7",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R2",
+            "step": 4,
+            "operation": "transact p6 q2 LESS500",
+            "value": "balance",
+            "reference": "-13654.33",
+            "decrypted_raw": "-13654.391578816805",
+            "abs_error": "6.157882E-2",
+            "rel_error": "4.509838E-6",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R2",
+            "step": 5,
+            "operation": "topup 0.01",
+            "value": "balance",
+            "reference": "-13654.32",
+            "decrypted_raw": "-13654.38157881781",
+            "abs_error": "6.157882E-2",
+            "rel_error": "4.509841E-6",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R2",
+            "step": 6,
+            "operation": "transact p5 q1 NONE",
+            "value": "bill",
+            "reference": "32000.0",
+            "decrypted_raw": "32000.02573512912",
+            "abs_error": "2.573513E-2",
+            "rel_error": "8.042228E-7",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R2",
+            "step": 6,
+            "operation": "transact p5 q1 NONE",
+            "value": "balance",
+            "reference": "-45654.32",
+            "decrypted_raw": "-45654.40731394692",
+            "abs_error": "8.731395E-2",
+            "rel_error": "1.912501E-6",
+            "within_tolerance": true
+          }
+        ],
+        "metadata": [
+          {
+            "tx_id": 3,
+            "expected": [
+              3,
+              1,
+              1
+            ],
+            "raw": [
+              3.000000000978114,
+              1.000000000766481,
+              0.9999999998692527
+            ],
+            "max_abs_error": 9.781140342113304e-10,
+            "recoverable": true
+          },
+          {
+            "tx_id": 4,
+            "expected": [
+              6,
+              2,
+              2
+            ],
+            "raw": [
+              6.000000000179625,
+              2.000000000383089,
+              1.999999998490437
+            ],
+            "max_abs_error": 1.5095629191108628e-09,
+            "recoverable": true
+          },
+          {
+            "tx_id": 5,
+            "expected": [
+              5,
+              1,
+              0
+            ],
+            "raw": [
+              4.999999999971453,
+              1.0000000003532001,
+              -1.124632720284069e-09
+            ],
+            "max_abs_error": 1.124632720284069e-09,
+            "recoverable": true
+          }
+        ]
+      },
+      "R3": {
+        "steps": [
+          {
+            "profile": "profile_A",
+            "sequence": "R3",
+            "step": 0,
+            "operation": "activate",
+            "value": "balance",
+            "reference": "0",
+            "decrypted_raw": "-1.4700039482116336e-10",
+            "abs_error": "1.470004E-10",
+            "rel_error": "undefined",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R3",
+            "step": 1,
+            "operation": "topup 10000",
+            "value": "balance",
+            "reference": "10000",
+            "decrypted_raw": "10000.00000000047",
+            "abs_error": "4.700000E-10",
+            "rel_error": "4.700000E-14",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R3",
+            "step": 2,
+            "operation": "transact p4 q1 NONE",
+            "value": "bill",
+            "reference": "78000.0",
+            "decrypted_raw": "78000.06273439698",
+            "abs_error": "6.273440E-2",
+            "rel_error": "8.042871E-7",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R3",
+            "step": 2,
+            "operation": "transact p4 q1 NONE",
+            "value": "balance",
+            "reference": "-68000.0",
+            "decrypted_raw": "-68000.0627343965",
+            "abs_error": "6.273440E-2",
+            "rel_error": "9.225647E-7",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R3",
+            "step": 3,
+            "operation": "transact p1 q1 COMBO",
+            "value": "bill",
+            "reference": "10750.0",
+            "decrypted_raw": "10750.009060110799",
+            "abs_error": "9.060111E-3",
+            "rel_error": "8.428010E-7",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R3",
+            "step": 3,
+            "operation": "transact p1 q1 COMBO",
+            "value": "balance",
+            "reference": "-78750.0",
+            "decrypted_raw": "-78750.07179450727",
+            "abs_error": "7.179451E-2",
+            "rel_error": "9.116763E-7",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R3",
+            "step": 4,
+            "operation": "topup 70000",
+            "value": "balance",
+            "reference": "-8750.0",
+            "decrypted_raw": "-8750.071794506806",
+            "abs_error": "7.179451E-2",
+            "rel_error": "8.205086E-6",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R3",
+            "step": 5,
+            "operation": "transact p2 q3 SAVE10",
+            "value": "bill",
+            "reference": "21600.0",
+            "decrypted_raw": "21600.01738602031",
+            "abs_error": "1.738602E-2",
+            "rel_error": "8.049083E-7",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R3",
+            "step": 5,
+            "operation": "transact p2 q3 SAVE10",
+            "value": "balance",
+            "reference": "-30350.0",
+            "decrypted_raw": "-30350.089180527124",
+            "abs_error": "8.918053E-2",
+            "rel_error": "2.938403E-6",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R3",
+            "step": 6,
+            "operation": "topup 2500.25",
+            "value": "balance",
+            "reference": "-27849.75",
+            "decrypted_raw": "-27849.839180526666",
+            "abs_error": "8.918053E-2",
+            "rel_error": "3.202202E-6",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R3",
+            "step": 7,
+            "operation": "transact p6 q1 LESS500",
+            "value": "bill",
+            "reference": "17500.0",
+            "decrypted_raw": "17500.014493542236",
+            "abs_error": "1.449354E-2",
+            "rel_error": "8.282024E-7",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R3",
+            "step": 7,
+            "operation": "transact p6 q1 LESS500",
+            "value": "balance",
+            "reference": "-45349.75",
+            "decrypted_raw": "-45349.853674068916",
+            "abs_error": "1.036741E-1",
+            "rel_error": "2.286100E-6",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R3",
+            "step": 8,
+            "operation": "transact p5 q2 NONE",
+            "value": "bill",
+            "reference": "64000.0",
+            "decrypted_raw": "64000.051567815026",
+            "abs_error": "5.156782E-2",
+            "rel_error": "8.057471E-7",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R3",
+            "step": 8,
+            "operation": "transact p5 q2 NONE",
+            "value": "balance",
+            "reference": "-109349.75",
+            "decrypted_raw": "-109349.90524188394",
+            "abs_error": "1.552419E-1",
+            "rel_error": "1.419682E-6",
+            "within_tolerance": true
+          }
+        ],
+        "metadata": [
+          {
+            "tx_id": 6,
+            "expected": [
+              4,
+              1,
+              0
+            ],
+            "raw": [
+              4.000000000198671,
+              1.0000000026693263,
+              -2.709507618270379e-10
+            ],
+            "max_abs_error": 2.669326315540843e-09,
+            "recoverable": true
+          },
+          {
+            "tx_id": 7,
+            "expected": [
+              1,
+              1,
+              3
+            ],
+            "raw": [
+              0.9999999994507198,
+              0.9999999988193579,
+              3.000000000139231
+            ],
+            "max_abs_error": 1.1806421396087785e-09,
+            "recoverable": true
+          },
+          {
+            "tx_id": 8,
+            "expected": [
+              2,
+              3,
+              1
+            ],
+            "raw": [
+              2.0000000002342824,
+              2.9999999997502798,
+              1.0000000003869585
+            ],
+            "max_abs_error": 3.869584652704816e-10,
+            "recoverable": true
+          },
+          {
+            "tx_id": 9,
+            "expected": [
+              6,
+              1,
+              2
+            ],
+            "raw": [
+              6.000000000183296,
+              0.9999999981058281,
+              2.000000001519157
+            ],
+            "max_abs_error": 1.8941719304166327e-09,
+            "recoverable": true
+          },
+          {
+            "tx_id": 10,
+            "expected": [
+              5,
+              2,
+              0
+            ],
+            "raw": [
+              4.999999999672489,
+              1.999999998957031,
+              6.210592040645224e-10
+            ],
+            "max_abs_error": 1.0429690444624384e-09,
+            "recoverable": true
+          }
+        ]
+      },
+      "R4": {
+        "steps": [
+          {
+            "profile": "profile_A",
+            "sequence": "R4",
+            "step": 0,
+            "operation": "activate",
+            "value": "balance",
+            "reference": "0",
+            "decrypted_raw": "-1.429455056795447e-09",
+            "abs_error": "1.429455E-9",
+            "rel_error": "undefined",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R4",
+            "step": 1,
+            "operation": "topup 250000",
+            "value": "balance",
+            "reference": "250000",
+            "decrypted_raw": "249999.9999999995",
+            "abs_error": "5.000000E-10",
+            "rel_error": "2.000000E-15",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R4",
+            "step": 2,
+            "operation": "topup 33720.59",
+            "value": "balance",
+            "reference": "283720.59",
+            "decrypted_raw": "283720.5899999994",
+            "abs_error": "6.000000E-10",
+            "rel_error": "2.114757E-15",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R4",
+            "step": 3,
+            "operation": "topup 98000",
+            "value": "balance",
+            "reference": "381720.59",
+            "decrypted_raw": "381720.59000000113",
+            "abs_error": "1.130000E-9",
+            "rel_error": "2.960280E-15",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R4",
+            "step": 4,
+            "operation": "topup 71000",
+            "value": "balance",
+            "reference": "452720.59",
+            "decrypted_raw": "452720.5900000026",
+            "abs_error": "2.600000E-9",
+            "rel_error": "5.743057E-15",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R4",
+            "step": 5,
+            "operation": "transact p2 q1 LESS500",
+            "value": "bill",
+            "reference": "7500.0",
+            "decrypted_raw": "7500.006431200139",
+            "abs_error": "6.431200E-3",
+            "rel_error": "8.574934E-7",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R4",
+            "step": 5,
+            "operation": "transact p2 q1 LESS500",
+            "value": "balance",
+            "reference": "445220.59",
+            "decrypted_raw": "445220.58356880257",
+            "abs_error": "6.431197E-3",
+            "rel_error": "1.444497E-8",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R4",
+            "step": 6,
+            "operation": "transact p2 q1 NONE",
+            "value": "bill",
+            "reference": "8000.0",
+            "decrypted_raw": "8000.006436729133",
+            "abs_error": "6.436729E-3",
+            "rel_error": "8.045911E-7",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R4",
+            "step": 6,
+            "operation": "transact p2 q1 NONE",
+            "value": "balance",
+            "reference": "437220.59",
+            "decrypted_raw": "437220.5771320734",
+            "abs_error": "1.286793E-2",
+            "rel_error": "2.943120E-8",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R4",
+            "step": 7,
+            "operation": "topup 2000",
+            "value": "balance",
+            "reference": "439220.59",
+            "decrypted_raw": "439220.5771320732",
+            "abs_error": "1.286793E-2",
+            "rel_error": "2.929718E-8",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R4",
+            "step": 8,
+            "operation": "transact p1 q3 SAVE10",
+            "value": "bill",
+            "reference": "33750.0",
+            "decrypted_raw": "33750.02717720235",
+            "abs_error": "2.717720E-2",
+            "rel_error": "8.052504E-7",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R4",
+            "step": 8,
+            "operation": "transact p1 q3 SAVE10",
+            "value": "balance",
+            "reference": "405470.59",
+            "decrypted_raw": "405470.5499548706",
+            "abs_error": "4.004513E-2",
+            "rel_error": "9.876211E-8",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R4",
+            "step": 9,
+            "operation": "transact p5 q3 SAVE10",
+            "value": "bill",
+            "reference": "86400.0",
+            "decrypted_raw": "86400.06942045095",
+            "abs_error": "6.942045E-2",
+            "rel_error": "8.034774E-7",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R4",
+            "step": 9,
+            "operation": "transact p5 q3 SAVE10",
+            "value": "balance",
+            "reference": "319070.59",
+            "decrypted_raw": "319070.48053441977",
+            "abs_error": "1.094656E-1",
+            "rel_error": "3.430764E-7",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R4",
+            "step": 10,
+            "operation": "transact p6 q2 SAVE10",
+            "value": "bill",
+            "reference": "32400.0",
+            "decrypted_raw": "32400.026093024062",
+            "abs_error": "2.609302E-2",
+            "rel_error": "8.053402E-7",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R4",
+            "step": 10,
+            "operation": "transact p6 q2 SAVE10",
+            "value": "balance",
+            "reference": "286670.59",
+            "decrypted_raw": "286670.45444139565",
+            "abs_error": "1.355586E-1",
+            "rel_error": "4.728724E-7",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R4",
+            "step": 11,
+            "operation": "transact p5 q3 NONE",
+            "value": "bill",
+            "reference": "96000.0",
+            "decrypted_raw": "96000.07725580821",
+            "abs_error": "7.725581E-2",
+            "rel_error": "8.047480E-7",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R4",
+            "step": 11,
+            "operation": "transact p5 q3 NONE",
+            "value": "balance",
+            "reference": "190670.59",
+            "decrypted_raw": "190670.37718558748",
+            "abs_error": "2.128144E-1",
+            "rel_error": "1.116137E-6",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R4",
+            "step": 12,
+            "operation": "transact p4 q5 NONE",
+            "value": "bill",
+            "reference": "390000.0",
+            "decrypted_raw": "390000.31371829513",
+            "abs_error": "3.137183E-1",
+            "rel_error": "8.044059E-7",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R4",
+            "step": 12,
+            "operation": "transact p4 q5 NONE",
+            "value": "balance",
+            "reference": "-199329.41",
+            "decrypted_raw": "-199329.93653270765",
+            "abs_error": "5.265327E-1",
+            "rel_error": "2.641520E-6",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R4",
+            "step": 13,
+            "operation": "topup 82000",
+            "value": "balance",
+            "reference": "-117329.41",
+            "decrypted_raw": "-117329.93653270738",
+            "abs_error": "5.265327E-1",
+            "rel_error": "4.487645E-6",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R4",
+            "step": 14,
+            "operation": "transact p2 q1 NONE",
+            "value": "bill",
+            "reference": "8000.0",
+            "decrypted_raw": "8000.006435817662",
+            "abs_error": "6.435818E-3",
+            "rel_error": "8.044772E-7",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R4",
+            "step": 14,
+            "operation": "transact p2 q1 NONE",
+            "value": "balance",
+            "reference": "-125329.41",
+            "decrypted_raw": "-125329.94296852507",
+            "abs_error": "5.329685E-1",
+            "rel_error": "4.252542E-6",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R4",
+            "step": 15,
+            "operation": "topup 4037.97",
+            "value": "balance",
+            "reference": "-121291.44",
+            "decrypted_raw": "-121291.9729685232",
+            "abs_error": "5.329685E-1",
+            "rel_error": "4.394115E-6",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R4",
+            "step": 16,
+            "operation": "transact p6 q3 SAVE10",
+            "value": "bill",
+            "reference": "48600.0",
+            "decrypted_raw": "48600.03905126701",
+            "abs_error": "3.905127E-2",
+            "rel_error": "8.035240E-7",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R4",
+            "step": 16,
+            "operation": "transact p6 q3 SAVE10",
+            "value": "balance",
+            "reference": "-169891.44",
+            "decrypted_raw": "-169892.01201979019",
+            "abs_error": "5.720198E-1",
+            "rel_error": "3.366972E-6",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R4",
+            "step": 17,
+            "operation": "transact p2 q4 LESS500",
+            "value": "bill",
+            "reference": "31500.0",
+            "decrypted_raw": "31500.025750950615",
+            "abs_error": "2.575095E-2",
+            "rel_error": "8.174905E-7",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R4",
+            "step": 17,
+            "operation": "transact p2 q4 LESS500",
+            "value": "balance",
+            "reference": "-201391.44",
+            "decrypted_raw": "-201392.03777074083",
+            "abs_error": "5.977707E-1",
+            "rel_error": "2.968203E-6",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R4",
+            "step": 18,
+            "operation": "topup 25000",
+            "value": "balance",
+            "reference": "-176391.44",
+            "decrypted_raw": "-176392.03777074063",
+            "abs_error": "5.977707E-1",
+            "rel_error": "3.388887E-6",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R4",
+            "step": 19,
+            "operation": "transact p2 q5 NONE",
+            "value": "bill",
+            "reference": "40000.0",
+            "decrypted_raw": "40000.03218567258",
+            "abs_error": "3.218567E-2",
+            "rel_error": "8.046418E-7",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R4",
+            "step": 19,
+            "operation": "transact p2 q5 NONE",
+            "value": "balance",
+            "reference": "-216391.44",
+            "decrypted_raw": "-216392.06995641324",
+            "abs_error": "6.299564E-1",
+            "rel_error": "2.911189E-6",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R4",
+            "step": 20,
+            "operation": "topup 9333.18",
+            "value": "balance",
+            "reference": "-207058.26",
+            "decrypted_raw": "-207058.88995641295",
+            "abs_error": "6.299564E-1",
+            "rel_error": "3.042411E-6",
+            "within_tolerance": true
+          }
+        ],
+        "metadata": [
+          {
+            "tx_id": 11,
+            "expected": [
+              2,
+              1,
+              2
+            ],
+            "raw": [
+              1.9999999991523025,
+              0.9999999992170113,
+              2.000000000046638
+            ],
+            "max_abs_error": 8.476974677762428e-10,
+            "recoverable": true
+          },
+          {
+            "tx_id": 12,
+            "expected": [
+              2,
+              1,
+              0
+            ],
+            "raw": [
+              1.9999999985641201,
+              1.0000000000962506,
+              -3.362662370776093e-10
+            ],
+            "max_abs_error": 1.4358798594571454e-09,
+            "recoverable": true
+          },
+          {
+            "tx_id": 13,
+            "expected": [
+              1,
+              3,
+              1
+            ],
+            "raw": [
+              0.9999999997139389,
+              3.0000000012088717,
+              0.9999999999560891
+            ],
+            "max_abs_error": 1.20887166943362e-09,
+            "recoverable": true
+          },
+          {
+            "tx_id": 14,
+            "expected": [
+              5,
+              3,
+              1
+            ],
+            "raw": [
+              4.9999999993701865,
+              3.0000000003941696,
+              1.0000000001403997
+            ],
+            "max_abs_error": 6.298135346582967e-10,
+            "recoverable": true
+          },
+          {
+            "tx_id": 15,
+            "expected": [
+              6,
+              2,
+              1
+            ],
+            "raw": [
+              5.999999999811221,
+              2.0000000001284013,
+              1.0000000006820038
+            ],
+            "max_abs_error": 6.820037867782958e-10,
+            "recoverable": true
+          },
+          {
+            "tx_id": 16,
+            "expected": [
+              5,
+              3,
+              0
+            ],
+            "raw": [
+              4.999999999504169,
+              2.9999999988664716,
+              8.046989741217203e-10
+            ],
+            "max_abs_error": 1.133528382268878e-09,
+            "recoverable": true
+          },
+          {
+            "tx_id": 17,
+            "expected": [
+              4,
+              5,
+              0
+            ],
+            "raw": [
+              4.000000000618091,
+              5.000000000177616,
+              2.721090019974781e-10
+            ],
+            "max_abs_error": 6.180913558750945e-10,
+            "recoverable": true
+          },
+          {
+            "tx_id": 18,
+            "expected": [
+              2,
+              1,
+              0
+            ],
+            "raw": [
+              2.000000000471651,
+              1.0000000002483975,
+              8.212412416774839e-10
+            ],
+            "max_abs_error": 8.212412416774839e-10,
+            "recoverable": true
+          },
+          {
+            "tx_id": 19,
+            "expected": [
+              6,
+              3,
+              1
+            ],
+            "raw": [
+              6.000000000836891,
+              2.9999999997862474,
+              0.9999999995169664
+            ],
+            "max_abs_error": 8.368905568545415e-10,
+            "recoverable": true
+          },
+          {
+            "tx_id": 20,
+            "expected": [
+              2,
+              4,
+              2
+            ],
+            "raw": [
+              2.00000000040385,
+              4.000000000742878,
+              2.000000000109315
+            ],
+            "max_abs_error": 7.428777593077029e-10,
+            "recoverable": true
+          },
+          {
+            "tx_id": 21,
+            "expected": [
+              2,
+              5,
+              0
+            ],
+            "raw": [
+              1.999999999358311,
+              5.00000000060794,
+              6.274483155266353e-10
+            ],
+            "max_abs_error": 6.416889242188972e-10,
+            "recoverable": true
+          }
+        ]
+      },
+      "R5": {
+        "steps": [
+          {
+            "profile": "profile_A",
+            "sequence": "R5",
+            "step": 0,
+            "operation": "activate",
+            "value": "balance",
+            "reference": "0",
+            "decrypted_raw": "-1.0666712283790332e-09",
+            "abs_error": "1.066671E-9",
+            "rel_error": "undefined",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R5",
+            "step": 1,
+            "operation": "topup 250000",
+            "value": "balance",
+            "reference": "250000",
+            "decrypted_raw": "249999.999999999",
+            "abs_error": "1.000000E-9",
+            "rel_error": "4.000000E-15",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R5",
+            "step": 2,
+            "operation": "transact p5 q1 LESS500",
+            "value": "bill",
+            "reference": "31500.0",
+            "decrypted_raw": "31500.02569355089",
+            "abs_error": "2.569355E-2",
+            "rel_error": "8.156683E-7",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R5",
+            "step": 2,
+            "operation": "transact p5 q1 LESS500",
+            "value": "balance",
+            "reference": "218500.0",
+            "decrypted_raw": "218499.97430644807",
+            "abs_error": "2.569355E-2",
+            "rel_error": "1.175906E-7",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R5",
+            "step": 3,
+            "operation": "transact p5 q3 SAVE10",
+            "value": "bill",
+            "reference": "86400.0",
+            "decrypted_raw": "86400.0694688809",
+            "abs_error": "6.946888E-2",
+            "rel_error": "8.040380E-7",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R5",
+            "step": 3,
+            "operation": "transact p5 q3 SAVE10",
+            "value": "balance",
+            "reference": "132100.0",
+            "decrypted_raw": "132099.9048375672",
+            "abs_error": "9.516243E-2",
+            "rel_error": "7.203818E-7",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R5",
+            "step": 4,
+            "operation": "topup 74500",
+            "value": "balance",
+            "reference": "206600.0",
+            "decrypted_raw": "206599.90483756777",
+            "abs_error": "9.516243E-2",
+            "rel_error": "4.606120E-7",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R5",
+            "step": 5,
+            "operation": "transact p2 q5 COMBO",
+            "value": "bill",
+            "reference": "35500.0",
+            "decrypted_raw": "35500.02898337123",
+            "abs_error": "2.898337E-2",
+            "rel_error": "8.164330E-7",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R5",
+            "step": 5,
+            "operation": "transact p2 q5 COMBO",
+            "value": "balance",
+            "reference": "171100.0",
+            "decrypted_raw": "171099.87585419652",
+            "abs_error": "1.241458E-1",
+            "rel_error": "7.255745E-7",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R5",
+            "step": 6,
+            "operation": "transact p3 q3 SAVE10",
+            "value": "bill",
+            "reference": "121500.0",
+            "decrypted_raw": "121500.09794630198",
+            "abs_error": "9.794630E-2",
+            "rel_error": "8.061424E-7",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R5",
+            "step": 6,
+            "operation": "transact p3 q3 SAVE10",
+            "value": "balance",
+            "reference": "49600.0",
+            "decrypted_raw": "49599.77790789456",
+            "abs_error": "2.220921E-1",
+            "rel_error": "4.477663E-6",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R5",
+            "step": 7,
+            "operation": "transact p2 q5 COMBO",
+            "value": "bill",
+            "reference": "35500.0",
+            "decrypted_raw": "35500.02895867735",
+            "abs_error": "2.895868E-2",
+            "rel_error": "8.157374E-7",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R5",
+            "step": 7,
+            "operation": "transact p2 q5 COMBO",
+            "value": "balance",
+            "reference": "14100.0",
+            "decrypted_raw": "14099.748949217204",
+            "abs_error": "2.510508E-1",
+            "rel_error": "1.780502E-5",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R5",
+            "step": 8,
+            "operation": "transact p2 q1 NONE",
+            "value": "bill",
+            "reference": "8000.0",
+            "decrypted_raw": "8000.006430811435",
+            "abs_error": "6.430811E-3",
+            "rel_error": "8.038514E-7",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R5",
+            "step": 8,
+            "operation": "transact p2 q1 NONE",
+            "value": "balance",
+            "reference": "6100.0",
+            "decrypted_raw": "6099.7425184057665",
+            "abs_error": "2.574816E-1",
+            "rel_error": "4.221010E-5",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R5",
+            "step": 9,
+            "operation": "transact p4 q1 SAVE10",
+            "value": "bill",
+            "reference": "70200.0",
+            "decrypted_raw": "70200.05646287308",
+            "abs_error": "5.646287E-2",
+            "rel_error": "8.043144E-7",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R5",
+            "step": 9,
+            "operation": "transact p4 q1 SAVE10",
+            "value": "balance",
+            "reference": "-64100.0",
+            "decrypted_raw": "-64100.31394446732",
+            "abs_error": "3.139445E-1",
+            "rel_error": "4.897730E-6",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R5",
+            "step": 10,
+            "operation": "topup 35096.69",
+            "value": "balance",
+            "reference": "-29003.31",
+            "decrypted_raw": "-29003.62394446729",
+            "abs_error": "3.139445E-1",
+            "rel_error": "1.082444E-5",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R5",
+            "step": 11,
+            "operation": "transact p1 q1 SAVE10",
+            "value": "bill",
+            "reference": "11250.0",
+            "decrypted_raw": "11250.009035385672",
+            "abs_error": "9.035386E-3",
+            "rel_error": "8.031454E-7",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R5",
+            "step": 11,
+            "operation": "transact p1 q1 SAVE10",
+            "value": "balance",
+            "reference": "-40253.31",
+            "decrypted_raw": "-40253.63297985296",
+            "abs_error": "3.229799E-1",
+            "rel_error": "8.023684E-6",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R5",
+            "step": 12,
+            "operation": "transact p2 q4 SAVE10",
+            "value": "bill",
+            "reference": "28800.0",
+            "decrypted_raw": "28800.023181159133",
+            "abs_error": "2.318116E-2",
+            "rel_error": "8.049014E-7",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R5",
+            "step": 12,
+            "operation": "transact p2 q4 SAVE10",
+            "value": "balance",
+            "reference": "-69053.31",
+            "decrypted_raw": "-69053.65616101208",
+            "abs_error": "3.461610E-1",
+            "rel_error": "5.012953E-6",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R5",
+            "step": 13,
+            "operation": "transact p4 q3 NONE",
+            "value": "bill",
+            "reference": "234000.0",
+            "decrypted_raw": "234000.18830300233",
+            "abs_error": "1.883030E-1",
+            "rel_error": "8.047137E-7",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R5",
+            "step": 13,
+            "operation": "transact p4 q3 NONE",
+            "value": "balance",
+            "reference": "-303053.31",
+            "decrypted_raw": "-303053.8444640144",
+            "abs_error": "5.344640E-1",
+            "rel_error": "1.763597E-6",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R5",
+            "step": 14,
+            "operation": "transact p4 q1 NONE",
+            "value": "bill",
+            "reference": "78000.0",
+            "decrypted_raw": "78000.06267676134",
+            "abs_error": "6.267676E-2",
+            "rel_error": "8.035482E-7",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R5",
+            "step": 14,
+            "operation": "transact p4 q1 NONE",
+            "value": "balance",
+            "reference": "-381053.31",
+            "decrypted_raw": "-381053.9071407757",
+            "abs_error": "5.971408E-1",
+            "rel_error": "1.567079E-6",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R5",
+            "step": 15,
+            "operation": "transact p1 q2 SAVE10",
+            "value": "bill",
+            "reference": "22500.0",
+            "decrypted_raw": "22500.018107659314",
+            "abs_error": "1.810766E-2",
+            "rel_error": "8.047849E-7",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R5",
+            "step": 15,
+            "operation": "transact p1 q2 SAVE10",
+            "value": "balance",
+            "reference": "-403553.31",
+            "decrypted_raw": "-403553.92524843506",
+            "abs_error": "6.152484E-1",
+            "rel_error": "1.524578E-6",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R5",
+            "step": 16,
+            "operation": "transact p2 q4 NONE",
+            "value": "bill",
+            "reference": "32000.0",
+            "decrypted_raw": "32000.025693446394",
+            "abs_error": "2.569345E-2",
+            "rel_error": "8.029202E-7",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R5",
+            "step": 16,
+            "operation": "transact p2 q4 NONE",
+            "value": "balance",
+            "reference": "-435553.31",
+            "decrypted_raw": "-435553.9509418816",
+            "abs_error": "6.409419E-1",
+            "rel_error": "1.471558E-6",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R5",
+            "step": 17,
+            "operation": "transact p4 q4 COMBO",
+            "value": "bill",
+            "reference": "280300.0",
+            "decrypted_raw": "280300.22582207894",
+            "abs_error": "2.258221E-1",
+            "rel_error": "8.056442E-7",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R5",
+            "step": 17,
+            "operation": "transact p4 q4 COMBO",
+            "value": "balance",
+            "reference": "-715853.31",
+            "decrypted_raw": "-715854.1767639605",
+            "abs_error": "8.667640E-1",
+            "rel_error": "1.210812E-6",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R5",
+            "step": 18,
+            "operation": "topup 24556.35",
+            "value": "balance",
+            "reference": "-691296.96",
+            "decrypted_raw": "-691297.8267639596",
+            "abs_error": "8.667640E-1",
+            "rel_error": "1.253823E-6",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R5",
+            "step": 19,
+            "operation": "topup 23875.77",
+            "value": "balance",
+            "reference": "-667421.19",
+            "decrypted_raw": "-667422.0567639591",
+            "abs_error": "8.667640E-1",
+            "rel_error": "1.298676E-6",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R5",
+            "step": 20,
+            "operation": "topup 90000",
+            "value": "balance",
+            "reference": "-577421.19",
+            "decrypted_raw": "-577422.0567639589",
+            "abs_error": "8.667640E-1",
+            "rel_error": "1.501095E-6",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R5",
+            "step": 21,
+            "operation": "transact p6 q3 LESS500",
+            "value": "bill",
+            "reference": "53500.0",
+            "decrypted_raw": "53500.04343002556",
+            "abs_error": "4.343003E-2",
+            "rel_error": "8.117762E-7",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R5",
+            "step": 21,
+            "operation": "transact p6 q3 LESS500",
+            "value": "balance",
+            "reference": "-630921.19",
+            "decrypted_raw": "-630922.1001939846",
+            "abs_error": "9.101940E-1",
+            "rel_error": "1.442643E-6",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R5",
+            "step": 22,
+            "operation": "transact p5 q3 LESS500",
+            "value": "bill",
+            "reference": "95500.0",
+            "decrypted_raw": "95500.0771447077",
+            "abs_error": "7.714471E-2",
+            "rel_error": "8.077980E-7",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R5",
+            "step": 22,
+            "operation": "transact p5 q3 LESS500",
+            "value": "balance",
+            "reference": "-726421.19",
+            "decrypted_raw": "-726422.1773386922",
+            "abs_error": "9.873387E-1",
+            "rel_error": "1.359182E-6",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R5",
+            "step": 23,
+            "operation": "transact p5 q3 LESS500",
+            "value": "bill",
+            "reference": "95500.0",
+            "decrypted_raw": "95500.07732165414",
+            "abs_error": "7.732165E-2",
+            "rel_error": "8.096508E-7",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R5",
+            "step": 23,
+            "operation": "transact p5 q3 LESS500",
+            "value": "balance",
+            "reference": "-821921.19",
+            "decrypted_raw": "-821922.2546603462",
+            "abs_error": "1.064660E+0",
+            "rel_error": "1.295331E-6",
+            "within_tolerance": false
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R5",
+            "step": 24,
+            "operation": "topup 98000",
+            "value": "balance",
+            "reference": "-723921.19",
+            "decrypted_raw": "-723922.2546603467",
+            "abs_error": "1.064660E+0",
+            "rel_error": "1.470685E-6",
+            "within_tolerance": false
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R5",
+            "step": 25,
+            "operation": "topup 43500",
+            "value": "balance",
+            "reference": "-680421.19",
+            "decrypted_raw": "-680422.2546603455",
+            "abs_error": "1.064660E+0",
+            "rel_error": "1.564708E-6",
+            "within_tolerance": false
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R5",
+            "step": 26,
+            "operation": "topup 38176.13",
+            "value": "balance",
+            "reference": "-642245.06",
+            "decrypted_raw": "-642246.1246603457",
+            "abs_error": "1.064660E+0",
+            "rel_error": "1.657717E-6",
+            "within_tolerance": false
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R5",
+            "step": 27,
+            "operation": "topup 18550.66",
+            "value": "balance",
+            "reference": "-623694.40",
+            "decrypted_raw": "-623695.4646603442",
+            "abs_error": "1.064660E+0",
+            "rel_error": "1.707022E-6",
+            "within_tolerance": false
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R5",
+            "step": 28,
+            "operation": "topup 25000",
+            "value": "balance",
+            "reference": "-598694.40",
+            "decrypted_raw": "-598695.4646603443",
+            "abs_error": "1.064660E+0",
+            "rel_error": "1.778303E-6",
+            "within_tolerance": false
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R5",
+            "step": 29,
+            "operation": "topup 7873.66",
+            "value": "balance",
+            "reference": "-590820.74",
+            "decrypted_raw": "-590821.8046603447",
+            "abs_error": "1.064660E+0",
+            "rel_error": "1.802002E-6",
+            "within_tolerance": false
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R5",
+            "step": 30,
+            "operation": "transact p5 q3 LESS500",
+            "value": "bill",
+            "reference": "95500.0",
+            "decrypted_raw": "95500.0773152222",
+            "abs_error": "7.731522E-2",
+            "rel_error": "8.095835E-7",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R5",
+            "step": 30,
+            "operation": "transact p5 q3 LESS500",
+            "value": "balance",
+            "reference": "-686320.74",
+            "decrypted_raw": "-686321.881975567",
+            "abs_error": "1.141976E+0",
+            "rel_error": "1.663909E-6",
+            "within_tolerance": false
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R5",
+            "step": 31,
+            "operation": "transact p4 q4 NONE",
+            "value": "bill",
+            "reference": "312000.0",
+            "decrypted_raw": "312000.250492937",
+            "abs_error": "2.504929E-1",
+            "rel_error": "8.028620E-7",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R5",
+            "step": 31,
+            "operation": "transact p4 q4 NONE",
+            "value": "balance",
+            "reference": "-998320.74",
+            "decrypted_raw": "-998322.1324685039",
+            "abs_error": "1.392469E+0",
+            "rel_error": "1.394811E-6",
+            "within_tolerance": false
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R5",
+            "step": 32,
+            "operation": "transact p3 q2 SAVE10",
+            "value": "bill",
+            "reference": "81000.0",
+            "decrypted_raw": "81000.06520598684",
+            "abs_error": "6.520599E-2",
+            "rel_error": "8.050122E-7",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R5",
+            "step": 32,
+            "operation": "transact p3 q2 SAVE10",
+            "value": "balance",
+            "reference": "-1079320.74",
+            "decrypted_raw": "-1079322.1976744905",
+            "abs_error": "1.457674E+0",
+            "rel_error": "1.350548E-6",
+            "within_tolerance": false
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R5",
+            "step": 33,
+            "operation": "transact p1 q3 LESS500",
+            "value": "bill",
+            "reference": "37000.0",
+            "decrypted_raw": "37000.030187010016",
+            "abs_error": "3.018701E-2",
+            "rel_error": "8.158651E-7",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R5",
+            "step": 33,
+            "operation": "transact p1 q3 LESS500",
+            "value": "balance",
+            "reference": "-1116320.74",
+            "decrypted_raw": "-1116322.2278615013",
+            "abs_error": "1.487862E+0",
+            "rel_error": "1.332826E-6",
+            "within_tolerance": false
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R5",
+            "step": 34,
+            "operation": "transact p2 q1 LESS500",
+            "value": "bill",
+            "reference": "7500.0",
+            "decrypted_raw": "7500.00642928218",
+            "abs_error": "6.429282E-3",
+            "rel_error": "8.572376E-7",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R5",
+            "step": 34,
+            "operation": "transact p2 q1 LESS500",
+            "value": "balance",
+            "reference": "-1123820.74",
+            "decrypted_raw": "-1123822.2342907833",
+            "abs_error": "1.494291E+0",
+            "rel_error": "1.329652E-6",
+            "within_tolerance": false
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R5",
+            "step": 35,
+            "operation": "transact p2 q1 COMBO",
+            "value": "bill",
+            "reference": "6700.0",
+            "decrypted_raw": "6700.005795079089",
+            "abs_error": "5.795079E-3",
+            "rel_error": "8.649372E-7",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R5",
+            "step": 35,
+            "operation": "transact p2 q1 COMBO",
+            "value": "balance",
+            "reference": "-1130520.74",
+            "decrypted_raw": "-1130522.2400858619",
+            "abs_error": "1.500086E+0",
+            "rel_error": "1.326898E-6",
+            "within_tolerance": false
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R5",
+            "step": 36,
+            "operation": "transact p3 q3 SAVE10",
+            "value": "bill",
+            "reference": "121500.0",
+            "decrypted_raw": "121500.09789879182",
+            "abs_error": "9.789879E-2",
+            "rel_error": "8.057514E-7",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R5",
+            "step": 36,
+            "operation": "transact p3 q3 SAVE10",
+            "value": "balance",
+            "reference": "-1252020.74",
+            "decrypted_raw": "-1252022.3379846537",
+            "abs_error": "1.597985E+0",
+            "rel_error": "1.276324E-6",
+            "within_tolerance": false
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R5",
+            "step": 37,
+            "operation": "transact p1 q2 COMBO",
+            "value": "bill",
+            "reference": "22000.0",
+            "decrypted_raw": "22000.018102006903",
+            "abs_error": "1.810201E-2",
+            "rel_error": "8.228185E-7",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R5",
+            "step": 37,
+            "operation": "transact p1 q2 COMBO",
+            "value": "balance",
+            "reference": "-1274020.74",
+            "decrypted_raw": "-1274022.356086661",
+            "abs_error": "1.616087E+0",
+            "rel_error": "1.268493E-6",
+            "within_tolerance": false
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R5",
+            "step": 38,
+            "operation": "transact p3 q3 NONE",
+            "value": "bill",
+            "reference": "135000.0",
+            "decrypted_raw": "135000.10860349776",
+            "abs_error": "1.086035E-1",
+            "rel_error": "8.044704E-7",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R5",
+            "step": 38,
+            "operation": "transact p3 q3 NONE",
+            "value": "balance",
+            "reference": "-1409020.74",
+            "decrypted_raw": "-1409022.4646901586",
+            "abs_error": "1.724690E+0",
+            "rel_error": "1.224035E-6",
+            "within_tolerance": false
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R5",
+            "step": 39,
+            "operation": "transact p4 q4 NONE",
+            "value": "bill",
+            "reference": "312000.0",
+            "decrypted_raw": "312000.250997038",
+            "abs_error": "2.509970E-1",
+            "rel_error": "8.044777E-7",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R5",
+            "step": 39,
+            "operation": "transact p4 q4 NONE",
+            "value": "balance",
+            "reference": "-1721020.74",
+            "decrypted_raw": "-1721022.7156871967",
+            "abs_error": "1.975687E+0",
+            "rel_error": "1.147974E-6",
+            "within_tolerance": false
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R5",
+            "step": 40,
+            "operation": "transact p6 q4 LESS500",
+            "value": "bill",
+            "reference": "71500.0",
+            "decrypted_raw": "71500.0579902389",
+            "abs_error": "5.799024E-2",
+            "rel_error": "8.110523E-7",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R5",
+            "step": 40,
+            "operation": "transact p6 q4 LESS500",
+            "value": "balance",
+            "reference": "-1792520.74",
+            "decrypted_raw": "-1792522.7736774355",
+            "abs_error": "2.033677E+0",
+            "rel_error": "1.134535E-6",
+            "within_tolerance": false
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R5",
+            "step": 41,
+            "operation": "topup 43180.56",
+            "value": "balance",
+            "reference": "-1749340.18",
+            "decrypted_raw": "-1749342.2136774347",
+            "abs_error": "2.033677E+0",
+            "rel_error": "1.162540E-6",
+            "within_tolerance": false
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R5",
+            "step": 42,
+            "operation": "transact p4 q1 LESS500",
+            "value": "bill",
+            "reference": "77500.0",
+            "decrypted_raw": "77500.06275889713",
+            "abs_error": "6.275890E-2",
+            "rel_error": "8.097922E-7",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R5",
+            "step": 42,
+            "operation": "transact p4 q1 LESS500",
+            "value": "balance",
+            "reference": "-1826840.18",
+            "decrypted_raw": "-1826842.2764363324",
+            "abs_error": "2.096436E+0",
+            "rel_error": "1.147575E-6",
+            "within_tolerance": false
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R5",
+            "step": 43,
+            "operation": "transact p5 q3 NONE",
+            "value": "bill",
+            "reference": "96000.0",
+            "decrypted_raw": "96000.07734865467",
+            "abs_error": "7.734865E-2",
+            "rel_error": "8.057152E-7",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R5",
+            "step": 43,
+            "operation": "transact p5 q3 NONE",
+            "value": "balance",
+            "reference": "-1922840.18",
+            "decrypted_raw": "-1922842.3537849863",
+            "abs_error": "2.173785E+0",
+            "rel_error": "1.130507E-6",
+            "within_tolerance": false
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R5",
+            "step": 44,
+            "operation": "transact p5 q4 NONE",
+            "value": "bill",
+            "reference": "128000.0",
+            "decrypted_raw": "128000.1029550192",
+            "abs_error": "1.029550E-1",
+            "rel_error": "8.043361E-7",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R5",
+            "step": 44,
+            "operation": "transact p5 q4 NONE",
+            "value": "balance",
+            "reference": "-2050840.18",
+            "decrypted_raw": "-2050842.4567400054",
+            "abs_error": "2.276740E+0",
+            "rel_error": "1.110150E-6",
+            "within_tolerance": false
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R5",
+            "step": 45,
+            "operation": "topup 94000",
+            "value": "balance",
+            "reference": "-1956840.18",
+            "decrypted_raw": "-1956842.4567400052",
+            "abs_error": "2.276740E+0",
+            "rel_error": "1.163478E-6",
+            "within_tolerance": false
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R5",
+            "step": 46,
+            "operation": "topup 89000",
+            "value": "balance",
+            "reference": "-1867840.18",
+            "decrypted_raw": "-1867842.4567400054",
+            "abs_error": "2.276740E+0",
+            "rel_error": "1.218916E-6",
+            "within_tolerance": false
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R5",
+            "step": 47,
+            "operation": "transact p5 q5 SAVE10",
+            "value": "bill",
+            "reference": "144000.0",
+            "decrypted_raw": "144000.11558360132",
+            "abs_error": "1.155836E-1",
+            "rel_error": "8.026639E-7",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R5",
+            "step": 47,
+            "operation": "transact p5 q5 SAVE10",
+            "value": "balance",
+            "reference": "-2011840.18",
+            "decrypted_raw": "-2011842.5723236068",
+            "abs_error": "2.392324E+0",
+            "rel_error": "1.189122E-6",
+            "within_tolerance": false
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R5",
+            "step": 48,
+            "operation": "topup 76000",
+            "value": "balance",
+            "reference": "-1935840.18",
+            "decrypted_raw": "-1935842.572323607",
+            "abs_error": "2.392324E+0",
+            "rel_error": "1.235806E-6",
+            "within_tolerance": false
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R5",
+            "step": 49,
+            "operation": "transact p5 q1 SAVE10",
+            "value": "bill",
+            "reference": "28800.0",
+            "decrypted_raw": "28800.023142436767",
+            "abs_error": "2.314244E-2",
+            "rel_error": "8.035568E-7",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R5",
+            "step": 49,
+            "operation": "transact p5 q1 SAVE10",
+            "value": "balance",
+            "reference": "-1964640.18",
+            "decrypted_raw": "-1964642.5954660438",
+            "abs_error": "2.415466E+0",
+            "rel_error": "1.229470E-6",
+            "within_tolerance": false
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R5",
+            "step": 50,
+            "operation": "transact p4 q2 COMBO",
+            "value": "bill",
+            "reference": "139900.0",
+            "decrypted_raw": "139900.11299400462",
+            "abs_error": "1.129940E-1",
+            "rel_error": "8.076769E-7",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_A",
+            "sequence": "R5",
+            "step": 50,
+            "operation": "transact p4 q2 COMBO",
+            "value": "balance",
+            "reference": "-2104540.18",
+            "decrypted_raw": "-2104542.708460049",
+            "abs_error": "2.528460E+0",
+            "rel_error": "1.201431E-6",
+            "within_tolerance": false
+          }
+        ],
+        "metadata": [
+          {
+            "tx_id": 22,
+            "expected": [
+              5,
+              1,
+              2
+            ],
+            "raw": [
+              4.999999999949225,
+              0.9999999983444319,
+              1.9999999999180478
+            ],
+            "max_abs_error": 1.6555681270347122e-09,
+            "recoverable": true
+          },
+          {
+            "tx_id": 23,
+            "expected": [
+              5,
+              3,
+              1
+            ],
+            "raw": [
+              4.9999999998238795,
+              3.0000000009434125,
+              1.000000000757053
+            ],
+            "max_abs_error": 9.434124592644366e-10,
+            "recoverable": true
+          },
+          {
+            "tx_id": 24,
+            "expected": [
+              2,
+              5,
+              3
+            ],
+            "raw": [
+              1.9999999999785847,
+              5.00000000000599,
+              3.000000000377465
+            ],
+            "max_abs_error": 3.774651702315168e-10,
+            "recoverable": true
+          },
+          {
+            "tx_id": 25,
+            "expected": [
+              3,
+              3,
+              1
+            ],
+            "raw": [
+              2.9999999987802664,
+              3.000000002111932,
+              0.9999999999149787
+            ],
+            "max_abs_error": 2.1119319626450306e-09,
+            "recoverable": true
+          },
+          {
+            "tx_id": 26,
+            "expected": [
+              2,
+              5,
+              3
+            ],
+            "raw": [
+              1.9999999998457048,
+              5.0000000011753745,
+              2.999999999937354
+            ],
+            "max_abs_error": 1.1753744644238395e-09,
+            "recoverable": true
+          },
+          {
+            "tx_id": 27,
+            "expected": [
+              2,
+              1,
+              0
+            ],
+            "raw": [
+              1.999999999781013,
+              1.0000000006844363,
+              -1.1827372414785486e-10
+            ],
+            "max_abs_error": 6.844362854252495e-10,
+            "recoverable": true
+          },
+          {
+            "tx_id": 28,
+            "expected": [
+              4,
+              1,
+              1
+            ],
+            "raw": [
+              4.000000000832381,
+              1.00000000163784,
+              0.9999999998478604
+            ],
+            "max_abs_error": 1.6378400857774977e-09,
+            "recoverable": true
+          },
+          {
+            "tx_id": 29,
+            "expected": [
+              1,
+              1,
+              1
+            ],
+            "raw": [
+              1.0000000010979024,
+              1.000000000734169,
+              1.0000000006200958
+            ],
+            "max_abs_error": 1.0979024356316813e-09,
+            "recoverable": true
+          },
+          {
+            "tx_id": 30,
+            "expected": [
+              2,
+              4,
+              1
+            ],
+            "raw": [
+              2.000000000108467,
+              4.000000001802842,
+              0.999999999551515
+            ],
+            "max_abs_error": 1.8028423198757082e-09,
+            "recoverable": true
+          },
+          {
+            "tx_id": 31,
+            "expected": [
+              4,
+              3,
+              0
+            ],
+            "raw": [
+              4.000000001990344,
+              2.9999999990694755,
+              5.671367819815032e-10
+            ],
+            "max_abs_error": 1.9903438897017622e-09,
+            "recoverable": true
+          },
+          {
+            "tx_id": 32,
+            "expected": [
+              4,
+              1,
+              0
+            ],
+            "raw": [
+              3.99999999992776,
+              1.0000000023439413,
+              4.5476694632284875e-10
+            ],
+            "max_abs_error": 2.3439412633052825e-09,
+            "recoverable": true
+          },
+          {
+            "tx_id": 33,
+            "expected": [
+              1,
+              2,
+              1
+            ],
+            "raw": [
+              1.000000000372323,
+              1.9999999987948038,
+              0.9999999998417262
+            ],
+            "max_abs_error": 1.2051961650882959e-09,
+            "recoverable": true
+          },
+          {
+            "tx_id": 34,
+            "expected": [
+              2,
+              4,
+              0
+            ],
+            "raw": [
+              2.0000000004151866,
+              4.000000001249218,
+              1.3161471912326306e-10
+            ],
+            "max_abs_error": 1.249217618237708e-09,
+            "recoverable": true
+          },
+          {
+            "tx_id": 35,
+            "expected": [
+              4,
+              4,
+              3
+            ],
+            "raw": [
+              4.000000000574632,
+              3.9999999974188416,
+              2.999999999583905
+            ],
+            "max_abs_error": 2.581158398129446e-09,
+            "recoverable": true
+          },
+          {
+            "tx_id": 36,
+            "expected": [
+              6,
+              3,
+              2
+            ],
+            "raw": [
+              5.999999999720575,
+              3.000000000964338,
+              1.999999999582974
+            ],
+            "max_abs_error": 9.643379428325716e-10,
+            "recoverable": true
+          },
+          {
+            "tx_id": 37,
+            "expected": [
+              5,
+              3,
+              2
+            ],
+            "raw": [
+              5.000000000844544,
+              2.9999999994630304,
+              2.0000000009589356
+            ],
+            "max_abs_error": 9.589355975947456e-10,
+            "recoverable": true
+          },
+          {
+            "tx_id": 38,
+            "expected": [
+              5,
+              3,
+              2
+            ],
+            "raw": [
+              5.000000001408209,
+              3.0000000002301555,
+              1.9999999999898437
+            ],
+            "max_abs_error": 1.408208660791388e-09,
+            "recoverable": true
+          },
+          {
+            "tx_id": 39,
+            "expected": [
+              5,
+              3,
+              2
+            ],
+            "raw": [
+              4.999999999829194,
+              2.9999999996973434,
+              2.000000000405684
+            ],
+            "max_abs_error": 4.0568393089301935e-10,
+            "recoverable": true
+          },
+          {
+            "tx_id": 40,
+            "expected": [
+              4,
+              4,
+              0
+            ],
+            "raw": [
+              4.000000001237776,
+              4.000000000070272,
+              -6.273825903235775e-11
+            ],
+            "max_abs_error": 1.237776103835131e-09,
+            "recoverable": true
+          },
+          {
+            "tx_id": 41,
+            "expected": [
+              3,
+              2,
+              1
+            ],
+            "raw": [
+              3.0000000013620154,
+              1.999999998255321,
+              1.000000000683514
+            ],
+            "max_abs_error": 1.7446790678832258e-09,
+            "recoverable": true
+          },
+          {
+            "tx_id": 42,
+            "expected": [
+              1,
+              3,
+              2
+            ],
+            "raw": [
+              0.9999999992607251,
+              3.000000000065362,
+              1.9999999994500743
+            ],
+            "max_abs_error": 7.392748635481894e-10,
+            "recoverable": true
+          },
+          {
+            "tx_id": 43,
+            "expected": [
+              2,
+              1,
+              2
+            ],
+            "raw": [
+              2.0000000003362497,
+              1.0000000002493663,
+              1.9999999994608069
+            ],
+            "max_abs_error": 5.391931345855028e-10,
+            "recoverable": true
+          },
+          {
+            "tx_id": 44,
+            "expected": [
+              2,
+              1,
+              3
+            ],
+            "raw": [
+              1.999999998505854,
+              1.0000000022398392,
+              2.999999999376935
+            ],
+            "max_abs_error": 2.2398392029998604e-09,
+            "recoverable": true
+          },
+          {
+            "tx_id": 45,
+            "expected": [
+              3,
+              3,
+              1
+            ],
+            "raw": [
+              2.9999999998783813,
+              3.000000004305368,
+              0.9999999997983883
+            ],
+            "max_abs_error": 4.305368062063053e-09,
+            "recoverable": true
+          },
+          {
+            "tx_id": 46,
+            "expected": [
+              1,
+              2,
+              3
+            ],
+            "raw": [
+              0.999999999980047,
+              2.000000003181303,
+              2.999999999969298
+            ],
+            "max_abs_error": 3.18130322085608e-09,
+            "recoverable": true
+          },
+          {
+            "tx_id": 47,
+            "expected": [
+              3,
+              3,
+              0
+            ],
+            "raw": [
+              2.9999999993185593,
+              3.0000000018396897,
+              -2.6020141596916346e-10
+            ],
+            "max_abs_error": 1.8396897338845974e-09,
+            "recoverable": true
+          },
+          {
+            "tx_id": 48,
+            "expected": [
+              4,
+              4,
+              0
+            ],
+            "raw": [
+              3.9999999978229366,
+              3.9999999986288266,
+              6.74029720926228e-11
+            ],
+            "max_abs_error": 2.1770634184292703e-09,
+            "recoverable": true
+          },
+          {
+            "tx_id": 49,
+            "expected": [
+              6,
+              4,
+              2
+            ],
+            "raw": [
+              5.999999998382629,
+              3.99999999856019,
+              1.9999999999954914
+            ],
+            "max_abs_error": 1.6173711259170886e-09,
+            "recoverable": true
+          },
+          {
+            "tx_id": 50,
+            "expected": [
+              4,
+              1,
+              2
+            ],
+            "raw": [
+              4.000000000562816,
+              0.9999999990915287,
+              2.0000000002620952
+            ],
+            "max_abs_error": 9.084712981888288e-10,
+            "recoverable": true
+          },
+          {
+            "tx_id": 51,
+            "expected": [
+              5,
+              3,
+              0
+            ],
+            "raw": [
+              4.99999999949496,
+              2.999999997776346,
+              1.8917267752271982e-10
+            ],
+            "max_abs_error": 2.22365414970227e-09,
+            "recoverable": true
+          },
+          {
+            "tx_id": 52,
+            "expected": [
+              5,
+              4,
+              0
+            ],
+            "raw": [
+              4.999999999759179,
+              4.000000000532918,
+              -3.124980274549216e-10
+            ],
+            "max_abs_error": 5.329177099611115e-10,
+            "recoverable": true
+          },
+          {
+            "tx_id": 53,
+            "expected": [
+              5,
+              5,
+              1
+            ],
+            "raw": [
+              5.00000000030723,
+              5.0000000013698465,
+              1.0000000000040814
+            ],
+            "max_abs_error": 1.3698464584877001e-09,
+            "recoverable": true
+          },
+          {
+            "tx_id": 54,
+            "expected": [
+              5,
+              1,
+              1
+            ],
+            "raw": [
+              4.999999998508567,
+              0.9999999990351707,
+              1.0000000004827454
+            ],
+            "max_abs_error": 1.491432755074129e-09,
+            "recoverable": true
+          },
+          {
+            "tx_id": 55,
+            "expected": [
+              4,
+              2,
+              3
+            ],
+            "raw": [
+              3.9999999991609654,
+              1.9999999982544872,
+              3.00000000006061
+            ],
+            "max_abs_error": 1.7455128453747193e-09,
+            "recoverable": true
+          }
+        ]
+      }
+    },
+    "profile_B": {
+      "R1": {
+        "steps": [
+          {
+            "profile": "profile_B",
+            "sequence": "R1",
+            "step": 0,
+            "operation": "activate",
+            "value": "balance",
+            "reference": "0",
+            "decrypted_raw": "-2.3885505888407584e-09",
+            "abs_error": "2.388551E-9",
+            "rel_error": "undefined",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R1",
+            "step": 1,
+            "operation": "topup 100000",
+            "value": "balance",
+            "reference": "100000",
+            "decrypted_raw": "100000.00000000416",
+            "abs_error": "4.160000E-9",
+            "rel_error": "4.160000E-14",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R1",
+            "step": 2,
+            "operation": "transact p1 q2 COMBO",
+            "value": "bill",
+            "reference": "22000.0",
+            "decrypted_raw": "22000.104053943982",
+            "abs_error": "1.040539E-1",
+            "rel_error": "4.729725E-6",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R1",
+            "step": 2,
+            "operation": "transact p1 q2 COMBO",
+            "value": "balance",
+            "reference": "78000.0",
+            "decrypted_raw": "77999.89594606022",
+            "abs_error": "1.040539E-1",
+            "rel_error": "1.334025E-6",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R1",
+            "step": 3,
+            "operation": "transact p2 q1 NONE",
+            "value": "bill",
+            "reference": "8000.0",
+            "decrypted_raw": "8000.036979560651",
+            "abs_error": "3.697956E-2",
+            "rel_error": "4.622445E-6",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R1",
+            "step": 3,
+            "operation": "transact p2 q1 NONE",
+            "value": "balance",
+            "reference": "70000.0",
+            "decrypted_raw": "69999.85896649955",
+            "abs_error": "1.410335E-1",
+            "rel_error": "2.014764E-6",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R1",
+            "step": 4,
+            "operation": "topup 0.5",
+            "value": "balance",
+            "reference": "70000.5",
+            "decrypted_raw": "70000.35896649884",
+            "abs_error": "1.410335E-1",
+            "rel_error": "2.014750E-6",
+            "within_tolerance": true
+          }
+        ],
+        "metadata": [
+          {
+            "tx_id": 1,
+            "expected": [
+              1,
+              2,
+              3
+            ],
+            "raw": [
+              0.9999999968016124,
+              2.0000000007162,
+              3.0000000028332674
+            ],
+            "max_abs_error": 3.1983875548036167e-09,
+            "recoverable": true
+          },
+          {
+            "tx_id": 2,
+            "expected": [
+              2,
+              1,
+              0
+            ],
+            "raw": [
+              1.99999999522036,
+              0.9999999977373601,
+              -4.356307536923509e-09
+            ],
+            "max_abs_error": 4.77964001710518e-09,
+            "recoverable": true
+          }
+        ]
+      },
+      "R2": {
+        "steps": [
+          {
+            "profile": "profile_B",
+            "sequence": "R2",
+            "step": 0,
+            "operation": "activate",
+            "value": "balance",
+            "reference": "0",
+            "decrypted_raw": "-5.127556240349727e-10",
+            "abs_error": "5.127556E-10",
+            "rel_error": "undefined",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R2",
+            "step": 1,
+            "operation": "topup 50000",
+            "value": "balance",
+            "reference": "50000",
+            "decrypted_raw": "49999.99999999963",
+            "abs_error": "3.700000E-10",
+            "rel_error": "7.400000E-15",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R2",
+            "step": 2,
+            "operation": "topup 12345.67",
+            "value": "balance",
+            "reference": "62345.67",
+            "decrypted_raw": "62345.669999997954",
+            "abs_error": "2.046000E-9",
+            "rel_error": "3.281703E-14",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R2",
+            "step": 3,
+            "operation": "transact p3 q1 SAVE10",
+            "value": "bill",
+            "reference": "40500.0",
+            "decrypted_raw": "40500.18702070161",
+            "abs_error": "1.870207E-1",
+            "rel_error": "4.617795E-6",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R2",
+            "step": 3,
+            "operation": "transact p3 q1 SAVE10",
+            "value": "balance",
+            "reference": "21845.67",
+            "decrypted_raw": "21845.482979296346",
+            "abs_error": "1.870207E-1",
+            "rel_error": "8.560996E-6",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R2",
+            "step": 4,
+            "operation": "transact p6 q2 LESS500",
+            "value": "bill",
+            "reference": "35500.0",
+            "decrypted_raw": "35500.16638379266",
+            "abs_error": "1.663838E-1",
+            "rel_error": "4.686867E-6",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R2",
+            "step": 4,
+            "operation": "transact p6 q2 LESS500",
+            "value": "balance",
+            "reference": "-13654.33",
+            "decrypted_raw": "-13654.683404496322",
+            "abs_error": "3.534045E-1",
+            "rel_error": "2.588223E-5",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R2",
+            "step": 5,
+            "operation": "topup 0.01",
+            "value": "balance",
+            "reference": "-13654.32",
+            "decrypted_raw": "-13654.673404494963",
+            "abs_error": "3.534045E-1",
+            "rel_error": "2.588225E-5",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R2",
+            "step": 6,
+            "operation": "transact p5 q1 NONE",
+            "value": "bill",
+            "reference": "32000.0",
+            "decrypted_raw": "32000.148028022842",
+            "abs_error": "1.480280E-1",
+            "rel_error": "4.625876E-6",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R2",
+            "step": 6,
+            "operation": "transact p5 q1 NONE",
+            "value": "balance",
+            "reference": "-45654.32",
+            "decrypted_raw": "-45654.82143251781",
+            "abs_error": "5.014325E-1",
+            "rel_error": "1.098324E-5",
+            "within_tolerance": true
+          }
+        ],
+        "metadata": [
+          {
+            "tx_id": 3,
+            "expected": [
+              3,
+              1,
+              1
+            ],
+            "raw": [
+              3.0000000004944267,
+              0.9999999972585689,
+              0.9999999918412366
+            ],
+            "max_abs_error": 8.158763442622785e-09,
+            "recoverable": true
+          },
+          {
+            "tx_id": 4,
+            "expected": [
+              6,
+              2,
+              2
+            ],
+            "raw": [
+              5.999999998506548,
+              1.9999999988010055,
+              1.9999999988091521
+            ],
+            "max_abs_error": 1.4934515846221075e-09,
+            "recoverable": true
+          },
+          {
+            "tx_id": 5,
+            "expected": [
+              5,
+              1,
+              0
+            ],
+            "raw": [
+              4.999999999970346,
+              0.9999999978996461,
+              -1.385807912868131e-09
+            ],
+            "max_abs_error": 2.1003538908104247e-09,
+            "recoverable": true
+          }
+        ]
+      },
+      "R3": {
+        "steps": [
+          {
+            "profile": "profile_B",
+            "sequence": "R3",
+            "step": 0,
+            "operation": "activate",
+            "value": "balance",
+            "reference": "0",
+            "decrypted_raw": "-4.216722768099637e-09",
+            "abs_error": "4.216723E-9",
+            "rel_error": "undefined",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R3",
+            "step": 1,
+            "operation": "topup 10000",
+            "value": "balance",
+            "reference": "10000",
+            "decrypted_raw": "9999.999999999362",
+            "abs_error": "6.380000E-10",
+            "rel_error": "6.380000E-14",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R3",
+            "step": 2,
+            "operation": "transact p4 q1 NONE",
+            "value": "bill",
+            "reference": "78000.0",
+            "decrypted_raw": "78000.36001033429",
+            "abs_error": "3.600103E-1",
+            "rel_error": "4.615517E-6",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R3",
+            "step": 2,
+            "operation": "transact p4 q1 NONE",
+            "value": "balance",
+            "reference": "-68000.0",
+            "decrypted_raw": "-68000.36001033496",
+            "abs_error": "3.600103E-1",
+            "rel_error": "5.294270E-6",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R3",
+            "step": 3,
+            "operation": "transact p1 q1 COMBO",
+            "value": "bill",
+            "reference": "10750.0",
+            "decrypted_raw": "10750.051877529704",
+            "abs_error": "5.187753E-2",
+            "rel_error": "4.825817E-6",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R3",
+            "step": 3,
+            "operation": "transact p1 q1 COMBO",
+            "value": "balance",
+            "reference": "-78750.0",
+            "decrypted_raw": "-78750.41188786467",
+            "abs_error": "4.118879E-1",
+            "rel_error": "5.230322E-6",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R3",
+            "step": 4,
+            "operation": "topup 70000",
+            "value": "balance",
+            "reference": "-8750.0",
+            "decrypted_raw": "-8750.411887861688",
+            "abs_error": "4.118879E-1",
+            "rel_error": "4.707290E-5",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R3",
+            "step": 5,
+            "operation": "transact p2 q3 SAVE10",
+            "value": "bill",
+            "reference": "21600.0",
+            "decrypted_raw": "21600.09968353117",
+            "abs_error": "9.968353E-2",
+            "rel_error": "4.614978E-6",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R3",
+            "step": 5,
+            "operation": "transact p2 q3 SAVE10",
+            "value": "balance",
+            "reference": "-30350.0",
+            "decrypted_raw": "-30350.511571392854",
+            "abs_error": "5.115714E-1",
+            "rel_error": "1.685573E-5",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R3",
+            "step": 6,
+            "operation": "topup 2500.25",
+            "value": "balance",
+            "reference": "-27849.75",
+            "decrypted_raw": "-27850.261571390114",
+            "abs_error": "5.115714E-1",
+            "rel_error": "1.836898E-5",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R3",
+            "step": 7,
+            "operation": "transact p6 q1 LESS500",
+            "value": "bill",
+            "reference": "17500.0",
+            "decrypted_raw": "17500.083205956584",
+            "abs_error": "8.320596E-2",
+            "rel_error": "4.754626E-6",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R3",
+            "step": 7,
+            "operation": "transact p6 q1 LESS500",
+            "value": "balance",
+            "reference": "-45349.75",
+            "decrypted_raw": "-45350.3447773467",
+            "abs_error": "5.947773E-1",
+            "rel_error": "1.311534E-5",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R3",
+            "step": 8,
+            "operation": "transact p5 q2 NONE",
+            "value": "bill",
+            "reference": "64000.0",
+            "decrypted_raw": "64000.29585441785",
+            "abs_error": "2.958544E-1",
+            "rel_error": "4.622725E-6",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R3",
+            "step": 8,
+            "operation": "transact p5 q2 NONE",
+            "value": "balance",
+            "reference": "-109349.75",
+            "decrypted_raw": "-109350.64063176455",
+            "abs_error": "8.906318E-1",
+            "rel_error": "8.144799E-6",
+            "within_tolerance": true
+          }
+        ],
+        "metadata": [
+          {
+            "tx_id": 6,
+            "expected": [
+              4,
+              1,
+              0
+            ],
+            "raw": [
+              4.000000001849588,
+              1.0000000038929522,
+              -1.749005829054795e-09
+            ],
+            "max_abs_error": 3.8929521828379166e-09,
+            "recoverable": true
+          },
+          {
+            "tx_id": 7,
+            "expected": [
+              1,
+              1,
+              3
+            ],
+            "raw": [
+              0.9999999997895267,
+              1.000000001360222,
+              2.99999999947294
+            ],
+            "max_abs_error": 1.3602219350872247e-09,
+            "recoverable": true
+          },
+          {
+            "tx_id": 8,
+            "expected": [
+              2,
+              3,
+              1
+            ],
+            "raw": [
+              2.0000000032761136,
+              3.000000000635434,
+              0.9999999998289897
+            ],
+            "max_abs_error": 3.276113602623809e-09,
+            "recoverable": true
+          },
+          {
+            "tx_id": 9,
+            "expected": [
+              6,
+              1,
+              2
+            ],
+            "raw": [
+              6.0000000010527845,
+              1.0000000025513285,
+              2.000000001342306
+            ],
+            "max_abs_error": 2.5513284818146076e-09,
+            "recoverable": true
+          },
+          {
+            "tx_id": 10,
+            "expected": [
+              5,
+              2,
+              0
+            ],
+            "raw": [
+              5.000000002232494,
+              2.0000000009584236,
+              -4.7401638170185834e-11
+            ],
+            "max_abs_error": 2.2324941895135453e-09,
+            "recoverable": true
+          }
+        ]
+      },
+      "R4": {
+        "steps": [
+          {
+            "profile": "profile_B",
+            "sequence": "R4",
+            "step": 0,
+            "operation": "activate",
+            "value": "balance",
+            "reference": "0",
+            "decrypted_raw": "-1.0227331519578679e-09",
+            "abs_error": "1.022733E-9",
+            "rel_error": "undefined",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R4",
+            "step": 1,
+            "operation": "topup 250000",
+            "value": "balance",
+            "reference": "250000",
+            "decrypted_raw": "249999.9999999972",
+            "abs_error": "2.800000E-9",
+            "rel_error": "1.120000E-14",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R4",
+            "step": 2,
+            "operation": "topup 33720.59",
+            "value": "balance",
+            "reference": "283720.59",
+            "decrypted_raw": "283720.58999999997",
+            "abs_error": "3.000000E-11",
+            "rel_error": "1.057378E-16",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R4",
+            "step": 3,
+            "operation": "topup 98000",
+            "value": "balance",
+            "reference": "381720.59",
+            "decrypted_raw": "381720.59000000096",
+            "abs_error": "9.600000E-10",
+            "rel_error": "2.514929E-15",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R4",
+            "step": 4,
+            "operation": "topup 71000",
+            "value": "balance",
+            "reference": "452720.59",
+            "decrypted_raw": "452720.59000000684",
+            "abs_error": "6.840000E-9",
+            "rel_error": "1.510866E-14",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R4",
+            "step": 5,
+            "operation": "transact p2 q1 LESS500",
+            "value": "bill",
+            "reference": "7500.0",
+            "decrypted_raw": "7500.036953548093",
+            "abs_error": "3.695355E-2",
+            "rel_error": "4.927140E-6",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R4",
+            "step": 5,
+            "operation": "transact p2 q1 LESS500",
+            "value": "balance",
+            "reference": "445220.59",
+            "decrypted_raw": "445220.55304645875",
+            "abs_error": "3.695354E-2",
+            "rel_error": "8.300052E-8",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R4",
+            "step": 6,
+            "operation": "transact p2 q1 NONE",
+            "value": "bill",
+            "reference": "8000.0",
+            "decrypted_raw": "8000.036956025037",
+            "abs_error": "3.695603E-2",
+            "rel_error": "4.619503E-6",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R4",
+            "step": 6,
+            "operation": "transact p2 q1 NONE",
+            "value": "balance",
+            "reference": "437220.59",
+            "decrypted_raw": "437220.51609043364",
+            "abs_error": "7.390957E-2",
+            "rel_error": "1.690441E-7",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R4",
+            "step": 7,
+            "operation": "topup 2000",
+            "value": "balance",
+            "reference": "439220.59",
+            "decrypted_raw": "439220.51609043544",
+            "abs_error": "7.390956E-2",
+            "rel_error": "1.682744E-7",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R4",
+            "step": 8,
+            "operation": "transact p1 q3 SAVE10",
+            "value": "bill",
+            "reference": "33750.0",
+            "decrypted_raw": "33750.155997049245",
+            "abs_error": "1.559970E-1",
+            "rel_error": "4.622135E-6",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R4",
+            "step": 8,
+            "operation": "transact p1 q3 SAVE10",
+            "value": "balance",
+            "reference": "405470.59",
+            "decrypted_raw": "405470.3600933862",
+            "abs_error": "2.299066E-1",
+            "rel_error": "5.670118E-7",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R4",
+            "step": 9,
+            "operation": "transact p5 q3 SAVE10",
+            "value": "bill",
+            "reference": "86400.0",
+            "decrypted_raw": "86400.3990714253",
+            "abs_error": "3.990714E-1",
+            "rel_error": "4.618882E-6",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R4",
+            "step": 9,
+            "operation": "transact p5 q3 SAVE10",
+            "value": "balance",
+            "reference": "319070.59",
+            "decrypted_raw": "319069.9610219609",
+            "abs_error": "6.289780E-1",
+            "rel_error": "1.971282E-6",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R4",
+            "step": 10,
+            "operation": "transact p6 q2 SAVE10",
+            "value": "bill",
+            "reference": "32400.0",
+            "decrypted_raw": "32400.149638300933",
+            "abs_error": "1.496383E-1",
+            "rel_error": "4.618466E-6",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R4",
+            "step": 10,
+            "operation": "transact p6 q2 SAVE10",
+            "value": "balance",
+            "reference": "286670.59",
+            "decrypted_raw": "286669.81138365995",
+            "abs_error": "7.786163E-1",
+            "rel_error": "2.716066E-6",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R4",
+            "step": 11,
+            "operation": "transact p5 q3 NONE",
+            "value": "bill",
+            "reference": "96000.0",
+            "decrypted_raw": "96000.44345679977",
+            "abs_error": "4.434568E-1",
+            "rel_error": "4.619342E-6",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R4",
+            "step": 11,
+            "operation": "transact p5 q3 NONE",
+            "value": "balance",
+            "reference": "190670.59",
+            "decrypted_raw": "190669.3679268602",
+            "abs_error": "1.222073E+0",
+            "rel_error": "6.409343E-6",
+            "within_tolerance": false
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R4",
+            "step": 12,
+            "operation": "transact p4 q5 NONE",
+            "value": "bill",
+            "reference": "390000.0",
+            "decrypted_raw": "390001.80052231834",
+            "abs_error": "1.800522E+0",
+            "rel_error": "4.616724E-6",
+            "within_tolerance": false
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R4",
+            "step": 12,
+            "operation": "transact p4 q5 NONE",
+            "value": "balance",
+            "reference": "-199329.41",
+            "decrypted_raw": "-199332.43259545817",
+            "abs_error": "3.022595E+0",
+            "rel_error": "1.516382E-5",
+            "within_tolerance": false
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R4",
+            "step": 13,
+            "operation": "topup 82000",
+            "value": "balance",
+            "reference": "-117329.41",
+            "decrypted_raw": "-117332.43259545871",
+            "abs_error": "3.022595E+0",
+            "rel_error": "2.576162E-5",
+            "within_tolerance": false
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R4",
+            "step": 14,
+            "operation": "transact p2 q1 NONE",
+            "value": "bill",
+            "reference": "8000.0",
+            "decrypted_raw": "8000.036945416788",
+            "abs_error": "3.694542E-2",
+            "rel_error": "4.618177E-6",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R4",
+            "step": 14,
+            "operation": "transact p2 q1 NONE",
+            "value": "balance",
+            "reference": "-125329.41",
+            "decrypted_raw": "-125332.4695408755",
+            "abs_error": "3.059541E+0",
+            "rel_error": "2.441199E-5",
+            "within_tolerance": false
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R4",
+            "step": 15,
+            "operation": "topup 4037.97",
+            "value": "balance",
+            "reference": "-121291.44",
+            "decrypted_raw": "-121294.49954087238",
+            "abs_error": "3.059541E+0",
+            "rel_error": "2.522471E-5",
+            "within_tolerance": false
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R4",
+            "step": 16,
+            "operation": "transact p6 q3 SAVE10",
+            "value": "bill",
+            "reference": "48600.0",
+            "decrypted_raw": "48600.22447115033",
+            "abs_error": "2.244712E-1",
+            "rel_error": "4.618748E-6",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R4",
+            "step": 16,
+            "operation": "transact p6 q3 SAVE10",
+            "value": "balance",
+            "reference": "-169891.44",
+            "decrypted_raw": "-169894.7240120227",
+            "abs_error": "3.284012E+0",
+            "rel_error": "1.933006E-5",
+            "within_tolerance": false
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R4",
+            "step": 17,
+            "operation": "transact p2 q4 LESS500",
+            "value": "bill",
+            "reference": "31500.0",
+            "decrypted_raw": "31500.147894518694",
+            "abs_error": "1.478945E-1",
+            "rel_error": "4.695064E-6",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R4",
+            "step": 17,
+            "operation": "transact p2 q4 LESS500",
+            "value": "balance",
+            "reference": "-201391.44",
+            "decrypted_raw": "-201394.8719065414",
+            "abs_error": "3.431907E+0",
+            "rel_error": "1.704098E-5",
+            "within_tolerance": false
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R4",
+            "step": 18,
+            "operation": "topup 25000",
+            "value": "balance",
+            "reference": "-176391.44",
+            "decrypted_raw": "-176394.87190653788",
+            "abs_error": "3.431907E+0",
+            "rel_error": "1.945620E-5",
+            "within_tolerance": false
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R4",
+            "step": 19,
+            "operation": "transact p2 q5 NONE",
+            "value": "bill",
+            "reference": "40000.0",
+            "decrypted_raw": "40000.18482129768",
+            "abs_error": "1.848213E-1",
+            "rel_error": "4.620532E-6",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R4",
+            "step": 19,
+            "operation": "transact p2 q5 NONE",
+            "value": "balance",
+            "reference": "-216391.44",
+            "decrypted_raw": "-216395.05672783553",
+            "abs_error": "3.616728E+0",
+            "rel_error": "1.671382E-5",
+            "within_tolerance": false
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R4",
+            "step": 20,
+            "operation": "topup 9333.18",
+            "value": "balance",
+            "reference": "-207058.26",
+            "decrypted_raw": "-207061.87672783228",
+            "abs_error": "3.616728E+0",
+            "rel_error": "1.746720E-5",
+            "within_tolerance": false
+          }
+        ],
+        "metadata": [
+          {
+            "tx_id": 11,
+            "expected": [
+              2,
+              1,
+              2
+            ],
+            "raw": [
+              1.9999999981623804,
+              0.9999999987187295,
+              2.0000000037996504
+            ],
+            "max_abs_error": 3.799650372116048e-09,
+            "recoverable": true
+          },
+          {
+            "tx_id": 12,
+            "expected": [
+              2,
+              1,
+              0
+            ],
+            "raw": [
+              1.9999999996008953,
+              0.9999999996491786,
+              4.36210323417896e-09
+            ],
+            "max_abs_error": 4.36210323417896e-09,
+            "recoverable": true
+          },
+          {
+            "tx_id": 13,
+            "expected": [
+              1,
+              3,
+              1
+            ],
+            "raw": [
+              0.9999999969288711,
+              2.9999999998466462,
+              0.9999999996201
+            ],
+            "max_abs_error": 3.071128906739773e-09,
+            "recoverable": true
+          },
+          {
+            "tx_id": 14,
+            "expected": [
+              5,
+              3,
+              1
+            ],
+            "raw": [
+              5.000000003505131,
+              2.9999999986309223,
+              1.0000000008814636
+            ],
+            "max_abs_error": 3.505131296321906e-09,
+            "recoverable": true
+          },
+          {
+            "tx_id": 15,
+            "expected": [
+              6,
+              2,
+              1
+            ],
+            "raw": [
+              5.9999999972381435,
+              1.9999999990224375,
+              0.999999995551224
+            ],
+            "max_abs_error": 4.448776014243094e-09,
+            "recoverable": true
+          },
+          {
+            "tx_id": 16,
+            "expected": [
+              5,
+              3,
+              0
+            ],
+            "raw": [
+              5.000000002737768,
+              3.000000001573739,
+              2.2778992025962452e-09
+            ],
+            "max_abs_error": 2.73776823433991e-09,
+            "recoverable": true
+          },
+          {
+            "tx_id": 17,
+            "expected": [
+              4,
+              5,
+              0
+            ],
+            "raw": [
+              3.9999999993667283,
+              5.000000000503518,
+              -2.3575390528662865e-09
+            ],
+            "max_abs_error": 2.3575390528662865e-09,
+            "recoverable": true
+          },
+          {
+            "tx_id": 18,
+            "expected": [
+              2,
+              1,
+              0
+            ],
+            "raw": [
+              1.9999999999269216,
+              1.0000000016269595,
+              2.4537728515738877e-09
+            ],
+            "max_abs_error": 2.4537728515738877e-09,
+            "recoverable": true
+          },
+          {
+            "tx_id": 19,
+            "expected": [
+              6,
+              3,
+              1
+            ],
+            "raw": [
+              6.000000003122208,
+              2.9999999983574983,
+              1.000000001297892
+            ],
+            "max_abs_error": 3.122208269701332e-09,
+            "recoverable": true
+          },
+          {
+            "tx_id": 20,
+            "expected": [
+              2,
+              4,
+              2
+            ],
+            "raw": [
+              2.000000003583028,
+              3.999999999606959,
+              2.000000004495308
+            ],
+            "max_abs_error": 4.495308125740394e-09,
+            "recoverable": true
+          },
+          {
+            "tx_id": 21,
+            "expected": [
+              2,
+              5,
+              0
+            ],
+            "raw": [
+              1.9999999986063968,
+              5.0000000007152945,
+              9.643108533907707e-10
+            ],
+            "max_abs_error": 1.3936032328132342e-09,
+            "recoverable": true
+          }
+        ]
+      },
+      "R5": {
+        "steps": [
+          {
+            "profile": "profile_B",
+            "sequence": "R5",
+            "step": 0,
+            "operation": "activate",
+            "value": "balance",
+            "reference": "0",
+            "decrypted_raw": "-4.644469359070888e-10",
+            "abs_error": "4.644469E-10",
+            "rel_error": "undefined",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R5",
+            "step": 1,
+            "operation": "topup 250000",
+            "value": "balance",
+            "reference": "250000",
+            "decrypted_raw": "249999.99999999857",
+            "abs_error": "1.430000E-9",
+            "rel_error": "5.720000E-15",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R5",
+            "step": 2,
+            "operation": "transact p5 q1 LESS500",
+            "value": "bill",
+            "reference": "31500.0",
+            "decrypted_raw": "31500.14781390649",
+            "abs_error": "1.478139E-1",
+            "rel_error": "4.692505E-6",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R5",
+            "step": 2,
+            "operation": "transact p5 q1 LESS500",
+            "value": "balance",
+            "reference": "218500.0",
+            "decrypted_raw": "218499.85218609203",
+            "abs_error": "1.478139E-1",
+            "rel_error": "6.764939E-7",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R5",
+            "step": 3,
+            "operation": "transact p5 q3 SAVE10",
+            "value": "bill",
+            "reference": "86400.0",
+            "decrypted_raw": "86400.39898987136",
+            "abs_error": "3.989899E-1",
+            "rel_error": "4.617938E-6",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R5",
+            "step": 3,
+            "operation": "transact p5 q3 SAVE10",
+            "value": "balance",
+            "reference": "132100.0",
+            "decrypted_raw": "132099.45319622068",
+            "abs_error": "5.468038E-1",
+            "rel_error": "4.139317E-6",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R5",
+            "step": 4,
+            "operation": "topup 74500",
+            "value": "balance",
+            "reference": "206600.0",
+            "decrypted_raw": "206599.4531962218",
+            "abs_error": "5.468038E-1",
+            "rel_error": "2.646679E-6",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R5",
+            "step": 5,
+            "operation": "transact p2 q5 COMBO",
+            "value": "bill",
+            "reference": "35500.0",
+            "decrypted_raw": "35500.16628289737",
+            "abs_error": "1.662829E-1",
+            "rel_error": "4.684025E-6",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R5",
+            "step": 5,
+            "operation": "transact p2 q5 COMBO",
+            "value": "balance",
+            "reference": "171100.0",
+            "decrypted_raw": "171099.28691332444",
+            "abs_error": "7.130867E-1",
+            "rel_error": "4.167660E-6",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R5",
+            "step": 6,
+            "operation": "transact p3 q3 SAVE10",
+            "value": "bill",
+            "reference": "121500.0",
+            "decrypted_raw": "121500.56128258511",
+            "abs_error": "5.612826E-1",
+            "rel_error": "4.619610E-6",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R5",
+            "step": 6,
+            "operation": "transact p3 q3 SAVE10",
+            "value": "balance",
+            "reference": "49600.0",
+            "decrypted_raw": "49598.72563073924",
+            "abs_error": "1.274369E+0",
+            "rel_error": "2.569293E-5",
+            "within_tolerance": false
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R5",
+            "step": 7,
+            "operation": "transact p2 q5 COMBO",
+            "value": "bill",
+            "reference": "35500.0",
+            "decrypted_raw": "35500.16634507394",
+            "abs_error": "1.663451E-1",
+            "rel_error": "4.685777E-6",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R5",
+            "step": 7,
+            "operation": "transact p2 q5 COMBO",
+            "value": "balance",
+            "reference": "14100.0",
+            "decrypted_raw": "14098.559285665304",
+            "abs_error": "1.440714E+0",
+            "rel_error": "1.021783E-4",
+            "within_tolerance": false
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R5",
+            "step": 8,
+            "operation": "transact p2 q1 NONE",
+            "value": "bill",
+            "reference": "8000.0",
+            "decrypted_raw": "8000.03695856838",
+            "abs_error": "3.695857E-2",
+            "rel_error": "4.619821E-6",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R5",
+            "step": 8,
+            "operation": "transact p2 q1 NONE",
+            "value": "balance",
+            "reference": "6100.0",
+            "decrypted_raw": "6098.522327096924",
+            "abs_error": "1.477673E+0",
+            "rel_error": "2.422415E-4",
+            "within_tolerance": false
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R5",
+            "step": 9,
+            "operation": "transact p4 q1 SAVE10",
+            "value": "bill",
+            "reference": "70200.0",
+            "decrypted_raw": "70200.32430253456",
+            "abs_error": "3.243025E-1",
+            "rel_error": "4.619694E-6",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R5",
+            "step": 9,
+            "operation": "transact p4 q1 SAVE10",
+            "value": "balance",
+            "reference": "-64100.0",
+            "decrypted_raw": "-64101.801975437615",
+            "abs_error": "1.801975E+0",
+            "rel_error": "2.811194E-5",
+            "within_tolerance": false
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R5",
+            "step": 10,
+            "operation": "topup 35096.69",
+            "value": "balance",
+            "reference": "-29003.31",
+            "decrypted_raw": "-29005.111975438016",
+            "abs_error": "1.801975E+0",
+            "rel_error": "6.212999E-5",
+            "within_tolerance": false
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R5",
+            "step": 11,
+            "operation": "transact p1 q1 SAVE10",
+            "value": "bill",
+            "reference": "11250.0",
+            "decrypted_raw": "11250.05199016124",
+            "abs_error": "5.199016E-2",
+            "rel_error": "4.621348E-6",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R5",
+            "step": 11,
+            "operation": "transact p1 q1 SAVE10",
+            "value": "balance",
+            "reference": "-40253.31",
+            "decrypted_raw": "-40255.163965599255",
+            "abs_error": "1.853966E+0",
+            "rel_error": "4.605747E-5",
+            "within_tolerance": false
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R5",
+            "step": 12,
+            "operation": "transact p2 q4 SAVE10",
+            "value": "bill",
+            "reference": "28800.0",
+            "decrypted_raw": "28800.133042429006",
+            "abs_error": "1.330424E-1",
+            "rel_error": "4.619529E-6",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R5",
+            "step": 12,
+            "operation": "transact p2 q4 SAVE10",
+            "value": "balance",
+            "reference": "-69053.31",
+            "decrypted_raw": "-69055.29700802825",
+            "abs_error": "1.987008E+0",
+            "rel_error": "2.877499E-5",
+            "within_tolerance": false
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R5",
+            "step": 13,
+            "operation": "transact p4 q3 NONE",
+            "value": "bill",
+            "reference": "234000.0",
+            "decrypted_raw": "234001.08075152955",
+            "abs_error": "1.080752E+0",
+            "rel_error": "4.618596E-6",
+            "within_tolerance": false
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R5",
+            "step": 13,
+            "operation": "transact p4 q3 NONE",
+            "value": "balance",
+            "reference": "-303053.31",
+            "decrypted_raw": "-303056.3777595578",
+            "abs_error": "3.067760E+0",
+            "rel_error": "1.012284E-5",
+            "within_tolerance": false
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R5",
+            "step": 14,
+            "operation": "transact p4 q1 NONE",
+            "value": "bill",
+            "reference": "78000.0",
+            "decrypted_raw": "78000.36038782593",
+            "abs_error": "3.603878E-1",
+            "rel_error": "4.620357E-6",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R5",
+            "step": 14,
+            "operation": "transact p4 q1 NONE",
+            "value": "balance",
+            "reference": "-381053.31",
+            "decrypted_raw": "-381056.7381473837",
+            "abs_error": "3.428147E+0",
+            "rel_error": "8.996503E-6",
+            "within_tolerance": false
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R5",
+            "step": 15,
+            "operation": "transact p1 q2 SAVE10",
+            "value": "bill",
+            "reference": "22500.0",
+            "decrypted_raw": "22500.103915918593",
+            "abs_error": "1.039159E-1",
+            "rel_error": "4.618485E-6",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R5",
+            "step": 15,
+            "operation": "transact p1 q2 SAVE10",
+            "value": "balance",
+            "reference": "-403553.31",
+            "decrypted_raw": "-403556.84206330235",
+            "abs_error": "3.532063E+0",
+            "rel_error": "8.752408E-6",
+            "within_tolerance": false
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R5",
+            "step": 16,
+            "operation": "transact p2 q4 NONE",
+            "value": "bill",
+            "reference": "32000.0",
+            "decrypted_raw": "32000.14781443676",
+            "abs_error": "1.478144E-1",
+            "rel_error": "4.619201E-6",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R5",
+            "step": 16,
+            "operation": "transact p2 q4 NONE",
+            "value": "balance",
+            "reference": "-435553.31",
+            "decrypted_raw": "-435556.98987773916",
+            "abs_error": "3.679878E+0",
+            "rel_error": "8.448742E-6",
+            "within_tolerance": false
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R5",
+            "step": 17,
+            "operation": "transact p4 q4 COMBO",
+            "value": "bill",
+            "reference": "280300.0",
+            "decrypted_raw": "280301.296919756",
+            "abs_error": "1.296920E+0",
+            "rel_error": "4.626899E-6",
+            "within_tolerance": false
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R5",
+            "step": 17,
+            "operation": "transact p4 q4 COMBO",
+            "value": "balance",
+            "reference": "-715853.31",
+            "decrypted_raw": "-715858.286797495",
+            "abs_error": "4.976797E+0",
+            "rel_error": "6.952259E-6",
+            "within_tolerance": false
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R5",
+            "step": 18,
+            "operation": "topup 24556.35",
+            "value": "balance",
+            "reference": "-691296.96",
+            "decrypted_raw": "-691301.9367974941",
+            "abs_error": "4.976797E+0",
+            "rel_error": "7.199218E-6",
+            "within_tolerance": false
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R5",
+            "step": 19,
+            "operation": "topup 23875.77",
+            "value": "balance",
+            "reference": "-667421.19",
+            "decrypted_raw": "-667426.166797494",
+            "abs_error": "4.976797E+0",
+            "rel_error": "7.456757E-6",
+            "within_tolerance": false
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R5",
+            "step": 20,
+            "operation": "topup 90000",
+            "value": "balance",
+            "reference": "-577421.19",
+            "decrypted_raw": "-577426.1667974952",
+            "abs_error": "4.976797E+0",
+            "rel_error": "8.619007E-6",
+            "within_tolerance": false
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R5",
+            "step": 21,
+            "operation": "transact p6 q3 LESS500",
+            "value": "bill",
+            "reference": "53500.0",
+            "decrypted_raw": "53500.24952864994",
+            "abs_error": "2.495286E-1",
+            "rel_error": "4.664087E-6",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R5",
+            "step": 21,
+            "operation": "transact p6 q3 LESS500",
+            "value": "balance",
+            "reference": "-630921.19",
+            "decrypted_raw": "-630926.4163261453",
+            "abs_error": "5.226326E+0",
+            "rel_error": "8.283643E-6",
+            "within_tolerance": false
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R5",
+            "step": 22,
+            "operation": "transact p5 q3 LESS500",
+            "value": "bill",
+            "reference": "95500.0",
+            "decrypted_raw": "95500.44341791519",
+            "abs_error": "4.434179E-1",
+            "rel_error": "4.643120E-6",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R5",
+            "step": 22,
+            "operation": "transact p5 q3 LESS500",
+            "value": "balance",
+            "reference": "-726421.19",
+            "decrypted_raw": "-726426.8597440603",
+            "abs_error": "5.669744E+0",
+            "rel_error": "7.805037E-6",
+            "within_tolerance": false
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R5",
+            "step": 23,
+            "operation": "transact p5 q3 LESS500",
+            "value": "bill",
+            "reference": "95500.0",
+            "decrypted_raw": "95500.44359437929",
+            "abs_error": "4.435944E-1",
+            "rel_error": "4.644967E-6",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R5",
+            "step": 23,
+            "operation": "transact p5 q3 LESS500",
+            "value": "balance",
+            "reference": "-821921.19",
+            "decrypted_raw": "-821927.3033384398",
+            "abs_error": "6.113338E+0",
+            "rel_error": "7.437864E-6",
+            "within_tolerance": false
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R5",
+            "step": 24,
+            "operation": "topup 98000",
+            "value": "balance",
+            "reference": "-723921.19",
+            "decrypted_raw": "-723927.3033384403",
+            "abs_error": "6.113338E+0",
+            "rel_error": "8.444757E-6",
+            "within_tolerance": false
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R5",
+            "step": 25,
+            "operation": "topup 43500",
+            "value": "balance",
+            "reference": "-680421.19",
+            "decrypted_raw": "-680427.3033384389",
+            "abs_error": "6.113338E+0",
+            "rel_error": "8.984639E-6",
+            "within_tolerance": false
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R5",
+            "step": 26,
+            "operation": "topup 38176.13",
+            "value": "balance",
+            "reference": "-642245.06",
+            "decrypted_raw": "-642251.1733384385",
+            "abs_error": "6.113338E+0",
+            "rel_error": "9.518701E-6",
+            "within_tolerance": false
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R5",
+            "step": 27,
+            "operation": "topup 18550.66",
+            "value": "balance",
+            "reference": "-623694.40",
+            "decrypted_raw": "-623700.5133384388",
+            "abs_error": "6.113338E+0",
+            "rel_error": "9.801817E-6",
+            "within_tolerance": false
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R5",
+            "step": 28,
+            "operation": "topup 25000",
+            "value": "balance",
+            "reference": "-598694.40",
+            "decrypted_raw": "-598700.5133384378",
+            "abs_error": "6.113338E+0",
+            "rel_error": "1.021112E-5",
+            "within_tolerance": false
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R5",
+            "step": 29,
+            "operation": "topup 7873.66",
+            "value": "balance",
+            "reference": "-590820.74",
+            "decrypted_raw": "-590826.8533384377",
+            "abs_error": "6.113338E+0",
+            "rel_error": "1.034720E-5",
+            "within_tolerance": false
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R5",
+            "step": 30,
+            "operation": "transact p5 q3 LESS500",
+            "value": "bill",
+            "reference": "95500.0",
+            "decrypted_raw": "95500.44361087392",
+            "abs_error": "4.436109E-1",
+            "rel_error": "4.645140E-6",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R5",
+            "step": 30,
+            "operation": "transact p5 q3 LESS500",
+            "value": "balance",
+            "reference": "-686320.74",
+            "decrypted_raw": "-686327.2969493116",
+            "abs_error": "6.556949E+0",
+            "rel_error": "9.553768E-6",
+            "within_tolerance": false
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R5",
+            "step": 31,
+            "operation": "transact p4 q4 NONE",
+            "value": "bill",
+            "reference": "312000.0",
+            "decrypted_raw": "312001.4413676536",
+            "abs_error": "1.441368E+0",
+            "rel_error": "4.619768E-6",
+            "within_tolerance": false
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R5",
+            "step": 31,
+            "operation": "transact p4 q4 NONE",
+            "value": "balance",
+            "reference": "-998320.74",
+            "decrypted_raw": "-998328.7383169649",
+            "abs_error": "7.998317E+0",
+            "rel_error": "8.011771E-6",
+            "within_tolerance": false
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R5",
+            "step": 32,
+            "operation": "transact p3 q2 SAVE10",
+            "value": "bill",
+            "reference": "81000.0",
+            "decrypted_raw": "81000.37414293847",
+            "abs_error": "3.741429E-1",
+            "rel_error": "4.619049E-6",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R5",
+            "step": 32,
+            "operation": "transact p3 q2 SAVE10",
+            "value": "balance",
+            "reference": "-1079320.74",
+            "decrypted_raw": "-1079329.1124599038",
+            "abs_error": "8.372460E+0",
+            "rel_error": "7.757157E-6",
+            "within_tolerance": false
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R5",
+            "step": 33,
+            "operation": "transact p1 q3 LESS500",
+            "value": "bill",
+            "reference": "37000.0",
+            "decrypted_raw": "37000.17322991517",
+            "abs_error": "1.732299E-1",
+            "rel_error": "4.681890E-6",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R5",
+            "step": 33,
+            "operation": "transact p1 q3 LESS500",
+            "value": "balance",
+            "reference": "-1116320.74",
+            "decrypted_raw": "-1116329.2856898194",
+            "abs_error": "8.545690E+0",
+            "rel_error": "7.655228E-6",
+            "within_tolerance": false
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R5",
+            "step": 34,
+            "operation": "transact p2 q1 LESS500",
+            "value": "bill",
+            "reference": "7500.0",
+            "decrypted_raw": "7500.036958231384",
+            "abs_error": "3.695823E-2",
+            "rel_error": "4.927764E-6",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R5",
+            "step": 34,
+            "operation": "transact p2 q1 LESS500",
+            "value": "balance",
+            "reference": "-1123820.74",
+            "decrypted_raw": "-1123829.3226480503",
+            "abs_error": "8.582648E+0",
+            "rel_error": "7.637026E-6",
+            "within_tolerance": false
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R5",
+            "step": 35,
+            "operation": "transact p2 q1 COMBO",
+            "value": "bill",
+            "reference": "6700.0",
+            "decrypted_raw": "6700.0332660865015",
+            "abs_error": "3.326609E-2",
+            "rel_error": "4.965088E-6",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R5",
+            "step": 35,
+            "operation": "transact p2 q1 COMBO",
+            "value": "balance",
+            "reference": "-1130520.74",
+            "decrypted_raw": "-1130529.3559141369",
+            "abs_error": "8.615914E+0",
+            "rel_error": "7.621191E-6",
+            "within_tolerance": false
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R5",
+            "step": 36,
+            "operation": "transact p3 q3 SAVE10",
+            "value": "bill",
+            "reference": "121500.0",
+            "decrypted_raw": "121500.561225807",
+            "abs_error": "5.612258E-1",
+            "rel_error": "4.619142E-6",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R5",
+            "step": 36,
+            "operation": "transact p3 q3 SAVE10",
+            "value": "balance",
+            "reference": "-1252020.74",
+            "decrypted_raw": "-1252029.9171399435",
+            "abs_error": "9.177140E+0",
+            "rel_error": "7.329863E-6",
+            "within_tolerance": false
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R5",
+            "step": 37,
+            "operation": "transact p1 q2 COMBO",
+            "value": "bill",
+            "reference": "22000.0",
+            "decrypted_raw": "22000.10391567504",
+            "abs_error": "1.039157E-1",
+            "rel_error": "4.723440E-6",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R5",
+            "step": 37,
+            "operation": "transact p1 q2 COMBO",
+            "value": "balance",
+            "reference": "-1274020.74",
+            "decrypted_raw": "-1274030.0210556192",
+            "abs_error": "9.281056E+0",
+            "rel_error": "7.284854E-6",
+            "within_tolerance": false
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R5",
+            "step": 38,
+            "operation": "transact p3 q3 NONE",
+            "value": "bill",
+            "reference": "135000.0",
+            "decrypted_raw": "135000.62354720867",
+            "abs_error": "6.235472E-1",
+            "rel_error": "4.618868E-6",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R5",
+            "step": 38,
+            "operation": "transact p3 q3 NONE",
+            "value": "balance",
+            "reference": "-1409020.74",
+            "decrypted_raw": "-1409030.6446028277",
+            "abs_error": "9.904603E+0",
+            "rel_error": "7.029423E-6",
+            "within_tolerance": false
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R5",
+            "step": 39,
+            "operation": "transact p4 q4 NONE",
+            "value": "bill",
+            "reference": "312000.0",
+            "decrypted_raw": "312001.44054822595",
+            "abs_error": "1.440548E+0",
+            "rel_error": "4.617142E-6",
+            "within_tolerance": false
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R5",
+            "step": 39,
+            "operation": "transact p4 q4 NONE",
+            "value": "balance",
+            "reference": "-1721020.74",
+            "decrypted_raw": "-1721032.0851510537",
+            "abs_error": "1.134515E+1",
+            "rel_error": "6.592106E-6",
+            "within_tolerance": false
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R5",
+            "step": 40,
+            "operation": "transact p6 q4 LESS500",
+            "value": "bill",
+            "reference": "71500.0",
+            "decrypted_raw": "71500.33258918041",
+            "abs_error": "3.325892E-1",
+            "rel_error": "4.651597E-6",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R5",
+            "step": 40,
+            "operation": "transact p6 q4 LESS500",
+            "value": "balance",
+            "reference": "-1792520.74",
+            "decrypted_raw": "-1792532.417740234",
+            "abs_error": "1.167774E+1",
+            "rel_error": "6.514703E-6",
+            "within_tolerance": false
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R5",
+            "step": 41,
+            "operation": "topup 43180.56",
+            "value": "balance",
+            "reference": "-1749340.18",
+            "decrypted_raw": "-1749351.8577402323",
+            "abs_error": "1.167774E+1",
+            "rel_error": "6.675511E-6",
+            "within_tolerance": false
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R5",
+            "step": 42,
+            "operation": "transact p4 q1 LESS500",
+            "value": "bill",
+            "reference": "77500.0",
+            "decrypted_raw": "77500.36027931573",
+            "abs_error": "3.602793E-1",
+            "rel_error": "4.648765E-6",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R5",
+            "step": 42,
+            "operation": "transact p4 q1 LESS500",
+            "value": "balance",
+            "reference": "-1826840.18",
+            "decrypted_raw": "-1826852.2180195476",
+            "abs_error": "1.203802E+1",
+            "rel_error": "6.589531E-6",
+            "within_tolerance": false
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R5",
+            "step": 43,
+            "operation": "transact p5 q3 NONE",
+            "value": "bill",
+            "reference": "96000.0",
+            "decrypted_raw": "96000.44353249132",
+            "abs_error": "4.435325E-1",
+            "rel_error": "4.620130E-6",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R5",
+            "step": 43,
+            "operation": "transact p5 q3 NONE",
+            "value": "balance",
+            "reference": "-1922840.18",
+            "decrypted_raw": "-1922852.661552039",
+            "abs_error": "1.248155E+1",
+            "rel_error": "6.491206E-6",
+            "within_tolerance": false
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R5",
+            "step": 44,
+            "operation": "transact p5 q4 NONE",
+            "value": "bill",
+            "reference": "128000.0",
+            "decrypted_raw": "128000.59133615067",
+            "abs_error": "5.913362E-1",
+            "rel_error": "4.619814E-6",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R5",
+            "step": 44,
+            "operation": "transact p5 q4 NONE",
+            "value": "balance",
+            "reference": "-2050840.18",
+            "decrypted_raw": "-2050853.25288819",
+            "abs_error": "1.307289E+1",
+            "rel_error": "6.374406E-6",
+            "within_tolerance": false
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R5",
+            "step": 45,
+            "operation": "topup 94000",
+            "value": "balance",
+            "reference": "-1956840.18",
+            "decrypted_raw": "-1956853.2528881906",
+            "abs_error": "1.307289E+1",
+            "rel_error": "6.680611E-6",
+            "within_tolerance": false
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R5",
+            "step": 46,
+            "operation": "topup 89000",
+            "value": "balance",
+            "reference": "-1867840.18",
+            "decrypted_raw": "-1867853.2528881892",
+            "abs_error": "1.307289E+1",
+            "rel_error": "6.998933E-6",
+            "within_tolerance": false
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R5",
+            "step": 47,
+            "operation": "transact p5 q5 SAVE10",
+            "value": "bill",
+            "reference": "144000.0",
+            "decrypted_raw": "144000.66495081427",
+            "abs_error": "6.649508E-1",
+            "rel_error": "4.617714E-6",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R5",
+            "step": 47,
+            "operation": "transact p5 q5 SAVE10",
+            "value": "balance",
+            "reference": "-2011840.18",
+            "decrypted_raw": "-2011853.917839003",
+            "abs_error": "1.373784E+1",
+            "rel_error": "6.828494E-6",
+            "within_tolerance": false
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R5",
+            "step": 48,
+            "operation": "topup 76000",
+            "value": "balance",
+            "reference": "-1935840.18",
+            "decrypted_raw": "-1935853.917839003",
+            "abs_error": "1.373784E+1",
+            "rel_error": "7.096577E-6",
+            "within_tolerance": false
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R5",
+            "step": 49,
+            "operation": "transact p5 q1 SAVE10",
+            "value": "bill",
+            "reference": "28800.0",
+            "decrypted_raw": "28800.1330096442",
+            "abs_error": "1.330096E-1",
+            "rel_error": "4.618390E-6",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R5",
+            "step": 49,
+            "operation": "transact p5 q1 SAVE10",
+            "value": "balance",
+            "reference": "-1964640.18",
+            "decrypted_raw": "-1964654.0508486473",
+            "abs_error": "1.387085E+1",
+            "rel_error": "7.060249E-6",
+            "within_tolerance": false
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R5",
+            "step": 50,
+            "operation": "transact p4 q2 COMBO",
+            "value": "bill",
+            "reference": "139900.0",
+            "decrypted_raw": "139900.6487791135",
+            "abs_error": "6.487791E-1",
+            "rel_error": "4.637449E-6",
+            "within_tolerance": true
+          },
+          {
+            "profile": "profile_B",
+            "sequence": "R5",
+            "step": 50,
+            "operation": "transact p4 q2 COMBO",
+            "value": "balance",
+            "reference": "-2104540.18",
+            "decrypted_raw": "-2104554.699627761",
+            "abs_error": "1.451963E+1",
+            "rel_error": "6.899192E-6",
+            "within_tolerance": false
+          }
+        ],
+        "metadata": [
+          {
+            "tx_id": 22,
+            "expected": [
+              5,
+              1,
+              2
+            ],
+            "raw": [
+              5.000000001159926,
+              0.9999999918882173,
+              2.000000001653285
+            ],
+            "max_abs_error": 8.111782690001235e-09,
+            "recoverable": true
+          },
+          {
+            "tx_id": 23,
+            "expected": [
+              5,
+              3,
+              1
+            ],
+            "raw": [
+              5.000000000587488,
+              3.0000000115771366,
+              0.9999999986430419
+            ],
+            "max_abs_error": 1.1577136582729963e-08,
+            "recoverable": true
+          },
+          {
+            "tx_id": 24,
+            "expected": [
+              2,
+              5,
+              3
+            ],
+            "raw": [
+              1.9999999999015377,
+              4.999999993365448,
+              2.9999999992913655
+            ],
+            "max_abs_error": 6.634551574791203e-09,
+            "recoverable": true
+          },
+          {
+            "tx_id": 25,
+            "expected": [
+              3,
+              3,
+              1
+            ],
+            "raw": [
+              3.000000000007035,
+              2.999999998803998,
+              1.0000000001454636
+            ],
+            "max_abs_error": 1.196001964132165e-09,
+            "recoverable": true
+          },
+          {
+            "tx_id": 26,
+            "expected": [
+              2,
+              5,
+              3
+            ],
+            "raw": [
+              2.000000000237921,
+              5.000000001842207,
+              3.000000001397553
+            ],
+            "max_abs_error": 1.8422072756152374e-09,
+            "recoverable": true
+          },
+          {
+            "tx_id": 27,
+            "expected": [
+              2,
+              1,
+              0
+            ],
+            "raw": [
+              1.9999999996388778,
+              0.9999999958977152,
+              -1.2756776746059018e-09
+            ],
+            "max_abs_error": 4.102284845153292e-09,
+            "recoverable": true
+          },
+          {
+            "tx_id": 28,
+            "expected": [
+              4,
+              1,
+              1
+            ],
+            "raw": [
+              4.000000000513686,
+              1.0000000087180583,
+              0.9999999989105277
+            ],
+            "max_abs_error": 8.718058275292151e-09,
+            "recoverable": true
+          },
+          {
+            "tx_id": 29,
+            "expected": [
+              1,
+              1,
+              1
+            ],
+            "raw": [
+              0.9999999988501862,
+              1.0000000041090484,
+              1.000000001999325
+            ],
+            "max_abs_error": 4.109048434841611e-09,
+            "recoverable": true
+          },
+          {
+            "tx_id": 30,
+            "expected": [
+              2,
+              4,
+              1
+            ],
+            "raw": [
+              1.9999999994329187,
+              4.0000000065612245,
+              1.000000000121627
+            ],
+            "max_abs_error": 6.5612244526391805e-09,
+            "recoverable": true
+          },
+          {
+            "tx_id": 31,
+            "expected": [
+              4,
+              3,
+              0
+            ],
+            "raw": [
+              3.999999999514353,
+              2.9999999972987723,
+              -3.135480319826911e-09
+            ],
+            "max_abs_error": 3.135480319826911e-09,
+            "recoverable": true
+          },
+          {
+            "tx_id": 32,
+            "expected": [
+              4,
+              1,
+              0
+            ],
+            "raw": [
+              4.000000000186769,
+              0.9999999936624686,
+              2.2262436338849056e-10
+            ],
+            "max_abs_error": 6.337531388567186e-09,
+            "recoverable": true
+          },
+          {
+            "tx_id": 33,
+            "expected": [
+              1,
+              2,
+              1
+            ],
+            "raw": [
+              1.0000000010145405,
+              2.0000000076414226,
+              1.0000000005869993
+            ],
+            "max_abs_error": 7.641422605786374e-09,
+            "recoverable": true
+          },
+          {
+            "tx_id": 34,
+            "expected": [
+              2,
+              4,
+              0
+            ],
+            "raw": [
+              1.99999999932015,
+              4.000000003737307,
+              -5.042094297635913e-09
+            ],
+            "max_abs_error": 5.042094297635913e-09,
+            "recoverable": true
+          },
+          {
+            "tx_id": 35,
+            "expected": [
+              4,
+              4,
+              3
+            ],
+            "raw": [
+              3.999999998716794,
+              4.0000000044374895,
+              3.0000000004005893
+            ],
+            "max_abs_error": 4.437489486974755e-09,
+            "recoverable": true
+          },
+          {
+            "tx_id": 36,
+            "expected": [
+              6,
+              3,
+              2
+            ],
+            "raw": [
+              5.99999999800358,
+              3.0000000057173426,
+              1.9999999982563144
+            ],
+            "max_abs_error": 5.7173425993539695e-09,
+            "recoverable": true
+          },
+          {
+            "tx_id": 37,
+            "expected": [
+              5,
+              3,
+              2
+            ],
+            "raw": [
+              5.000000001856833,
+              3.0000000052416786,
+              2.0000000025230773
+            ],
+            "max_abs_error": 5.2416786466835674e-09,
+            "recoverable": true
+          },
+          {
+            "tx_id": 38,
+            "expected": [
+              5,
+              3,
+              2
+            ],
+            "raw": [
+              5.000000000825528,
+              2.999999996746037,
+              2.0000000005671352
+            ],
+            "max_abs_error": 3.253962876925698e-09,
+            "recoverable": true
+          },
+          {
+            "tx_id": 39,
+            "expected": [
+              5,
+              3,
+              2
+            ],
+            "raw": [
+              5.000000000276736,
+              2.9999999946146496,
+              2.000000000892488
+            ],
+            "max_abs_error": 5.38535038785426e-09,
+            "recoverable": true
+          },
+          {
+            "tx_id": 40,
+            "expected": [
+              4,
+              4,
+              0
+            ],
+            "raw": [
+              3.999999999948787,
+              3.9999999964397075,
+              8.123208772303769e-10
+            ],
+            "max_abs_error": 3.560292505255802e-09,
+            "recoverable": true
+          },
+          {
+            "tx_id": 41,
+            "expected": [
+              3,
+              2,
+              1
+            ],
+            "raw": [
+              2.9999999989909343,
+              2.0000000026356,
+              0.9999999977102869
+            ],
+            "max_abs_error": 2.635600182543385e-09,
+            "recoverable": true
+          },
+          {
+            "tx_id": 42,
+            "expected": [
+              1,
+              3,
+              2
+            ],
+            "raw": [
+              0.9999999995897955,
+              3.0000000001293214,
+              1.9999999994827302
+            ],
+            "max_abs_error": 5.172697825628347e-10,
+            "recoverable": true
+          },
+          {
+            "tx_id": 43,
+            "expected": [
+              2,
+              1,
+              2
+            ],
+            "raw": [
+              1.999999999590474,
+              0.99999999128731,
+              2.0000000000642455
+            ],
+            "max_abs_error": 8.712690013901181e-09,
+            "recoverable": true
+          },
+          {
+            "tx_id": 44,
+            "expected": [
+              2,
+              1,
+              3
+            ],
+            "raw": [
+              1.9999999993916173,
+              0.9999999939403243,
+              3.0000000003719345
+            ],
+            "max_abs_error": 6.059675650149643e-09,
+            "recoverable": true
+          },
+          {
+            "tx_id": 45,
+            "expected": [
+              3,
+              3,
+              1
+            ],
+            "raw": [
+              2.9999999995770703,
+              2.999999997846632,
+              1.0000000017508688
+            ],
+            "max_abs_error": 2.1533681504593005e-09,
+            "recoverable": true
+          },
+          {
+            "tx_id": 46,
+            "expected": [
+              1,
+              2,
+              3
+            ],
+            "raw": [
+              0.9999999995862279,
+              1.9999999973503475,
+              2.9999999982825374
+            ],
+            "max_abs_error": 2.6496524974106705e-09,
+            "recoverable": true
+          },
+          {
+            "tx_id": 47,
+            "expected": [
+              3,
+              3,
+              0
+            ],
+            "raw": [
+              3.0000000004312883,
+              2.999999998586441,
+              6.210942871121006e-11
+            ],
+            "max_abs_error": 1.4135590475916615e-09,
+            "recoverable": true
+          },
+          {
+            "tx_id": 48,
+            "expected": [
+              4,
+              4,
+              0
+            ],
+            "raw": [
+              3.999999999054128,
+              4.000000003090955,
+              9.100720177457333e-12
+            ],
+            "max_abs_error": 3.090955047468924e-09,
+            "recoverable": true
+          },
+          {
+            "tx_id": 49,
+            "expected": [
+              6,
+              4,
+              2
+            ],
+            "raw": [
+              5.999999999273473,
+              3.9999999939981845,
+              2.0000000016785684
+            ],
+            "max_abs_error": 6.001815489042883e-09,
+            "recoverable": true
+          },
+          {
+            "tx_id": 50,
+            "expected": [
+              4,
+              1,
+              2
+            ],
+            "raw": [
+              3.9999999997675273,
+              0.9999999944554133,
+              2.000000000708133
+            ],
+            "max_abs_error": 5.544586678674079e-09,
+            "recoverable": true
+          },
+          {
+            "tx_id": 51,
+            "expected": [
+              5,
+              3,
+              0
+            ],
+            "raw": [
+              4.999999999762883,
+              2.9999999892262306,
+              -2.4042261514978236e-09
+            ],
+            "max_abs_error": 1.0773769432148583e-08,
+            "recoverable": true
+          },
+          {
+            "tx_id": 52,
+            "expected": [
+              5,
+              4,
+              0
+            ],
+            "raw": [
+              4.999999999813422,
+              4.000000002510426,
+              3.1862597005272164e-09
+            ],
+            "max_abs_error": 3.1862597005272164e-09,
+            "recoverable": true
+          },
+          {
+            "tx_id": 53,
+            "expected": [
+              5,
+              5,
+              1
+            ],
+            "raw": [
+              4.999999999068074,
+              4.999999984498434,
+              1.0000000019839703
+            ],
+            "max_abs_error": 1.5501566252851262e-08,
+            "recoverable": true
+          },
+          {
+            "tx_id": 54,
+            "expected": [
+              5,
+              1,
+              1
+            ],
+            "raw": [
+              5.000000001080446,
+              1.0000000075225322,
+              0.9999999986110759
+            ],
+            "max_abs_error": 7.52253215274834e-09,
+            "recoverable": true
+          },
+          {
+            "tx_id": 55,
+            "expected": [
+              4,
+              2,
+              3
+            ],
+            "raw": [
+              3.999999999021975,
+              2.0000000057572187,
+              3.000000000053216
+            ],
+            "max_abs_error": 5.757218701774036e-09,
+            "recoverable": true
+          }
+        ]
+      }
+    }
+  }
+}

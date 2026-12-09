@@ -253,12 +253,38 @@ local HTTP server and exercise the trusted service against it.
 | `tests/test_limits.py` | U07 depth limit per profile (writes `tests/results/u07_depth_<profile>.json`), U08 invalid payloads and undetected forged ciphertexts, U09 foreign relinearization key, U10 inactive account |
 | `tests/test_client.py` | End-to-end flow, key export/import and restart, error metrics |
 
-Server performance (spec Table 2.7, server evaluation and artifact sizes,
-5 warm-up + 30 measured runs per profile):
+| `tests/test_client_keystore.py`, `tests/test_client_readings.py` | Local keystore import/export, rounding of decrypted readings |
+| `tests/test_key_management.py`, `tests/test_multi_account.py`, `tests/test_serialization.py` | Crypto module: private/public context split, key reload, two accounts, Base64 serialization |
+
+### Performance and accuracy (both profiles)
+
+All scripts run from this directory, use every profile in `config/`, and write
+CSV summaries plus raw JSON to `benchmarks/results/`. Timings use
+`time.perf_counter_ns`, 5 warm-up + 30 measured runs, and P95 by nearest rank
+(position `ceil(0.95 n)` in the sorted samples, 1-based).
 
 ```powershell
 py -3 benchmarks/server_benchmark.py
 ```
 
-Raw samples, median/P95 summaries and artifact sizes are written to
-`benchmarks/results/`.
+```powershell
+py -3 benchmarks/client_benchmark.py
+```
+
+```powershell
+py -3 benchmarks/accuracy_test.py
+```
+
+| Script | Measures | Output |
+|---|---|---|
+| `server_benchmark.py` | Server evaluation: Add, Sub, Mult, relinearization, rescale, mod-switch, Enc of catalog values, full Algorithm 1; artifact sizes (binary and Base64). No network, no database | `server_summary.csv`, `server_artifact_sizes.csv`, `server_raw_<profile>.json` |
+| `client_benchmark.py` | Key generation; client encode+encrypt and decrypt+decode; end-to-end Topup and Transact over HTTP against the real server with SQLite | `client_summary.csv`, `client_raw_<profile>.json` |
+| `accuracy_test.py` | Five sequential transaction sequences per profile from `benchmarks/data/accuracy_sequences.json` (topups, purchases with and without discounts, negative balance). Absolute and relative error after every balance change and for every bill, raw values before rounding, metadata ID recovery | `accuracy_steps.csv`, `accuracy_summary.csv`, `accuracy_raw.json` |
+
+`benchmarks/results/environment.json` records the OS, CPU, Python and TenSEAL
+versions used for the committed results.
+
+Test data: `server/catalog.json` (products and discount rules),
+`config/profile_*.json` (CKKS parameters) and
+`benchmarks/data/accuracy_sequences.json` (accuracy sequences; the accepted
+absolute error of 1.0 was fixed in that file before the run).
